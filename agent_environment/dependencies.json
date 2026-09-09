@@ -39,7 +39,7 @@
       "provision": [{"argv": ["python3", "tools/provision_python_profile.py", "research"]}]
     },
     "moose": {
-      "description": "Pinned MOOSE build, run, and nonlinear-Biot traceability workflow.",
+      "description": "Pinned MOOSE build, inherited-baseline regression, and reacting nonlinear-Biot traceability workflow.",
       "triggers": ["moose", "kernel", "finite element", "simulation", "run tests"],
       "skills": ["moose-*", "setup-moose-*"],
       "checks": [{"argv": ["python3", "tools/check_dependency_profile.py", "moose"]}],

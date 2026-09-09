@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADLocalElasticMineralBiotMaterial);
+registerMooseObject("ReactingBiotADApp", ADLocalElasticMineralBiotMaterial);
 
 InputParameters
 ADLocalElasticMineralBiotMaterial::validParams()
@@ -47,7 +47,7 @@ ADLocalElasticMineralBiotMaterial::validParams()
                                         "solid_volume_fraction_dot",
                                         "Output material rate of the solid volume fraction.");
   params.addParam<MaterialPropertyName>(
-      "biot_coefficient_name", "solid_biot_coefficient", "Output nonlinear Biot coefficient.");
+      "biot_coefficient_name", "solid_biot_coefficient", "Output inherited nonreactive nonlinear-Biot coefficient.");
   params.addParam<MaterialPropertyName>(
       "intrinsic_specific_volume_jacobian_tangent_name",
       "solid_intrinsic_specific_volume_jacobian_tangent",

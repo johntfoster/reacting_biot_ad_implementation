@@ -2,7 +2,7 @@
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADReferenceSolidStressMaterial);
+registerMooseObject("ReactingBiotADApp", ADReferenceSolidStressMaterial);
 
 InputParameters
 ADReferenceSolidStressMaterial::validParams()
@@ -37,7 +37,7 @@ ADReferenceSolidStressMaterial::validParams()
   params.addParam<MaterialPropertyName>(
       "biot_coefficient_name",
       "",
-      "Optional AD material property for the nonlinear Biot coefficient B. When supplied, "
+      "Optional AD material property for the inherited nonreactive nonlinear-Biot coefficient B. When supplied, "
       "the stress preserves the AD chain rule through B in P = P'' - B p_E J F^{-T}.");
   params.addParam<bool>(
       "strip_biot_derivatives",

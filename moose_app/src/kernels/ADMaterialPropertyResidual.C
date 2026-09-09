@@ -1,6 +1,6 @@
 #include "ADMaterialPropertyResidual.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADMaterialPropertyResidual);
+registerMooseObject("ReactingBiotADApp", ADMaterialPropertyResidual);
 
 InputParameters
 ADMaterialPropertyResidual::validParams()

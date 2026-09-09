@@ -1,6 +1,6 @@
 #include "ADReferenceMaterialStorageRateTerm.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADReferenceMaterialStorageRateTerm);
+registerMooseObject("ReactingBiotADApp", ADReferenceMaterialStorageRateTerm);
 
 InputParameters
 ADReferenceMaterialStorageRateTerm::validParams()

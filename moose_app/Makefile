@@ -10,7 +10,7 @@ SOLID_MECHANICS := yes
 include $(MOOSE_DIR)/modules/modules.mk
 
 APPLICATION_DIR := $(CURDIR)
-APPLICATION_NAME := nonlinear_biot_ad
+APPLICATION_NAME := reacting_biot_ad
 BUILD_EXEC := yes
 GEN_REVISION := no
 

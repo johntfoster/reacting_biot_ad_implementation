@@ -1,6 +1,8 @@
-# Constitutive model specification: Drucker-Prager-type poroplasticity with the implicit Biot coefficient
+# Archived baseline specification: Drucker-Prager-type poroplasticity with the implicit Biot coefficient
 
-Status: draft spec, to be closed (E-1/E-4) before code.
+Status: inherited nonreactive baseline specification. It does not prescribe the
+Phase 1 two-solid reacting model; use `PLAN.md` and the Phase 1 manuscript for
+current work.
 Date: 2026-09-04.
 Purpose: single input for (a) the manuscript theory rewrite and (b) the MOOSE
 implementation + 10/20/30% compression / Delta-B study.
@@ -14,7 +16,7 @@ allocation a^p that together realize a Drucker-Prager-type surface following
 compressions; report the plastic Biot coefficient B vs. the elastic model and
 plot the difference (Delta B) vs. compression (and/or vs. plastic strain).
 
-## 1b. Canonical plastic notation (SYNCED with manuscript Sec. 2.4-2.6)
+## 1b. Historical plastic notation (formerly aligned with a prior manuscript)
 
 Use these symbols ONLY (no plastic multipliers; the rates ARE the unknowns):
 - gamma-dot >= 0: isochoric (true-plastic / shear) plastic rate; in the coupled

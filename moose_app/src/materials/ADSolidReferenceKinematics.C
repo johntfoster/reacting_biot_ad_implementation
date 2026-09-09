@@ -2,7 +2,7 @@
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADSolidReferenceKinematics);
+registerMooseObject("ReactingBiotADApp", ADSolidReferenceKinematics);
 
 InputParameters
 ADSolidReferenceKinematics::validParams()

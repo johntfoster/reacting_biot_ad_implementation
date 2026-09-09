@@ -2,7 +2,7 @@
 
 #include "Function.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADReferenceSolidMomentum);
+registerMooseObject("ReactingBiotADApp", ADReferenceSolidMomentum);
 
 InputParameters
 ADReferenceSolidMomentum::validParams()

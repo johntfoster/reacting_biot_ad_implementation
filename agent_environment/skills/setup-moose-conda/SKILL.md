@@ -20,9 +20,9 @@ script after it discovers the repository root.
 - Framework checkout: `.agent-runtime/moose`, overridable with the
   repository-relative `MOOSE_FRAMEWORK_PATH`.
 - Application source: `moose_app/`.
-- Shared application files are synchronized with the authoritative simulator
-  repository through `tools/sync_biot_moose.py`; follow `AGENTS.md` before
-  editing them.
+- The application is self-contained. Its current Mandel and poroplastic
+  objects are inherited nonreactive regression assets; follow `AGENTS.md`
+  before editing them or adding a reacting object.
 
 The runtime directory is ignored by Git. A checkout elsewhere may be linked at
 `.agent-runtime/moose`; do not encode its machine path in repository files.

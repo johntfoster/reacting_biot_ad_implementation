@@ -1,6 +1,6 @@
 #include "ADReferenceComponentFluxTerm.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADReferenceComponentFluxTerm);
+registerMooseObject("ReactingBiotADApp", ADReferenceComponentFluxTerm);
 
 InputParameters
 ADReferenceComponentFluxTerm::validParams()

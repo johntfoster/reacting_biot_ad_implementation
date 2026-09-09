@@ -16,7 +16,7 @@ from scipy.linalg import logm
 
 ROOT = Path(__file__).resolve().parents[2]
 DECK = ROOT / "moose_app/test/tests/implicit_poroplastic/material_path.i"
-BINARY = ROOT / "moose_app/nonlinear_biot_ad-opt"
+BINARY = ROOT / "moose_app/reacting_biot_ad-opt"
 G, K, KS, PHI0, M, BETA = 0.75e9, 1e9, 2.5e9, 0.9, 0.6, 0.4
 
 

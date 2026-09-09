@@ -1,16 +1,19 @@
-# Scope note: plastic driving stress and the implicit Biot coefficient
+# Archived baseline scope note: plastic driving stress and the implicit Biot coefficient
 
-Status: proposal for review — not authoritative.
+Status: inherited nonreactive baseline record — superseded for Phase 1 by
+`PLAN.md`, `VISION.md`, and `validation/theory_traceability.yml`. This file
+preserves the prior single-solid poroplastic rationale only; it is not a plan
+for the two-solid reacting formulation.
 Date: 2026-09-04.
-Owner: nonlinear-Biot manuscript + MOOSE implementation (this repository), with
+Owner: inherited nonreactive baseline record + MOOSE implementation (this repository), with
 the source constitutive model drawn from the sibling `nonassociated_plasticity`
 theory and the phase-level driving-stress result drawn from the
 `multicomponent_reactive_flow` theory.
 
 ## Confirmed decisions (from discussion)
 
-- The **plastic demonstration lives in this paper** (extend it now), not in a
-  companion repository.
+- The prior plastic demonstration belonged to the inherited single-solid
+  baseline. It is retained as a regression record, not extended in Phase 1.
 - Source content: **cite the sibling `nonassociated_plasticity` theory** (the
   mechanism-resolved model) and **include the complete plastic-split derivation
   from the sibling `multicomponent_reactive_flow` theory**, attributed and
@@ -168,14 +171,14 @@ $B$, closing the loop.
   demonstration showing $B$ evolving with plastic strain and showing that a
   $\sigma''$-driven (or $B=1$ Terzaghi) yield mis-predicts the flow.
 
-## MOOSE implementation impact (this repository, sync contract)
+## Historical MOOSE implementation impact (inherited baseline)
 
 - New/updated materials implementing the two-mechanism return mapping with AD,
   consuming $\bs\sigma''$/$p$ and returning $\bs\sigma'$, plastic state, and
   the implicit $B$; kernels unchanged in principle (weak-form residual objects
   consume AD material properties).
-- Update `validation/equation_to_moose_map.yml`,
-  `validation/theory_traceability.yml`, and the sync manifest/state.
+- Update the Phase 1 equation and theory maps before any future local reacting
+  implementation; no external manifest or state file is part of this repository.
 - New verification: local implicit-tangent checks (analytical/centered
   difference) for the plastic active set; PETSc Jacobian comparison; an
   elastic--plastic boundary-value problem (e.g., yield-inducing extension of the

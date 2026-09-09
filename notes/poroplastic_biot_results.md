@@ -1,6 +1,6 @@
 # Poroplastic Biot-coefficient correction: results (M3, route A)
 
-Date: 2026-09-04. Owner: nonlinear-Biot manuscript / MOOSE (todo M3 + Delta-B seed).
+Date: 2026-09-04. Owner: inherited nonreactive baseline record.
 Commit: this results set accompanies the M3 route-A implementation.
 
 ## Model
@@ -16,7 +16,7 @@ local-system materials untouched.
 
 Decks in `moose_app/test/tests/poroplastic_biot/poroplastic_delta_b*.i`
 (active M=0.2, beta=0.4; inactive M=100).  Run with
-`./nonlinear_biot_ad-opt -i <deck>`.
+`./reacting_biot_ad-opt -i <deck>`.
 
 | Axial stretch (compression) | a^p | B_el | B_pl | Delta B |
 |---|---|---|---|---|

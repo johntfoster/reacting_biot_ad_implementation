@@ -1,9 +1,10 @@
-# Derivation / notation audit: plastic driving stress and the implicit Biot coefficient
+# Archived baseline derivation audit: plastic driving stress and the implicit Biot coefficient
 
-Status: Phase-1 work in progress (Part A–D derived and source-anchored; Part E
-remaining). Proposal for review.
+Status: inherited nonreactive baseline record, not Phase 1 reacting work. The
+two-solid common-skeleton audit is in the Phase 1 manuscript and
+`validation/theory_traceability.yml`.
 Date: 2026-09-04.
-Sources: this repo (`nonlinear_biot_ad_implementation`, sections cited as
+Sources: this repo (`reacting_biot_ad_implementation`, sections cited as
 `repo`), `multicomponent_reactive_flow` (`sections/multicomponent_solids.tex`,
 cited as `MC:line`), `nonassociated_plasticity` (`main.tex`, cited as `NA:line`).
 

@@ -1,117 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reproduce — Nonlinear-Biot AD</title>
+  <title>Baseline reproduction — Reacting nonlinear-Biot AD</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="index.html">
-      Nonlinear-Biot AD
-      <span class="tag">Finite-deformation Biot coefficient · spatial mass balances</span>
-    </a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="mandel.html">Mandel benchmark</a>
-      <a href="poroplastic.html">Poroplastic Biot</a>
-      <a href="sandstone.html">Sandstone</a>
-      <a href="moose-catalog.html">MOOSE catalog</a>
-      <a href="reproduction.html" class="active">Reproduce</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div class="container">
-    <div class="breadcrumbs"><a href="index.html">Home</a> / Reproduce</div>
-
-    <section class="section">
-      <h1>Reproducing the manuscript results</h1>
-      <p class="lead">
-        Everything needed to rebuild the application, run the verification, regenerate the
-        figures, and rebuild the manuscript from a clean clone. The one-shot entry point is
-        <a href="source.html?f=../scripts/reproduce_all.sh"><code>scripts/reproduce_all.sh</code></a>, which runs
-        the complete pipeline end to end.
-      </p>
-      <div class="callout ok">
-        Requirements are pinned by
-        <a href="../agent_environment/skills/setup-moose-conda/SKILL.md">the MOOSE conda setup skill</a>
-        (MOOSE commit <code>abafb58b67a6037c6723ffeb19647c84484466da</code> and the tested conda
-        package versions).
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>One-shot script</h2>
-      <pre><code>./scripts/reproduce_all.sh</code></pre>
-      <p class="lead">The script performs the steps below in order and stops on the first failure.</p>
-    </section>
-
-    <section class="section">
-      <h2>Step-by-step commands</h2>
-
-      <h3>0 · Inspect or provision the environment</h3>
-      <pre><code>agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh status
-agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh setup   # only when provisioning is needed</code></pre>
-
-      <h3>1 · Shared-source integrity check</h3>
-      <pre><code>tools/sync_biot_moose.py check</code></pre>
-
-      <h3>2 · Build the MOOSE application</h3>
-      <pre><code>make build</code></pre>
-
-      <h3>3 · Run all MOOSE tests</h3>
-      <pre><code>make test</code></pre>
-
-      <h3>4 · Verify and regenerate implicit poroplastic data</h3>
-      <pre><code>make plastic</code></pre>
-      <p>The current material checks physical mass, mineral compression,
-      energy-derived stress, flow, yield, objectivity and derivatives. Archived
-      plastic prototypes retain their original regression tests and are excluded
-      from the manuscript's physical evidence.</p>
-
-      <h3>5 · Mandel analytical + AD verification</h3>
-      <pre><code>make mandel</code></pre>
-
-      <h3>6 · Regenerate all figures</h3>
-      <pre><code>make figures</code></pre>
-
-      <h3>7 · Build the manuscript</h3>
-      <pre><code>make paper</code></pre>
-
-      <h3>8 · Provenance hashes and repository validation</h3>
-      <pre><code>make provenance
+  <header>
+    <a class="brand" href="index.html">Reacting nonlinear-Biot AD</a>
+    <span class="tag">Phase 1 self-contained workflow</span>
+    <nav><a href="index.html">Foundation</a><a href="moose-catalog.html">MOOSE map</a><a class="active" href="reproduction.html">Baseline reproduction</a></nav>
+  </header>
+  <main>
+    <h1>Reproduce the available inherited baseline</h1>
+    <p>
+      Phase 1 has no cross-repository synchronization step. The current
+      executable and numerical records are inherited nonreactive regression
+      assets; the planned reacting tests are listed in the validation map.
+    </p>
+    <h2>1. Inspect the local toolchain</h2>
+    <pre><code>agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh status</code></pre>
+    <h2>2. Build and run inherited tests</h2>
+    <pre><code>make build
+make baseline-test</code></pre>
+    <p>The baseline test suite covers the existing single-solid Mandel and poroplastic paths after the application rebrand.</p>
+    <h2>3. Build the theory manuscript and audit the package</h2>
+    <pre><code>make paper
+make provenance
 make validate</code></pre>
-    </section>
-
-    <section class="section">
-      <h2>Canonical Make targets</h2>
-      <table>
-        <thead><tr><th>Target</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>make reproduce</code></td><td><code>sync-check → test → mandel → plastic → figures → paper → provenance → validate</code></td></tr>
-          <tr><td><code>make build</code></td><td>Build the MOOSE app inside the conda environment</td></tr>
-          <tr><td><code>make test</code></td><td>Run elastic, implicit plastic and archived prototype MOOSE tests</td></tr>
-          <tr><td><code>make mandel</code></td><td>Run the full analytical + AD Mandel verification</td></tr>
-          <tr><td><code>make plastic</code></td><td>Verify and curate the implicit poroplastic paths</td></tr>
-          <tr><td><code>make figures</code></td><td>Regenerate the current manuscript and website figures</td></tr>
-          <tr><td><code>make paper</code></td><td>Build the PDF manuscript with latexmk + lualatex</td></tr>
-          <tr><td><code>make provenance</code></td><td>Regenerate content hashes into <code>validation/provenance.yml</code></td></tr>
-          <tr><td><code>make validate</code></td><td>Fail-closed repository audit</td></tr>
-          <tr><td><code>make sync-check</code></td><td>Check shared MOOSE source integrity</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <a href="index.html">Home</a> · <a href="moose-catalog.html">MOOSE catalog</a>
-  </div>
-</footer>
+    <h2>4. Full available baseline workflow</h2>
+    <pre><code>make reproduce-baseline</code></pre>
+    <p>
+      This workflow does not claim to exercise two-solid material masses,
+      reaction kinetics, transfer potential, reaction-corrected Darcy flux, or
+      reaction momentum insertion. Those checks are planned before reactive
+      results are reported.
+    </p>
+  </main>
+  <footer>Reacting nonlinear-Biot AD · inherited results are baseline-only</footer>
 </body>
 </html>

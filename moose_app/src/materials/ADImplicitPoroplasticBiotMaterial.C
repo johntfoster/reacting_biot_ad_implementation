@@ -6,7 +6,7 @@
 #include <cmath>
 #include <limits>
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADImplicitPoroplasticBiotMaterial);
+registerMooseObject("ReactingBiotADApp", ADImplicitPoroplasticBiotMaterial);
 
 namespace ImplicitPoroplastic
 {

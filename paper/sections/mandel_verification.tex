@@ -1,202 +1,64 @@
-\section{Coupled elastic verification}
-\label{sec:mandel-verification}
+\section{MOOSE implementation plan and inherited regression baseline}
+\label{sec:implementation-plan}
 
-\subsection{Boundary-value problem}
-\label{sec:mandel-boundary-value-problem}
+The Phase 1 repository provides a complete equation-to-object plan before a
+reacting MOOSE object is introduced. The plan separates global residuals from
+local AD material closures and preserves the imported single-solid application
+as a regression baseline.
 
-The Mandel problem considers a saturated plane-strain specimen compressed
-between impermeable, frictionless rigid platens.  Water drains through the
-lateral faces \citep{chengdetournay1988}.  Let \(X\) and \(Y\) denote the
-horizontal and vertical reference coordinates, and let \(L\) and \(H\) be the
-quarter-domain width and height, respectively.  Symmetry reduces the
-calculation to
+\subsection{Residual ownership and automatic differentiation}
+\label{sec:residual-ownership}
+
+The displacement field is solved with the weak form of
+\cref{eq:reference-overall-momentum-reaction-insertion}. The two solid-mass
+fields use \cref{eq:solid-reference-reaction-balance}, and water pressure uses
+the derived-storage balance \cref{eq:reference-water-reaction-balance}. The
+transfer-potential field uses \cref{eq:transfer-potential-evolution}. For a
+test function \(q\), the planned water residual is
 \begin{equation}
- \Omega_0=\left\{(X,Y):0\leq X\leq L,\ 0\leq Y\leq H\right\},
- \qquad
- L=1\ \mathrm{m},
- \qquad
- H=0.1\ \mathrm{m}.
- \label{eq:mandel-quarter-domain}
+ R_f(q)=\int_{\Omega_0}q\left(\dot M_f-J\nu_f r\right)\dd V
+ -\int_{\Omega_0}\nabla_{\mbf X}q\mathbin{\cdot}\Wref_f\dd V.
+ \label{eq:planned-water-weak-residual}
 \end{equation}
-The mechanical symmetry conditions and drained pressure condition are
-\begin{subequations}
- \label{eq:mandel-boundary-conditions}
- \begin{align}
-  u_x(0,Y,t)&=0,
-  &u_y(X,0,t)&=0,
-  \label{eq:mandel-symmetry-boundaries}\\
-  p(L,Y,t)&=0,
-  &\mbf W_f\mathbin{\cdot}\mbf N&=0
-  \quad\text{on the remaining fluid boundaries}.
-  \label{eq:mandel-fluid-boundaries}
- \end{align}
-\end{subequations}
-Here \(u_x\) and \(u_y\) are the components of \(\mbf u\), and \(\mbf N\) is
-the outward unit normal to the reference boundary.
-The top displacement is spatially uniform and follows the analytical
-constant-load solution of \citet{chengdetournay1988}.  The computed vertical
-nominal-stress resultant then provides an independent check of the applied
-\(100\ \mathrm{kPa}\) compression.  The right face is mechanically
-traction-free, and the prescribed-normal-displacement boundaries are
-frictionless.  The initial material state is
-\(\mbf u=\mbf0\), \(p=0\), and \(\rho_s=\rho_{s0}\); the local constitutive
-state then has \(\bar\rho_s=\bar\rho_{s0}\), \(\phi_s=\phi_{s0}\), and
-\(\bar J=1\).  The first time step applies the analytical platen
-displacement, after which its time history follows
-\eqref{eq:mandel-vertical-displacement-series}.  Because the vertical
-displacement is imposed and is linear in \(Y\), its profile is a
-boundary-condition reproduction check rather than an independent benchmark
-observable.
+The storage \(M_f\), flux \(\Wref_f\), rate \(r\), and all phase quantities
+are AD material properties consumed by residual kernels. A monolithic kernel
+must not duplicate the phase-state or thermodynamic calculations.
 
-The spatial solid-mass residual in \eqref{eq:solid-mass-weak-residual} remains
-active throughout the Mandel solve.  The global field \(\rho_s\) supplies the
-referential solid mass \(J\rho_s\), the elastic update supplies the intrinsic
-solid state and its residual derivatives, and the fixed-pressure tangent
-calculates \(B\) at every quadrature point
-and time step.  The solid volume fraction is derived from the partial and
-intrinsic solid densities, while water
-pressure determines \(\bar\rho_f\) through
-\eqref{eq:barotropic-water-density}.  The small applied load keeps
-the coefficient near its reference value while exercising the same nonlinear
-implementation used away from the reference state.
+The local state material receives \(J,p_E,M_A,M_B\), and the frozen internal
+state. It evaluates \(\vbar_s\), \(a_s\), \(\phi_s\), \(\phi_f\),
+\(T_s\), \(\bar B_s\), and \(B\) using
+\cref{eq:phase-fixed-pressure-specific-volume,eq:allocation-from-true-volume,eq:aggregate-frozen-biot-coefficient}.
+The fixed-pressure tangent is an inner derivative with the phase masses held
+fixed; its result remains an AD-valued property of the outer fields. A centered
+difference at the same frozen state is the required independent oracle.
 
-The material parameters are listed in \cref{tab:mandel-parameters}.
-\begin{table}[ht]
- \centering
- \caption{Solid--water Mandel parameters.}
- \label{tab:mandel-parameters}
- \begin{tabular}{lr}
-  \toprule
-  Parameter & Value \\
-  \midrule
-  Drained skeleton bulk modulus \(K\) & \(1.0\ \mathrm{GPa}\) \\
-  Skeleton shear modulus \(G\) & \(0.75\ \mathrm{GPa}\) \\
-  Mineral bulk modulus \(K_s\) & \(2.5\ \mathrm{GPa}\) \\
-  Water bulk modulus \(K_f\) & \(8.0\ \mathrm{GPa}\) \\
-  Initial water volume fraction \(\phi_{f0}\) & \(0.1\) \\
-  Permeability \(\kappa\) & \(1.5\times10^{-12}\ \mathrm{m^2}\) \\
-  Water viscosity \(\mu_f\) & \(10^{-3}\ \mathrm{Pa\,s}\) \\
-  Applied compressive stress \(P_0\) & \(100\ \mathrm{kPa}\) \\
-  \bottomrule
- \end{tabular}
-\end{table}
+\subsection{Named implementation sequence}
+\label{sec:named-implementation-sequence}
 
-The reference coefficient from
-\eqref{eq:elastic-finite-deformation-biot-coefficient} is \(B_0=0.6\).
+The first reactive implementation introduces the following material families:
+common-skeleton kinematics; two-solid phase state and allocation; water storage;
+fixed-pressure phase tangents and aggregate \(B\); transfer-work and reaction
+force; reaction-corrected Darcy flux; and reaction insertion. The corresponding
+kernels are momentum, reactant mass, product mass, water storage/transport, and
+transfer-potential evolution. The detailed object names, inputs, equations, and
+tests are versioned in \texttt{validation/equation\_to\_moose\_map.yml}.
 
+The nonreactive app is now registered as \texttt{ReactingBiotADApp} and builds
+the executable \texttt{reacting\_biot\_ad-opt}. Its pre-existing
+single-solid Mandel and poroplastic decks remain executable. They exercise app
+registration and inherited AD mechanics, but they do not supply a reactant
+mass, product mass, transfer potential, reaction source, or reaction-corrected
+flux. They are consequently labeled inherited baseline tests in the build and
+validation workflow.
 
-\subsection{Pressure and displacement}
-\label{sec:mandel-numerical-comparison}
+\subsection{Baseline interpretation}
+\label{sec:baseline-interpretation}
 
-The linearization and analytical series are given in
-Appendix~\ref{sec:mandel-analytical-solution}.  The storage coefficient is
-obtained from the selected mineral and water laws.  It differs from the
-classical single-mineral storage relation, so the benchmark tests the
-implemented equations with their own linearized coefficients.
-
-The error and refinement study uses a \(40\)-by-\(4\) QUAD9 mesh with
-uniform backward-Euler steps \(\Delta t=0.002\ \mathrm{s}\).  The spatial
-profiles use the same mesh with an early-refined sequence beginning at
-\(0.001\ \mathrm{s}\) and increasing to \(0.016\ \mathrm{s}\).
-\Cref{fig:mandel-pressure-profiles} compares pressure along
-\(Y=0.05\ \mathrm{m}\) at several times.  The solution reproduces the
-pressure rise near the undrained center, followed by decay as fluid leaves
-through the lateral boundary.
-
-\begin{figure}[ht]
- \centering
- \input{figures/mandel_pressure_profiles.pgf}
- \caption{Spatial water-pressure profiles during the small-load Mandel test.
- Solid curves are the analytical series and open circles are the Q2/Q1
- finite-element solution.  The dashed line marks the instantaneous undrained
- pressure.  The early profile exceeds this level near the center before
- drainage reduces the pressure throughout the specimen.}
- \label{fig:mandel-pressure-profiles}
-\end{figure}
-
-\Cref{fig:mandel-displacements} compares the displacement profiles at the
-same times.  Horizontal displacement is sampled on the top boundary and
-provides an independent check of the coupled mechanical response.  Vertical
-displacement is sampled on the drained side; its agreement confirms
-reproduction of the imposed analytical platen history.
-
-\begin{figure}[ht]
- \centering
- \input{figures/mandel_displacements.pgf}
- \caption{Horizontal and vertical displacement profiles in the elastic Mandel
- verification.  Solid curves are the analytical series and open circles are
- finite-element values.  Horizontal displacement is an independent benchmark
- observable; vertical displacement checks the prescribed platen motion.}
- \label{fig:mandel-displacements}
-\end{figure}
-
-The verification evaluates pressure over the complete history at three
-horizontal positions and checks the recovered nominal load.  Separate mesh
-and time-step comparisons measure numerical sensitivity.  Successive temporal
-refinements reduce the pressure difference, while the mesh comparison shows
-smaller spatial sensitivity on the tested grids.  These pairwise comparisons
-measure sensitivity over the reported transient; they do not establish an
-asymptotic convergence order.
-
-The local coefficient agrees with both the analytical elastic expression and
-its centered-difference derivative.  The mineral EOS residual and referential
-solid-mass drift are recorded independently, and the assembled PETSc
-comparison verifies the outer Jacobian.  Numerical values, tolerances, and
-sampling definitions are retained in the accompanying validation records.
-\FloatBarrier
-
-\subsection{Finite-deformation continuation}
-\label{sec:mandel-finite-deformation-continuation}
-
-A second calculation uses the same domain, phase balances, and elastic
-constitutive model at a larger imposed deformation.  The platen displacement
-increases linearly to \(-0.1H\) over \(0.2\ \mathrm{s}\) and is then held.
-The pressure, lateral displacement, nominal stress, and coefficient are
-predictions of this displacement-controlled calculation.
-
-\begin{figure}[ht]
- \centering
- \input{figures/mandel_finite_deformation.pgf}
- \caption{Finite-deformation continuation of the coupled elastic system.
- Left: imposed platen compression and predicted lateral expansion.
- Right: spatial average and range of the Biot coefficient.  The vertical
- dotted line marks the end of the displacement ramp.}
- \label{fig:mandel-finite-deformation}
-\end{figure}
-
-The coefficient decreases during compression as the mineral-volume tangent
-changes.  Drainage during the hold reduces lateral expansion and smooths the
-coefficient field.  \Cref{fig:mandel-normalized-biot-contours} resolves this
-spatial evolution: the largest reduction develops near the drained boundary,
-and the field approaches a nearly uniform state during the hold.
-
-\begin{figure}[ht]
- \centering
- \input{figures/mandel_normalized_biot_contours.pgf}
- \caption{Normalized Biot coefficient during finite compression and drainage.
- The panels share a color scale and use solid reference coordinates.  The
- largest transient reduction occurs near the drained boundary.  The vertical
- plotting scale is enlarged to show the through-height field.}
- \label{fig:mandel-normalized-biot-contours}
-\end{figure}
-
-The coefficient identity and mineral EOS remain satisfied during this
-continuation.  The solid-mass diagnostic measures the discretization error
-of the weak chain-rule balance, and its drift decreases under time
-refinement.  Mesh and time-step comparisons also check pressure, lateral
-displacement, and the spatially averaged coefficient.  This calculation
-resolves finite-deformation coupling in the elastic specialization; the
-material-point calculations in Sec.~\ref{sec:poroplastic-demonstration}
-exercise the additional plastic history dependence.
-\FloatBarrier
-
-\subsection{Scope and reproducibility}
-\label{sec:verification-scope}
-
-The source archive contains the MOOSE materials and kernels, input decks,
-independent constitutive checks, analytical reference calculations, curated
-results, and figure-generation scripts.  The equation-to-object and theory
-maps identify the assumptions exercised by each test.  The active plastic
-verification uses the implicit return mapping; its physical checks are
-separate from the elastic Mandel comparison.  Neither calculation calibrates
-the constitutive model to a particular material.
+The inherited poroplastic and sandstone calculations remain useful as
+nonreactive regression artifacts. They are not a constitutive specialization of
+the present \(A+B+f\) model, and their material parameters do not define the
+reactant/product kinetics. The inherited Mandel calculation remains a useful
+single-solid pressure--displacement regression. Its results do not verify the
+two-solid mass identities, reaction momentum insertion, or the
+reaction-corrected Darcy flux. Each new reactive object therefore requires a
+new focused test in addition to the inherited suite.

@@ -1,7 +1,8 @@
-# Plasticity demonstration scope: implicit Biot coefficient, not rock calibration
+# Archived baseline scope: plasticity demonstration, not rock calibration
 
-Status: author decision (recorded 2026-09-07). Owner: nonlinear-Biot manuscript
-+ MOOSE implementation (this repository).
+Status: inherited nonreactive baseline record (recorded 2026-09-07), superseded
+for Phase 1 reacting work. Owner: inherited baseline record + local MOOSE
+regression context.
 Purpose: stop the plasticity work from drifting into full constitutive modeling.
 The paper illustrates the utility of the *implicit* (fixed-pressure,
 history-dependent) Biot coefficient.  It does not need to predict a sandstone.
@@ -160,7 +161,7 @@ history-dependent) Biot coefficient.  It does not need to predict a sandstone.
   false = prior behavior; the 4 legacy tests still pass), solving
   B = 1 - (1 - B_el)/a^p consistently with the return map by fixed point when
   pore pressure is nonzero, and reporting a frozen-elastic (B = B_el)
-  reference pass.  App-local (not in moose/sync_manifest.json); no shared-file
+  reference pass.  App-local (not in removed historical manifest); no inherited baseline file
   push needed.
 - Demonstration evidence: `moose_app/test/tests/poroplastic_biot/
   poroplastic_b_feedback.i` (registered test poroplastic_b_feedback);

@@ -1,83 +1,65 @@
-schema_version: 1
+schema_version: 2
 source_of_truth:
   manuscript: paper/main.tex
   notation: paper/defs.tex
-specialization:
+  controlling_theory:
+    - multicomponent_reactive_flow material_mass.tex
+    - multicomponent_reactive_flow pulled_back_solid_skeleton.tex
+    - multicomponent_reactive_flow multicomponent_solids.tex
+  fixed_pressure_recast: reactive_biot_coefficient_theory, audited against the controlling mass identities
+  excluded_convention: reactive_biot_coefficient_v2 true-solid convention and stress push-forward
+formulation:
   phases:
-  - deformable solid
-  - water
-  configuration: solid reference
-  balances_and_closures:
-  - solid partial-density conservation in spatial form
-  - coupled intrinsic mineral Helmholtz energy and pressure equation
-  - local mineral equation of state
-  - barotropic water equation of state
-  discretization:
-    displacement: Q2 continuous Lagrange
-    water_pressure: Q1 continuous Lagrange
-    solid_spatial_mass: Q2 continuous Lagrange
-    pressure_enrichment: false
-implementation:
-  solid_mass_storage:
-    objects:
-    - ADBinarySolidSpatialMassMaterial
-    - ADReferenceMaterialStorageRateTerm
-    role: solve the pulled-back spatial solid mass balance d(J rho_s)/dt=0
-  local_mineral_state:
-    objects:
-    - ADLocalElasticMineralBiotMaterial
-    - ADConstrainedSkeletonBiotMaterial
-    role: use the elastic material only to supply a closed-form test state, residual partial derivatives,
-      and an independent oracle; use the general constrained material to solve the AD-valued implicit
-      tangent at fixed intrinsic phase pressure and fixed referential solid mass J rho_s and return the
-      production Biot coefficient
-  water_mass_storage:
-    objects:
-    - ADBiotPressureStorageMaterial
-    - ADReferenceMaterialStorageRateTerm
-    role: calculate the complete chain-rule time rate of the pulled-back water accumulation J(1-phi_s)rho_f(p)
-      from AD time-integrator rates and assemble it with an AD time kernel, with rho_f supplied by the
-      barotropic water equation of state and no prescribed Biot storage modulus
-  darcy_flux:
-    object: ADBiotDarcyReferenceFluxMaterial
-    role: pull the Q1 pressure-gradient Darcy mass flux to the solid reference configuration
-  total_stress:
-    object: ADReferenceSolidStressMaterial
-    role: apply the nonlinear Biot pressure contribution to the first Piola stress
-  prescribed_deformation_helper:
-    object: ADConstantDeformationGradientMaterial
-    role: homogeneous deformation with AD axial stretch and optional superposed rotation
-  implicit_poroplastic:
-    object: ADImplicitPoroplasticBiotMaterial
-    role: solve current symmetric exponential flow increment and yield consistency, recomputing the mass-conserving
-      mineral state and its fixed-pressure fixed-current-plastic-state tangent; retain current outer AD
-      derivatives
-    scope: homogeneous constitutive verification; active coupled fluid storage remains unverified
-evidence:
-  local_elastic_tangent: validation/mandel_implicit_biot.yml
-  outer_ad_jacobian: moose_app/test/tests/mandel_implicit_biot/implicit_biot_q2_q1_jacobian.i
-  analytical_mandel: validation/mandel_pressure_profiles.csv
-  analytical_displacements: validation/mandel_displacement_profiles.csv
-  finite_deformation_biot: validation/mandel_large_deformation.csv
-  finite_deformation_biot_field: validation/mandel_biot_contours.csv
-  finite_deformation_density_field: validation/mandel_density_contours.csv
-  implicit_poroplastic: validation/implicit_poroplastic_verification.json
-  plastic_history: validation/implicit_poroplastic_history.csv
-  plastic_feedback: validation/implicit_poroplastic_feedback.csv
-classification:
-  implementation_verification:
-  - solid_spatial_mass_balance
-  - local_elastic_tangent
-  - outer_ad_jacobian
-  - implicit_poroplastic
-  analytical_benchmark:
-  - analytical_mandel
-  - analytical_displacements
-  synthetic_discrimination:
-  - finite_deformation_biot
-  - finite_deformation_biot_field
-  - finite_deformation_density_field
-  - plastic_history
-  - plastic_feedback
-  independent_physical_validation: []
-legacy_audit: validation/manuscript_constitutive_audit_2026-09-08.md
+    - reactant solid A
+    - product solid B
+    - water f
+  configuration: common solid skeleton reference
+  primary_unknowns:
+    - u
+    - p_E
+    - M_A
+    - M_B
+    - tau
+  closures:
+    - material phase mass M_s = J phi_s rhobar_s
+    - true-solid mass identity Jbar_s rhobar_s = rhobar_s0
+    - isotropic allocation A_s = a_s^(1/3) I in Phase 1
+    - phase equation of state vbar_s(J, p_E, fixed reacted state)
+    - water EOS rhobar_f(p_E)
+    - derived water storage M_f = [J - M_A vbar_A - M_B vbar_B] rhobar_f
+    - one balanced mass-based reaction mechanism
+    - recovered transfer-work offsets and dissipative kinetics
+  tangent:
+    kind: frozen_reaction_fixed_pressure
+    held_fixed:
+      - M_A
+      - M_B
+      - p_E
+      - isochoric skeleton deformation
+      - current internal state
+    phase_coefficient: Bbar_s = 1 - a_s/vbar_s0 * d(vbar_s)/dJ
+    aggregate_coefficient: B = 1 - sum_s phi_s (1 - Bbar_s)
+    chemical_equilibrium: deferred_pending_reservoir_control_problem_active_set_and_fd_oracle
+  transport:
+    water_balance: d(M_f)/dt + Div_X(W_f) = J nu_f r
+    flux: reaction-corrected reference Darcy flux including c_f_plus grad_X(tau)
+  momentum:
+    stress: P = P_double_prime - B p_E J F_inverse_transpose
+    source: reaction momentum insertion J sum_xi c_xi_plus (F_inverse_transpose grad_X(tau) - v_xi)
+implementation_policy:
+  kernels: consume AD material properties and assemble weak residuals
+  materials: own phase state, fixed-pressure tangents, reaction force, flux, and stress closures
+  implementation_status: planned_reacting_objects_not_yet_present
+baseline:
+  name: inherited_nonreactive_single_solid_package
+  content:
+    - Mandel Q2/Q1 regression
+    - implicit poroplastic material-point regression
+    - sandstone/poroplastic curated records
+  limits:
+    - does not implement A+B+f phase state
+    - does not verify reaction kinetics
+    - does not verify reaction-corrected flux or momentum insertion
+provenance:
+  endpoint_data: Lawal--Kim HT14/SP14/SP30 are treatment-state endpoint pressure paths, not a continuous reaction extent
+  current_import: no official checksum-qualified Lawal--Kim artifact is recoverable from the repository-root history

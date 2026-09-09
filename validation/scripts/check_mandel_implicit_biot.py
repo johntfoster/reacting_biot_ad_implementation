@@ -18,8 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 APP_DIR = ROOT / "moose_app"
 APP_CANDIDATES = (
-    APP_DIR / "nonlinear_biot_ad-opt",
-    APP_DIR / "multicomponent_reactive_flow-opt",
+    APP_DIR / "reacting_biot_ad-opt",
 )
 APP = next((candidate for candidate in APP_CANDIDATES if candidate.is_file()), APP_CANDIDATES[0])
 DECK = APP_DIR / "test/tests/mandel_implicit_biot/mandel_water_q2_q1.i"

@@ -15,7 +15,7 @@ in the manuscript.
 ## Required Context
 
 In manuscript repositories, follow local instructions first. For the
-nonlinear Biot repository, read `AGENTS.md`, `VISION.md`,
+reacting nonlinear-Biot repository, read `AGENTS.md`, `VISION.md`,
 `paper/main.tex`, and `paper/defs.tex` before interpreting citation-backed manuscript text.
 
 If the repository has `agent_workflows/checklists/citation_verification.md`,

@@ -16,4 +16,6 @@ tools/agentctl check --profile manuscript
 
 The manuscript root is `paper/main.tex`, its generated output belongs in
 `paper/build/`, and research retrieval state belongs in
-`.agent-runtime/research/`.
+`.agent-runtime/research/`. The repository-local workflow serves the reacting
+reactant-solid + product-solid + water formulation; inherited poroplastic and
+Mandel assets are nonreactive regression baselines.

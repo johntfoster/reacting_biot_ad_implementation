@@ -1,6 +1,6 @@
 ---
 name: latex-manuscript-request-router
-description: Route LaTeX manuscript and repository requests for the nonlinear Biot implicit-AD paper. Use for manuscript interpretation, scoped edits, derivation audits, rendered-equation lookup, citation checks, display cleanup, MOOSE implementation planning, validation planning, or cross-track work.
+description: Route LaTeX manuscript and repository requests for the reacting nonlinear-Biot paper on a reactant solid, product solid, and water. Use for manuscript interpretation, scoped edits, derivation audits, traceability, validation planning, or cross-track work.
 ---
 
 # LaTeX Manuscript Request Router

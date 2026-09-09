@@ -1,5 +1,11 @@
-schema_version: 1
+schema_version: 2
 status: pass
+classification: inherited_nonreactive_regression_baseline
+scope: >-
+  Water-filled, single-solid Mandel consolidation inherited from the predecessor
+  repository. It protects the nonreactive mechanics and does not verify the
+  two-solid reaction mechanism, reaction kinetics, or a chemical-equilibrium
+  tangent introduced by the Phase 1 plan.
 benchmark: water-filled plane-strain Mandel consolidation
 evidence_class: analytical_benchmark_and_implementation_verification
 discretization:
@@ -69,11 +75,11 @@ finite_deformation_continuation:
       coarse_maximum_referential_solid_mass_drift_l2: 5.5393678735054e-05
 reproduction:
   build: make build
-  tests: make test
-  benchmark: make mandel
+  tests: make baseline-test
+  benchmark: make baseline-mandel
   figures: make figures
   paper: make paper
-  full: make reproduce
-  executable: moose_app/nonlinear_biot_ad-opt
+  full: make reproduce-baseline
+  executable: moose_app/reacting_biot_ad-opt
   input: moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i
 provenance: validation/provenance.yml

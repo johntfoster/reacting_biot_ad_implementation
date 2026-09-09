@@ -1,8 +1,8 @@
 #include "MooseMain.h"
-#include "NonlinearBiotADApp.h"
+#include "ReactingBiotADApp.h"
 
 int
 main(int argc, char * argv[])
 {
-  return Moose::main<NonlinearBiotADApp>(argc, argv);
+  return Moose::main<ReactingBiotADApp>(argc, argv);
 }

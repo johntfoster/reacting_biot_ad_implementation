@@ -1,6 +1,6 @@
 ---
 name: manuscript-narrative-review
-description: Review and revise the nonlinear Biot LaTeX manuscript for a rigorous, self-contained academic narrative without disrupting equation flow. Use for prose cleanup, equation-adjacent exposition, removal of development-note phrasing, redundancy review, or narrative consistency.
+description: Review and revise the reacting nonlinear-Biot LaTeX manuscript for a rigorous, self-contained account of the two-solid water-saturated formulation. Use for prose cleanup, equation-adjacent exposition, removal of development-note phrasing, redundancy review, or narrative consistency.
 ---
 
 # Manuscript Narrative Review
@@ -11,7 +11,7 @@ Revise manuscript prose so the paper reads as a self-contained theoretical artic
 
 ## Required Context
 
-For the nonlinear Biot manuscript, follow the repository instructions first:
+For the reacting nonlinear-Biot manuscript, follow the repository instructions first:
 
 1. Read `AGENTS.md` and `VISION.md`.
 2. For manuscript edits, read `paper/main.tex` and `paper/defs.tex`.

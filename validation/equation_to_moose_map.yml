@@ -1,168 +1,163 @@
-schema_version: 1
-scope: single-solid single-water finite-deformation Biot coefficient
+schema_version: 2
+scope: Phase 1 plan for reactant-solid + product-solid + water reacting nonlinear Biot
+configuration: common solid skeleton reference
+primary_fields:
+  displacement: u
+  equivalent_pore_pressure: p_E
+  reactant_material_mass: M_A
+  product_material_mass: M_B
+  transfer_potential: tau
+derived_fields:
+  - water material storage M_f
+  - phase fractions phi_A, phi_B, phi_f
+  - true specific volumes vbar_A, vbar_B
+  - allocations a_A, a_B
+  - frozen phase coefficients Bbar_A, Bbar_B
+  - aggregate coefficient B
+  - reaction rate r and phase sources c_xi_plus
+  - reference water flux W_f
 mappings:
-- id: solid_kinematics
-  paper_equations:
-  - eq:skeleton-kinematics
-  moose_objects:
-  - ADSolidReferenceKinematics
+  - id: common_skeleton_kinematics
+    manuscript_equations:
+      - eq:common-skeleton-kinematics
+      - eq:two-solid-distension-decomposition
+    object_family: material
+    planned_objects:
+      - ADReactingBiotSkeletonKinematics
+    consumes:
+      - u
+    provides:
+      - F
+      - J
+      - skeleton_velocity
+    test: reacting_kinematics_rigid_motion
+    status: planned
+  - id: solid_material_masses
+    manuscript_equations:
+      - eq:solid-reference-reaction-balance
+      - eq:balanced-mechanism-constraint
+    object_family: kernel_and_material
+    planned_objects:
+      - ADReactingBiotReactionSourceMaterial
+      - ADReactingBiotSolidMassBalance
+    consumes:
+      - M_A
+      - M_B
+      - reaction_rate
+    provides:
+      - c_A_plus
+      - c_B_plus
+    test: reacting_sealed_zero_dimensional_stoichiometry
+    status: planned
+  - id: phase_allocation_and_storage
+    manuscript_equations:
+      - eq:true-solid-mass-identity
+      - eq:reacting-allocation-mass-identity
+      - eq:allocation-from-true-volume
+      - eq:phase-fraction-from-material-mass
+      - eq:derived-water-material-storage
+    object_family: material
+    planned_objects:
+      - ADReactingBiotTwoSolidPhaseState
+      - ADReactingBiotWaterStorageMaterial
+    consumes:
+      - J
+      - p_E
+      - M_A
+      - M_B
+    provides:
+      - vbar_A
+      - vbar_B
+      - a_A
+      - a_B
+      - phi_A
+      - phi_B
+      - phi_f
+      - M_f
+    test: reacting_phase_state_admissibility
+    status: planned
+  - id: frozen_fixed_pressure_tangent
+    manuscript_equations:
+      - eq:phase-fixed-pressure-specific-volume
+      - eq:frozen-phase-specific-volume-tangent
+      - eq:frozen-phase-biot-coefficient
+      - eq:aggregate-frozen-biot-coefficient
+    object_family: material
+    planned_objects:
+      - ADReactingBiotFixedPressureTangentMaterial
+      - ADReactingBiotAggregateCoefficientMaterial
+    held_fixed:
+      - p_E
+      - M_A
+      - M_B
+      - isochoric skeleton deformation
+      - current internal state
+    provides:
+      - T_A
+      - T_B
+      - Bbar_A
+      - Bbar_B
+      - B
+    test: reacting_phase_and_aggregate_tangent_centered_difference
+    status: planned
+  - id: reaction_force_and_transfer_potential
+    manuscript_equations:
+      - eq:phase-transfer-work-recovery
+      - eq:transfer-reference-normalization
+      - eq:transfer-potential-evolution
+      - eq:mass-based-reaction-force
+      - eq:dissipative-reaction-kinetics
+    object_family: material_and_kernel
+    planned_objects:
+      - ADReactingBiotTransferWorkMaterial
+      - ADReactingBiotReactionKineticsMaterial
+      - ADReactingBiotTransferPotentialEvolution
+    test: reacting_transfer_gauge_and_dissipation
+    status: planned
+  - id: water_balance_and_flux
+    manuscript_equations:
+      - eq:reference-water-reaction-balance
+      - eq:reference-conversion-corrected-mobility
+      - eq:reaction-corrected-reference-darcy-flux
+    object_family: material_and_kernel
+    planned_objects:
+      - ADReactingBiotReferenceDarcyFluxMaterial
+      - ADReactingBiotWaterMassBalance
+    consumes:
+      - p_E
+      - M_A
+      - M_B
+      - tau
+      - reaction_rate
+    test: reacting_water_storage_and_flux_mms
+    status: planned
+  - id: momentum_and_reaction_insertion
+    manuscript_equations:
+      - eq:aggregate-reference-biot-stress
+      - eq:reference-overall-momentum-reaction-insertion
+    object_family: material_and_kernel
+    planned_objects:
+      - ADReactingBiotReferenceStressMaterial
+      - ADReactingBiotMomentum
+      - ADReactingBiotReactionMomentumInsertion
+    consumes:
+      - u
+      - p_E
+      - M_A
+      - M_B
+      - tau
+    test: reacting_momentum_mms_and_petsc_jacobian
+    status: planned
+inherited_nonreactive_baseline:
+  app: ReactingBiotADApp
+  executable: moose_app/reacting_biot_ad-opt
   tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_verification
-- id: solid_spatial_mass_balance
-  paper_equations:
-  - eq:spatial-solid-mass-balance
-  - eq:reference-solid-mass-balance
-  - eq:solid-mass-weak-residual
-  moose_objects:
-  - ADBinarySolidSpatialMassMaterial
-  - ADReferenceMaterialStorageRateTerm
-  variables:
-  - Q2 solid partial density stored in reference-normalized form
-  tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_bdf2
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: local_mineral_state
-  paper_equations:
-  - eq:general-local-constitutive-system
-  - eq:local-material-mass-constraint
-  - eq:local-mineral-eos-constraint
-  - eq:verification-mineral-factors
-  moose_objects:
-  - ADLocalElasticMineralBiotMaterial
-  outputs:
-  - elastic intrinsic solid density stored in reference-normalized form
-  - solid volume fraction
-  - material rates
-  - constraint residuals and partial derivatives
-  - closed-form Biot oracle
-  tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: fixed_pressure_biot_tangent
-  paper_equations:
-  - eq:finite-deformation-biot-coefficient
-  - eq:implicit-local-state-tangent
-  - eq:constrained-mineral-jacobian-tangent
-  - eq:general-implicit-biot-coefficient
-  - eq:elastic-finite-deformation-biot-coefficient
-  moose_objects:
-  - ADConstrainedSkeletonBiotMaterial
-  - ADLocalElasticMineralBiotMaterial
-  production_output: ADConstrainedSkeletonBiotMaterial supplies solid_biot_coefficient from the dense
-    AD-valued implicit tangent
-  verification_oracle: ADLocalElasticMineralBiotMaterial supplies elastic_biot_closed_form under a separate
-    property name
-  tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: stress_and_momentum
-  paper_equations:
-  - eq:total-first-piola-stress
-  - eq:momentum-weak-residual
-  moose_objects:
-  - ADVolumetricBarotropicSkeletonStressMaterial
-  - ADReferenceSolidStressMaterial
-  - ADReferenceSolidMomentum
-  tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_jacobian
-- id: water_mass_balance
-  paper_equations:
-  - eq:reference-water-mass-balance
-  - eq:barotropic-water-density
-  - eq:water-pressure-weak-residual
-  moose_objects:
-  - ADBiotPressureStorageMaterial
-  - ADReferenceMaterialStorageRateTerm
-  time_discretization: AD time kernel using pressure, solid-volume-fraction, and displacement-gradient
-    rates supplied by the selected MOOSE time integrator
-  tests:
-  - mandel_water_q2_q1_bdf2
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: water_darcy_flux
-  paper_equations:
-  - eq:reference-darcy-flux
-  - eq:water-pressure-weak-residual
-  moose_objects:
-  - ADBiotDarcyReferenceFluxMaterial
-  - ADReferenceComponentFluxTerm
-  tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: mandel_discretization
-  paper_equations:
-  - eq:finite-element-spaces
-  - eq:mandel-boundary-conditions
-  variables:
-  - Q2 displacement
-  - continuous Q1 water pressure
-  - Q2 solid partial density
-  pressure_enrichment: false
-  tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: prescribed_deformation_helper
-  paper_equations:
-  - eq:skeleton-kinematics
-  moose_objects:
-  - ADConstantDeformationGradientMaterial
-  role: Homogeneous AD axial deformation with optional superposed rotation for constitutive tests
-  tests:
-  - implicit_plastic_active_jacobian
-  - implicit_plastic_consistency
-- id: implicit_poroplastic_state
-  paper_equations:
-  - eq:coupled-skeleton-mineral-energy
-  - eq:local-material-mass-constraint
-  - eq:local-mineral-eos-constraint
-  - eq:implicit-local-state-tangent
-  - eq:poroplastic-biot-correction
-  - eq:mandel-driving-stress
-  - eq:plastic-exponential-update
-  - eq:implicit-plastic-flow-increment
-  - eq:discrete-consistency
-  moose_objects:
-  - ADImplicitPoroplasticBiotMaterial
-  configuration: solid reference; symmetric flow in intermediate configuration
-  inputs:
-  - AD deformation gradient
-  - AD pressure
-  - previous plastic factor
-  outputs:
-  - current AD plastic and elastic factors
-  - mineral density
-  - solid volume fraction
-  - Biot coefficient
-  - single-prime Kirchhoff and total first Piola stresses
-  assumptions:
-  - isotropic energy
-  - constant reference solid mass
-  - smooth Drucker-Prager cone
-  - nonassociated dilation
-  - no hardening or apex branch
-  tests:
-  - implicit_plastic_active_jacobian
-  - implicit_plastic_consistency
-- id: constitutive_verification_residuals
-  paper_equations:
-  - sec:nested-automatic-differentiation
-  moose_objects:
-  - ADMaterialPropertyResidual
-  - ADMaterialScalarL2Error
-  role: algebraic AD material probes and spatial error norms
-  tests:
-  - implicit_plastic_active_jacobian
-  - mandel_water_q2_q1_verification
-legacy_prototypes:
-  objects:
-  - ADTensorialPoroplasticBiotMaterial
-  - ADDruckerPragerPoroplasticBiotMaterial
-  - ADPlasticStateBiotMaterial
-  - ADPoroplasticBiotCoefficientMaterial
-  evidence_status: not used by current manuscript
-  audit: validation/manuscript_constitutive_audit_2026-09-08.md
+    - mandel_water_q2_q1
+    - implicit_poroplastic
+  scope: Registration and nonreactive AD regression only; not evidence for reacting closures.
+  status: retained
+deferred:
+  - chemical-equilibrium tangent
+  - water-reservoir control problem
+  - active-set inventory tangent
+  - Lawal--Kim endpoint comparison

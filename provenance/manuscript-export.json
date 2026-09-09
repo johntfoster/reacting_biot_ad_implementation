@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Paths belonging to the public nonlinear-Biot paper and reproducibility repository.",
+  "description": "Paths belonging to the public reacting nonlinear-Biot paper and reproducibility repository.",
   "paths": [
     ".latexmkrc",
     ".vscode",

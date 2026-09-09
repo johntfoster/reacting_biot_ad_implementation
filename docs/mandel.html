@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mandel benchmark — Nonlinear-Biot AD</title>
+  <title>Mandel benchmark — Reacting nonlinear-Biot AD</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html">
-      Nonlinear-Biot AD
+      Reacting nonlinear-Biot AD
       <span class="tag">Finite-deformation Biot coefficient · spatial mass balances</span>
     </a>
     <nav>
@@ -25,6 +25,7 @@
 </header>
 
 <main>
+    <p><strong>Inherited nonreactive baseline.</strong> This page documents a preserved regression asset; it is not evidence for the Phase 1 reactant-solid + product-solid + water formulation.</p>
   <div class="container">
     <div class="breadcrumbs"><a href="index.html">Home</a> / Mandel benchmark</div>
 
@@ -117,7 +118,7 @@
           <span class="why">Why: reports the Biot-identity, mineral-EOS, and referential-mass diagnostics used by the acceptance gates.</span>
         </li>
         <li>
-          <a href="source.html?f=../moose_app/src/base/NonlinearBiotADApp.C">NonlinearBiotADApp</a>
+          <a href="source.html?f=../moose_app/src/base/ReactingBiotADApp.C">ReactingBiotADApp</a>
           <span class="desc">Application object that registers every material, kernel, and postprocessor.</span>
           <span class="why">Why: the executable entry point of the minimal MOOSE application.</span>
         </li>
@@ -200,8 +201,8 @@
       <h2>Reproduce</h2>
       <p>Build, run, verify, and plot this example with:</p>
       <pre><code>make build
-make test        # Mandel smoke / BDF2 / verification / Jacobian tests
-make mandel      # full analytical + AD verification
+make baseline-test        # Mandel smoke / BDF2 / verification / Jacobian tests
+make baseline-mandel      # full analytical + AD verification
 make figures     # regenerate the figures above</code></pre>
       <p>See <a href="reproduction.html">Reproduce</a> for the complete manuscript pipeline.</p>
     </section>

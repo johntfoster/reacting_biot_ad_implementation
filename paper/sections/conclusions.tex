@@ -1,33 +1,60 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-We developed an implicit finite-deformation Biot coefficient for a saturated
-solid with compressible mineral and plastic distention.  True deformation
-measures intrinsic solid volume change, while distention determines its
-occupation of mixture volume.  Solid mass and the mineral EOS constrain the
-local state.  Their fixed-pressure tangent gives the coefficient that connects
-the two effective stresses and supplies the pressure contribution to momentum.
+We established the Phase 1 formulation for a reactant solid, product solid,
+and water sharing one finite-deformation skeleton. The primary fields are
+displacement, pore pressure, two solid material masses, and a transfer
+potential. Their closures distinguish true-solid deformation from phase
+allocation, produce frozen fixed-pressure phase tangents and aggregate Biot
+coupling, and place the same balanced reaction in mass, flux, and momentum
+equations. The reacting implementation remains planned rather than claimed:
+the imported single-solid package is an inherited nonreactive regression
+baseline.
 
-The constitutive derivative defining the coefficient holds the current
-plastic state fixed.  The active return mapping evolves that state, and the
-outer AD derivative retains its effect on both stress and coefficient.  An
-implicit exponential update enforces flow and yield consistency at the same
-returned state.  Independent mass, EOS, energy-derived stress, flow,
-determinant, and derivative checks verify this construction on the smooth
-Drucker--Prager branch.
+The remaining paragraphs define the evidence and provenance boundary that
+govern the next implementation phase.
 
-The material-point results show how plastic distention carries loading history
-into the coefficient and changes its unloading response.  At nonzero pore
-pressure, that change feeds back into plastic flow through the single-prime
-stress.  The direction and magnitude of the effect follow from the chosen
-energy and flow law.  The coefficient is therefore part of the evolving
-constitutive response, with a role in subsequent deformation as well as in
-the current pressure contribution to stress.
+\subsection{Verification sequence}
+\label{sec:reacting-verification-sequence}
 
-The coupled finite-element calculations verify the elastic specialization
-against the Mandel pressure and displacement solution and resolve coefficient
-evolution during finite compression.  These results separate active
-constitutive verification, the coupled elastic benchmark, numerical
-sensitivity, and physical validation.  The next extension is an active
-poroplastic boundary-value problem with consistent plastic contributions to
-water storage, followed by calibration and comparison with material data.
+The local phase-state material must first satisfy the two material-mass
+identities, saturation, positive fractions, and the phase equations of state.
+For each phase and the aggregate coefficient, its AD frozen tangent must agree
+with a centered difference of \(\vbar_s\) at fixed \(p_E\), \(M_A\),
+\(M_B\), and internal state. The resulting local verification conditions are
+\begin{equation}
+ \left|\bar B_s^{\mathrm{AD}}-\bar B_s^{\mathrm{FD}}\right|\to0,
+ \qquad
+ \left|B^{\mathrm{AD}}-B^{\mathrm{FD}}\right|\to0
+ \quad\text{under tangent refinement}.
+ \label{eq:phase1-tangent-verification-condition}
+\end{equation}
+The limits are numerical tolerances selected with the first implementation;
+they are not yet reported results.
+
+Next, a sealed zero-dimensional test must close
+\cref{eq:balanced-mechanism-constraint} to roundoff and retain nonnegative
+inventories. A zero-rate case must reproduce the nonreactive reduction exactly.
+One-dimensional manufactured solutions then isolate the solid balances,
+derived water storage, reference flux, and insertion force. PETSc finite-
+difference comparisons test the assembled outer AD Jacobian. Mesh/time
+convergence and drained/undrained finite-deformation cases complete the
+implementation-verification sequence. These stages are recorded as planned in
+the validation matrix rather than passed in Phase 1.
+
+\subsection{Endpoint data and provenance}
+\label{sec:endpoint-data-provenance}
+
+Lawal--Kim HT14, SP14, and SP30 are treatment-state endpoint pressure paths.
+They may be used in a future comparison only after an official historical
+artifact is recovered from the nonlinear repository root history with its
+source location, file hash, extraction procedure, and unit convention
+recorded. The endpoint paths are not a continuous reaction coordinate and do
+not identify a kinetic law. No Lawal--Kim data are imported in the current
+repository because the available repository-root history contains only the
+documented snapshot receipt and no checksum-qualified official artifact.
+
+The imported poroplastic, sandstone, and Mandel records remain separately
+listed as inherited nonreactive baseline evidence. Their checksums and source
+receipt remain in the provenance files, so an updated reacting artifact cannot
+be mistaken for a baseline record.

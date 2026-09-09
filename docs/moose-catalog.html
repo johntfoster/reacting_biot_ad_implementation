@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MOOSE object catalog — Nonlinear-Biot AD</title>
+  <title>MOOSE object catalog — Reacting nonlinear-Biot AD</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html">
-      Nonlinear-Biot AD
+      Reacting nonlinear-Biot AD
       <span class="tag">Finite-deformation Biot coefficient · spatial mass balances</span>
     </a>
     <nav>
@@ -25,6 +25,7 @@
 </header>
 
 <main>
+    <p><strong>Phase 1 note.</strong> The catalog includes inherited nonreactive objects and planned reacting objects. Consult <code>validation/equation_to_moose_map.yml</code> for implementation status.</p>
   <div class="container">
     <div class="breadcrumbs"><a href="index.html">Home</a> / MOOSE catalog</div>
 
@@ -147,7 +148,7 @@
           <span class="why">Why: reports the Biot-identity, mineral-EOS, and referential-mass diagnostics.</span>
         </li>
         <li>
-          <a href="source.html?f=../moose_app/src/base/NonlinearBiotADApp.C">NonlinearBiotADApp</a>
+          <a href="source.html?f=../moose_app/src/base/ReactingBiotADApp.C">ReactingBiotADApp</a>
           <span class="desc">Application object registering all materials, kernels, and postprocessors.</span>
           <span class="why">Why: the minimal MOOSE application entry point.</span>
         </li>

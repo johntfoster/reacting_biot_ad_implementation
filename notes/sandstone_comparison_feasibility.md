@@ -1,6 +1,6 @@
 # Sandstone comparison: A (feasibility) result and B (calibration) status
 
-Date: 2026-09-04. Owner: nonlinear-Biot manuscript (experimental-comparison
+Date: 2026-09-04. Owner: inherited nonreactive baseline record (experimental-comparison
 track).  Data source: Ingraham et al. 2017, Castlegate sandstone, the PUBLISHED
 copy in `references/pdfs/ingraham-2017-biot-coefficient-high-mean-stresses-
 sandstone-published.pdf` (Elsevier, IJRMSS 96 (2017) 1-10,

@@ -1,99 +1,69 @@
-# Spatial mass balances and nonlinear Biot coefficient
+# Reacting nonlinear-Biot AD implementation
 
-This repository contains the manuscript, minimal MOOSE application, validation
-data, and agent workflow for computing a finite-deformation Biot coefficient
-from a general fixed-pressure local constitutive update.  The elastic mineral
-response supplies an analytical verification specialization. An implicit
-poroplastic material verifies active history and pressure coupling.
+`reacting_biot_ad_implementation` is a standalone manuscript and MOOSE
+workspace for a water-saturated reacting porous mixture with a reactant solid,
+a product solid, and one common finite-deformation skeleton. The Phase 1
+formulation uses displacement, equivalent pore pressure, two referential solid
+masses, and a transfer potential as primary fields. It derives water storage,
+phase allocations, volume fractions, fixed-pressure frozen-reaction phase
+tangents, aggregate nonlinear Biot coupling, a reaction-corrected Darcy flux,
+and reaction momentum insertion.
 
-The physical specialization contains one deformable solid and one water phase.
-The global fields are Q2 displacement, continuous Q1 water pressure, and Q2
-solid partial density. Spatial solid mass balance evolves the partial density;
-the local constitutive update supplies intrinsic solid density, solid volume
-fraction, and any inelastic internal variables. Implicit differentiation of the
-complete local residual system supplies the fixed-pressure Biot coefficient.
-The elastic closure supplies analytical and centered-difference tests of this
-general path. Spatial water mass balance
-uses a barotropic pressure--density equation of state. The Biot transform maps
-the constitutive double-prime stress to the single-prime material stress and
-the total mixture stress. These local dependencies remain in the outer MOOSE
-automatic-differentiation Jacobian.
+The app is named `ReactingBiotADApp`; its executable is
+`moose_app/reacting_biot_ad-opt`.
 
-The water-filled Mandel benchmark compares spatial pressure and displacement
-profiles with the analytical plane-strain solution. A finite-deformation
-continuation reports the departure of the Biot coefficient from its reference
-value and provides two-dimensional Biot-coefficient and solid-density
-snapshots. The discretization has no pressure enrichment or EG operators.
+## Current status
 
-The plastic demonstration uses `ADImplicitPoroplasticBiotMaterial`. Its current
-plastic state remains active in the outer AD calculation, while the derivative
-defining B fixes that state. Run `make plastic` to verify the physical identities
-and regenerate the material-point data. Earlier plastic prototypes remain in
-the archive; their physical limitations are recorded in
-`validation/manuscript_constitutive_audit_2026-09-08.md`.
+Phase 1 establishes the rebrand, governing-equation manuscript, implementation
+map, and data/provenance boundary. The imported single-solid Mandel,
+poroplastic, and sandstone artifacts are retained as an **inherited nonreactive
+regression baseline**. They are not the reacting implementation and do not
+verify reaction kinetics.
 
-## Repository layout
+The first reacting tangent is frozen at fixed reacted phase masses and fixed
+pore pressure. Chemical-equilibrium/relaxation tangents are deferred until a
+water-reservoir control problem, inventory active set, and finite-difference
+oracle are stated.
 
-- `paper/` — canonical LaTeX manuscript rooted at `paper/main.tex`
-- `moose_app/` — standalone minimal MOOSE application and focused tests
-- `moose/` — shared-source manifest and synchronization state
-- `validation/` — analytical comparisons, curated data, and traceability
-- `scripts/` — figure, extraction, provenance, and repository-validation tools
-- `agent_environment/` — portable manuscript, research, and MOOSE skills
-- `agent_workflows/` — Biot-specific routing, checklists, and failure triage
+## Layout
 
-## Agentic work
+- `paper/` — canonical six-section Phase 1 manuscript rooted at `paper/main.tex`
+- `moose_app/` — standalone `ReactingBiotADApp` plus inherited baseline tests
+- `validation/` — Phase 1 equation map, traceability plan, baseline records,
+  and future acceptance gates
+- `provenance/` — import receipt, AI disclosure, and historical-data scope
+- `docs/` — repository landing and inherited-baseline documentation
+- `agent_environment/`, `agent_workflows/`, `tools/` — self-contained workflow
 
-Start every repository task with:
+## Reproduce available baselines
 
-```sh
-tools/agentctl route "describe the task"
-```
-
-The repository can be used as a complete manuscript workspace without another
-checkout. `AGENTS.md` identifies `paper/main.tex` as the source of truth and
-defines the manuscript build, citation, equation, and MOOSE workflows.
-
-Shared MOOSE files are synchronized with the authoritative general simulator
-repository. A successful pull records its local location in the ignored
-`.agent-runtime/master_repository` file:
-
-```sh
-tools/sync_biot_moose.py check
-tools/sync_biot_moose.py pull --master PATH_TO_MASTER
-tools/sync_biot_moose.py push
-```
-
-An agent may edit shared MOOSE files here. `push` copies those edits to the
-master only when its files still match the recorded base; divergent edits fail
-without overwriting either repository.
-
-## Reproduce
-
-The setup skill pins MOOSE commit
-`abafb58b67a6037c6723ffeb19647c84484466da` and the tested Conda package
-versions. Inspect the environment without changing it:
+Inspect the local MOOSE toolchain without changing it:
 
 ```sh
 agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh status
 ```
 
-Provision missing dependencies only when authorized:
+If it is configured, build the app and run the inherited regression suite:
 
 ```sh
-agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh setup
+make build
+make baseline-test
 ```
 
-Build, run the Mandel and Q1 Jacobian tests, regenerate figures and manuscript,
-and validate the package with:
+Build the Phase 1 manuscript and audit repository structure:
 
 ```sh
-make reproduce
+make paper
+make validate
 ```
 
-Useful focused targets are `make build`, `make test`, `make mandel`, `make
-figures`, `make paper`, `make validate`, and `make sync-check`.
+`make reproduce-baseline` performs only the currently available nonreactive
+checks. The future reacting verification sequence is recorded in
+`validation/acceptance.yml`; it must not be represented as completed.
 
-The numerical results constitute implementation verification, analytical
-benchmark comparison, and synthetic finite-deformation discrimination. They do
-not constitute material-specific physical validation.
+## Provenance
+
+The repository was created from a documented nonlinear-Biot snapshot. See
+`IMPORT_PROVENANCE.md` and `provenance/inherited_baseline.yml`. Historical
+Lawal--Kim data are not included in Phase 1 because the current repository-root
+history does not recover an official source artifact with a checksum.

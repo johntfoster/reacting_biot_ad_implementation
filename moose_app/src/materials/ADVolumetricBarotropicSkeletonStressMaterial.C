@@ -2,7 +2,7 @@
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADVolumetricBarotropicSkeletonStressMaterial);
+registerMooseObject("ReactingBiotADApp", ADVolumetricBarotropicSkeletonStressMaterial);
 
 InputParameters
 ADVolumetricBarotropicSkeletonStressMaterial::validParams()

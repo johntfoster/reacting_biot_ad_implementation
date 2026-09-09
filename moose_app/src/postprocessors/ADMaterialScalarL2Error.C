@@ -5,7 +5,7 @@
 
 #include <cmath>
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADMaterialScalarL2Error);
+registerMooseObject("ReactingBiotADApp", ADMaterialScalarL2Error);
 
 InputParameters
 ADMaterialScalarL2Error::validParams()

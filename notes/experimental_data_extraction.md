@@ -1,6 +1,6 @@
 # Experimental data extraction: Biot-coefficient evolution under high mean stress
 
-Date: 2026-09-04. Owner: nonlinear-Biot manuscript (experimental-comparison track).
+Date: 2026-09-04. Owner: inherited nonreactive baseline record (experimental-comparison track).
 Companion: `notes/experimental_literature_review.md`.
 
 ## PDF inventory (`references/pdfs/`)

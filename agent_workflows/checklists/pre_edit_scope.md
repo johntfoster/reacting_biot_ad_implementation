@@ -17,11 +17,12 @@
 
 ## Implementation
 
-- Run `tools/sync_biot_moose.py check` and map each object to a manuscript
-  equation or solid-water reduction.
+- Map each object to a manuscript equation or the explicit inherited
+  nonreactive baseline scope. Do not require another repository checkout.
 - Classify it as kernel, material, user object, action, BC, test, deck,
   postprocessor, or documentation.
-- Record added closures, linearizations, variables, and weak-form assumptions.
+- Record added closures, linearizations, primary/derived variables,
+  frozen-versus-relaxed tangent status, and weak-form assumptions.
 
 ## Validation
 

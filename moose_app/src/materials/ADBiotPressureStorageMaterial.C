@@ -2,7 +2,7 @@
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADBiotPressureStorageMaterial);
+registerMooseObject("ReactingBiotADApp", ADBiotPressureStorageMaterial);
 
 InputParameters
 ADBiotPressureStorageMaterial::validParams()

@@ -2,7 +2,7 @@
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADBinarySolidSpatialMassMaterial);
+registerMooseObject("ReactingBiotADApp", ADBinarySolidSpatialMassMaterial);
 
 InputParameters
 ADBinarySolidSpatialMassMaterial::validParams()

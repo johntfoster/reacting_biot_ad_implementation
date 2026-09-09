@@ -1,23 +1,23 @@
-# MOOSE implementation plan: Drucker-Prager-type poroplasticity with implicit B
+# Archived baseline plan: Drucker-Prager-type poroplasticity with implicit B
 
-Status: plan for the rate-independent backward-Euler AD return-mapping prototype
-(option (i), committed in manuscript Sec. 2.5-2.6 and Sec. 3).
-Date: 2026-09-04.  Owner: nonlinear-Biot MOOSE app (`moose_app/`), Biot-side
-patch until imported through the shared-source master.
+Status: inherited nonreactive baseline record. It is not a Phase 1 reacting
+implementation plan; the authoritative two-solid plan is `PLAN.md` and the
+equation-to-MOOSE map. Retain this record only to preserve existing regression
+context.
+Date: 2026-09-04.  Owner: reacting nonlinear-Biot MOOSE app (`moose_app/`), Biot-side
+patch retained as a self-contained inherited baseline record.
 Authoritative theory: manuscript `finite_deformation_biot.tex` Sec. 2.4-2.6 and
 `implicit_ad_implementation.tex` Sec. 3; model spec `plastic_biot_model_spec.md`
 (Sec. 1b, 3, 3b, 5); validated equations map in `validation/equation_to_moose_map.yml`.
 
-## 0. Registration and shared-source facts (verified)
+## 0. Inherited baseline registration facts
 
-- The application is `NonlinearBiotADApp` (binary `nonlinear_biot_ad-opt`), but
-  `registerAll` registers objects under the label `MulticomponentReactiveFlowApp`
-  (`Registry::registerObjectsTo(factory, {"MulticomponentReactiveFlowApp"})`) and
-  `registerKnownLabel` lists both.  Shared-style sources in this repo therefore
-  call `registerMooseObject("MulticomponentReactiveFlowApp", Class)`.
-- New `moose_app/` sources build automatically (wildcard); they are not in
-  `moose/sync_manifest.json` until deliberately shared.  Keep the new material
-  Biot-side for now; sharing is a separate `tools/sync_biot_moose.py` step.
+- The application is `ReactingBiotADApp` (binary `reacting_biot_ad-opt`).
+  `registerAll` and every local `registerMooseObject` use the
+  `ReactingBiotADApp` label.
+- New `moose_app/` sources build automatically (wildcard) and belong to this
+  repository alone. No external checkout, manifest, or sharing workflow is
+  required.
 - Do not weaken or redefine existing tests (AGENTS.md).  The elastic Mandel
   results are the E-1 collapse oracle and must be reproduced by the new material
   in its inactive-yield limit.
@@ -91,7 +91,7 @@ B follows from the fixed-pressure tangent of this converged system (repo eq. 37)
 
 - `moose_app/include/materials/ADDruckerPragerPoroplasticBiotMaterial.h`
 - `moose_app/src/materials/ADDruckerPragerPoroplasticBiotMaterial.C`
-  (registerMooseObject("MulticomponentReactiveFlowApp", ...)).
+  (registerMooseObject("ReactingBiotADApp", ...)).
 - Test deck under `moose_app/test/tests/poroplastic_biot/`: a drained/undrained
   uniform compression case and an inactive-yield collapse case against the
   existing elastic reference; jacobian test analogous to
@@ -108,7 +108,7 @@ B follows from the fixed-pressure tangent of this converged system (repo eq. 37)
 ## 6. Out of scope for the prototype (later)
 
 10/20/30% platen-compression continuation studies and the Delta-B-vs-elastic
-figure; provenance/records update; sharing the new source through the master.
+figure; provenance/records update; and any future reacting implementation.
 
 ## 7. M3 (B feedback) - design, verified constraint, route decision
 
@@ -118,11 +118,10 @@ verify E-1 (a^p=1 reproduces elastic B) and demonstrate Delta B = B_plastic -
 B_elastic under compression.
 
 VERIFIED CONSTRAINT: `ADLocalElasticMineralBiotMaterial` and
-`ADConstrainedSkeletonBiotMaterial` are BOTH in `moose/sync_manifest.json`
-(shared with the authoritative simulator master).  Editing their phi_s / residual
-semantics to absorb a^p triggers the AGENTS.md shared-source contract
-(`tools/sync_biot_moose.py check` before, `push` after) and edits the sibling
-master repo.  Do not modify them without that workflow.
+`ADConstrainedSkeletonBiotMaterial` are inherited nonreactive baseline objects.
+Do not change their single-solid semantics while establishing the Phase 1
+reacting plan; any later local change requires an equation-map update and a
+baseline regression, but never an external checkout or export.
 
 M3 routes:
 - Route A-additive (recommended): new app-local (non-shared) self-contained
@@ -134,10 +133,10 @@ M3 routes:
   tangent formula as the shared generic material.  New deck wires this material
   (not the shared chain).  E-1: set a^p=1 and compare B against the shared
   elastic chain / closed-form oracle in a single element; then a^p>1 gives B(a^p).
-- Route shared-edit (cross-repo, only with approval): thread a^p into the shared
-  local-state material phi_s/residuals, extend the generic constraint/state
-  lists, run the sync check -> edit -> push workflow against the master checkout.
+- Route baseline-edit (deferred): thread a^p into the inherited local-state
+  material only after defining and verifying the new local semantics in this
+  repository.
 
-Decision needed before implementing M3: Route A-additive (app-local, no master
-repo touch) vs Route shared-edit (needs master checkout + sync push).  Route A
-is recommended for the Delta-B demonstration and keeps shared files byte-identical.
+Decision needed before implementing M3: Route A-additive (new local object) vs
+Route baseline-edit (change the inherited object after traceability review).
+Neither route relies on another repository.

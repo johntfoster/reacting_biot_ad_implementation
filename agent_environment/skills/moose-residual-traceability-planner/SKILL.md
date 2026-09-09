@@ -1,6 +1,6 @@
 ---
 name: moose-residual-traceability-planner
-description: Plan traceable MOOSE implementation objects from the nonlinear Biot manuscript equations and solid-water reduction. Use when changing kernels, materials, boundary conditions, tests, Mandel examples, weak forms, AD properties, or validation links.
+description: Plan traceable MOOSE implementation objects from the reacting nonlinear-Biot manuscript equations for a reactant solid, product solid, and water. Use when changing kernels, materials, balances, fluxes, reaction closures, tests, weak forms, AD properties, or validation links.
 ---
 
 # MOOSE Residual Traceability Planner

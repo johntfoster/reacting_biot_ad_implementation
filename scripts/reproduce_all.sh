@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# Reproduce all manuscript results from a clean clone.
+# Reproduce the available Phase 1 package from a clean clone.
 #
 # Runs, in order:
 #   0. environment status
-#   1. shared-source integrity check
-#   2. MOOSE application build
-#   3. full MOOSE test suite (Mandel + poroplastic)
-#   4. poroplastic validation-data curation and verification gates
-#   5. Mandel analytical + AD verification
-#   6. figure regeneration
-#   7. manuscript build
-#   8. provenance hashes and repository validation
+#   1. MOOSE application build
+#   2. inherited nonreactive MOOSE regression suite
+#   3. inherited material-point and Mandel baseline checks
+#   4. figure regeneration for inherited documentation
+#   5. Phase 1 manuscript build
+#   6. provenance hashes and repository validation
 #
 # Stops on the first failing step. Requirements are pinned by the
 # setup-moose-conda skill; run its `setup` once if the environment is missing.
@@ -27,28 +25,23 @@ step() { printf '\n\033[1;34m== %s ==\033[0m\n' "$*"; }
 step "0. Environment status"
 "${env_script}" status || true
 
-step "1. Shared-source integrity check"
-tools/sync_biot_moose.py check
-
-step "2. Build the MOOSE application"
+step "1. Build the MOOSE application"
 make build
 
-step "3. Run all MOOSE tests (Mandel + poroplastic)"
-make test
+step "2. Run inherited nonreactive MOOSE tests"
+make baseline-test
 
-step "4. Regenerate and verify implicit poroplastic data"
-make plastic
+step "3. Verify inherited material-point and Mandel baselines"
+make baseline-poroplastic
+make baseline-mandel
 
-step "5. Mandel analytical + AD verification"
-make mandel
-
-step "6. Regenerate figures"
+step "4. Regenerate inherited baseline figures"
 make figures
 
-step "7. Build the manuscript"
+step "5. Build the Phase 1 manuscript"
 make paper
 
-step "8. Provenance and repository validation"
+step "6. Provenance and repository validation"
 make provenance
 make validate
 

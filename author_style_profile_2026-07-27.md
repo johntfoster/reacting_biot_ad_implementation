@@ -134,12 +134,15 @@ preferences.
 
 ## Vocabulary for the current manuscript
 
-Prefer “solid intrinsic density,” “solid volume fraction,” “solid-reference
-Jacobian,” “fixed-pressure tangent,” and “outer automatic-differentiation
-Jacobian” when those are the quantities being calculated. Distinguish the
-intrinsic solid density from the bulk solid partial density. Distinguish the
-local implicit constitutive tangent from the global finite-element Jacobian.
-Use “continuous Q1 water pressure” for the Mandel discretization.
+For the reacting manuscript, prefer “reactant material mass,” “product
+material mass,” “true-solid specific volume,” “phase allocation,”
+“common-skeleton Jacobian,” “frozen-reaction fixed-pressure tangent,” and
+“aggregate nonlinear Biot coefficient” when those are the quantities being
+calculated. Distinguish phase intrinsic density from partial density, and
+distinguish a phase coefficient \(\bar B_s\) from aggregate \(B\). Distinguish
+the local fixed-pressure tangent from the global finite-element Jacobian. Use
+“inherited nonreactive regression baseline” for the Mandel and poroplastic
+assets; do not describe them as the reacting contribution.
 
 ## Draft artifacts not to imitate
 
@@ -164,11 +167,11 @@ Use “continuous Q1 water pressure” for the Mandel discretization.
 - Preserve accepted equations, symbols, labels, citations, and constitutive
   distinctions unless the task explicitly changes them or a technical audit
   identifies an error.
-- Preserve the distinction between intrinsic and bulk solid density, between
-  the fixed-pressure inner tangent and the outer AD derivative, and between the
-  reference Biot coefficient and its finite-deformation value.
-- Preserve solid mass conservation and the mineral EOS as solved equations in
-  the numerical presentation.
+- Preserve the distinction between phase intrinsic and partial density, between
+  the frozen fixed-pressure tangent and the outer AD derivative, and between
+  phase and aggregate Biot coefficients.
+- Preserve the two solid material balances, derived water storage, balanced
+  source convention, and common-skeleton allocation identities.
 - Improve the explanation adjacent to an equation before adding notation.
 
 ## Pre-edit and review checklist

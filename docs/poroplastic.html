@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poroplastic Biot — Nonlinear-Biot AD</title>
+  <title>Poroplastic Biot — Reacting nonlinear-Biot AD</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html">
-      Nonlinear-Biot AD
+      Reacting nonlinear-Biot AD
       <span class="tag">Finite-deformation Biot coefficient · spatial mass balances</span>
     </a>
     <nav>
@@ -24,7 +24,8 @@
   </div>
 </header>
 
-<main><div class="container">
+<main>
+    <p><strong>Inherited nonreactive baseline.</strong> This page documents a preserved regression asset; it is not evidence for the Phase 1 reactant-solid + product-solid + water formulation.</p><div class="container">
 <section class="section">
 <h1>Plastic history and pressure coupling</h1>
 <p class="lead">The implicit constitutive update evaluates mineral compression,
@@ -66,7 +67,7 @@ elastic, and physical calibration is a subsequent task.</p>
 <li><a href="source.html?f=../validation/implicit_poroplastic_verification.json">Verification results</a></li>
 <li><a href="source.html?f=../scripts/plot_implicit_poroplastic.py">Manuscript and website figures</a></li>
 </ul>
-<pre><code>make plastic
+<pre><code>make baseline-poroplastic
 make figures</code></pre>
 <p>The earlier scalar correction and radial-return prototypes are retained in
 the source archive. Their checks do not establish the physical consistency

@@ -1,42 +1,49 @@
-# Plan: nonlinear Biot implicit-AD paper
+# Plan: reacting nonlinear-Biot implementation
 
 ## Objective
 
-Finish and publish a reproducible paper on the finite-deformation Biot
-coefficient computed from the fixed-pressure tangent of solved solid-mass and
-mineral-EOS equations.
+Build a standalone theory, MOOSE implementation, verification package, and
+manuscript for the minimal \(A+B+f\) reacting porous mixture: reactant solid
+\(A\), product solid \(B\), and water \(f\), with one common finite-deformation
+skeleton.
 
-## Governing problem
+## Phase 1: foundation
 
-- One deformable solid and one water phase.
-- Finite-deformation equations on the solid reference configuration.
-- Q2 displacement and continuous Q1 water pressure.
-- Q2 solid intrinsic-density-ratio and solid-volume-fraction states.
-- Solid mass conservation and the mineral EOS solved as residual equations.
-- A local implicit fixed-pressure tangent retained in the outer MOOSE AD graph.
-- No pressure enrichment, EG facet term, or pressure stabilization.
+1. Rebrand the repository and MOOSE application as `reacting_biot_ad` and
+   `ReactingBiotADApp`.
+2. Preserve the inherited nonreactive Mandel and poroplastic tests as a named
+   regression baseline.
+3. Freeze the Phase 1 state set
+   \(\{\mbf u,p_E,M_A,M_B,\tau\}\), the mass-based balanced mechanism, the
+   fixed-pressure/frozen-reaction tangent, allocation closure, derived water
+   storage, flux, and insertion force.
+4. Publish the equation-to-MOOSE map and provenance boundary. Do not claim
+   that inherited numerical data test reaction kinetics.
 
-## Verification sequence
+## Implementation sequence
 
-1. Verify the local implicit tangent against its analytical expression and a
-   centered fixed-pressure difference.
-2. Verify the outer displacement-pressure-solid-state AD path with the pure-Q1
-   PETSc Jacobian test.
-3. Compare Mandel water-pressure profiles at several times with the analytical
-   series.
-4. Compare horizontal and vertical displacement profiles with the analytical
-   solution.
-5. Verify solid-mass and mineral-EOS residuals and pressure/load convergence.
-6. Continue to finite deformation and report spatial Biot-coefficient and
-   solid-density contours.
-7. Rebuild the manuscript and reproduce every reported figure from curated
-   source data.
+1. Add common-skeleton phase-state materials for \(M_A,M_B\), \(\bar v_s\),
+   \(a_s\), \(\phi_s\), \(\phi_f\), and \(\bar B_s\).
+2. Add aggregate \(B\), double-prime stress assembly, and quasi-static
+   reaction-insertion momentum residual.
+3. Add the two solid material balances, derived water storage balance, transfer
+   potential normalization/recovery, affinity, and nonnegative kinetics.
+4. Add the reaction-corrected reference Darcy material and the water residual.
+5. Verify local AD phase/aggregate tangents against centered differences;
+   verify stoichiometry, zero-reaction reduction, transport/momentum MMS,
+   Jacobians, convergence, and drained/undrained limits.
+6. Derive a chemical-equilibrium tangent only after defining the water
+   reservoir constraint, active inventory set, and finite-difference oracle.
+
+## Data scope
+
+Lawal--Kim HT14/SP14/SP30 are distinct treatment-state endpoint pressure paths.
+They may constrain a future endpoint comparison only with explicit source and
+checksum provenance. They do not establish a continuous reaction extent or
+validate a kinetic law.
 
 ## Repository workflow
 
-- The Biot repository owns the manuscript and agent environment.
-- The general simulator repository owns the shared MOOSE implementation.
-- `tools/sync_biot_moose.py` provides conflict-detecting pull, push, and check
-  operations so code edits made in either workspace appear in both.
-- A clean public clone validates the exported hashes without requiring the
-  master checkout.
+This repository owns its application, manuscript, tests, and provenance. No
+tracked command synchronizes files to another repository. Source material is
+read-only theory evidence; dirty source worktrees are never modified.

@@ -1,6 +1,6 @@
 #include "ADBiotDarcyReferenceFluxMaterial.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADBiotDarcyReferenceFluxMaterial);
+registerMooseObject("ReactingBiotADApp", ADBiotDarcyReferenceFluxMaterial);
 
 InputParameters
 ADBiotDarcyReferenceFluxMaterial::validParams()

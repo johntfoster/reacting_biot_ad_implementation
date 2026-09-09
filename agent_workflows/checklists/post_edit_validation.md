@@ -13,9 +13,10 @@
 
 - Confirm source-equation traceability for every changed MOOSE object.
 - Run the narrowest relevant optimized build and quantitative test.
-- Push shared changes with `tools/sync_biot_moose.py push` and confirm the
-  master/Biot hashes agree.
-- Update `validation/theory_traceability.yml` for durable changes or open gaps.
+- Update `validation/theory_traceability.yml` and the equation map for durable
+  reacting changes or open gaps.
+- State whether the result is a reacting check or an inherited nonreactive
+  baseline regression.
 
 ## Validation
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": {
-    "title": "Implicit automatic differentiation of a finite-deformation Biot coefficient",
+    "title": "A reacting nonlinear Biot formulation for a two-solid, water-saturated mixture",
     "public_repository_url": null,
     "public_repository_url_status": "unknown_not_yet_assigned"
   },

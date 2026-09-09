@@ -21,7 +21,7 @@ document, bibliography, local macros, and exact citation context. Use an
 available citation-verification or research-ingest skill for metadata, PDF
 ingestion, and targeted retrieval when applicable.
 
-For the nonlinear Biot repository, read `AGENTS.md`, `VISION.md`,
+For the reacting nonlinear-Biot repository, read `AGENTS.md`, `VISION.md`,
 `paper/main.tex`, `paper/defs.tex`, and
 `agent_workflows/checklists/citation_verification.md`.
 

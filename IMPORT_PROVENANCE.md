@@ -1,7 +1,7 @@
 # Import provenance
 
-This repository began as a filesystem snapshot of the working tree at
-`nonlinear_biot_ad_implementation` on 2026-09-09. The import intentionally
+This repository began as a filesystem snapshot of the nonlinear-Biot AD
+working tree on 2026-09-09. The import intentionally
 preserved tracked files and non-ignored untracked research artifacts while
 excluding Git metadata, ignored caches, build products, and runtime state.
 
@@ -19,5 +19,12 @@ excluding Git metadata, ignored caches, build products, and runtime state.
   `200c09645d45cf32ffb770498fb97e38208e5be78e5d1573613c451d10b7a392`
 
 The source repository was not modified by the import. Subsequent commits in
-this repository rebrand and specialize that baseline for the reacting
-nonlinear-Biot paper and MOOSE implementation.
+this repository independently rebrand and specialize that baseline for the
+reacting nonlinear-Biot paper and MOOSE implementation. The imported code,
+records, and documentation are an inherited nonreactive regression baseline
+until an explicitly mapped reacting replacement is implemented.
+
+The import receipt is not a source for reaction data or kinetics. The current
+repository-root history begins with this snapshot and contains no recoverable
+official Lawal--Kim artifact; consequently Phase 1 imports no such data. See
+`provenance/inherited_baseline.yml` for the explicit scope and checksums.

@@ -1,4 +1,4 @@
-//* This file is part of the nonlinear-Biot implicit-AD application.
+//* This file is part of the ReactingBiotADApp inherited nonreactive nonlinear-Biot baseline.
 //* SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include "ADPlasticStateBiotMaterial.h"
@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADPlasticStateBiotMaterial);
+registerMooseObject("ReactingBiotADApp", ADPlasticStateBiotMaterial);
 
 InputParameters
 ADPlasticStateBiotMaterial::validParams()

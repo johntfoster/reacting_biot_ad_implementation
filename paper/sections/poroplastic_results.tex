@@ -1,99 +1,111 @@
-\section{Plastic history and pressure feedback}
-\label{sec:poroplastic-demonstration}
+\section{Reference balances, transfer potential, and reaction forces}
+\label{sec:reference-balances}
 
-The material-point calculations isolate the coupling between plastic
-distention and the Biot coefficient.  We prescribe homogeneous deformation
-and pore pressure and solve the constitutive update at each increment.
-The skeleton and mineral moduli are those listed for the coupled benchmark
-in \cref{tab:mandel-parameters}; the plastic parameters are
-\(M=0.6\), \(\beta=0.4\), and \(c=0\).  These values define a synthetic
-dilative material for verification.
+The frozen tangent defines the mechanical response at one reacted state. This
+section supplies the reference balances and dissipative closures that move the
+state. It uses a single water phase and an isothermal, nonelectrical
+specialization of the governing reacting-mixture theory.
 
-\subsection{Loading, unloading, and reloading}
+\subsection{Transfer potential and reaction rate}
+\label{sec:transfer-potential-and-rate}
 
-The drained path uses \(\mbf F=\operatorname{diag}(1,F_{yy},1)\).
-The axial stretch decreases from unity to \(0.8\), increases to \(0.9\),
-and then decreases to \(0.76\).  Each segment occupies one unit of the
-load-path parameter.  The constitutive model is rate independent; this
-parameter orders the imposed states.
+The transfer potential makes the source work and source momentum explicit. For
+a one-component phase \(\xi\), recover its phase transfer-work offset from
+\begin{equation}
+ L_\xi
+ =\hat\mu_\xi-\psi_\xi
+ +\frac{D_\xi\tau}{Dt}
+ -\frac{1}{2}\mbf v_\xi\mathbin{\cdot}\mbf v_\xi,
+ \qquad \xi\in\{A,B,f\}.
+ \label{eq:phase-transfer-work-recovery}
+\end{equation}
+Here \(\hat\mu_\xi\) and \(\psi_\xi\) are the phase constitutive chemical
+potential and specific Helmholtz energy. Choose one solid, denoted \(s_\star\),
+as the transfer reference and normalize
+\begin{equation}
+ \psi_{s_\star}+L_{s_\star}=\hat\mu_{s_\star}.
+ \label{eq:transfer-reference-normalization}
+\end{equation}
+This fixes the additive gauge and yields one evolution equation for \(\tau\),
+\begin{equation}
+ \frac{D_{\mathrm S}\tau}{Dt}
+ =\frac{1}{2}\mbf v_{\mathrm S}\mathbin{\cdot}\mbf v_{\mathrm S}.
+ \label{eq:transfer-potential-evolution}
+\end{equation}
+All solids follow \(\mbf v_{\mathrm S}\); the remaining offsets follow from
+\cref{eq:phase-transfer-work-recovery}. The implementation must retain the
+normalization and recovered offsets together, rather than treating \(\tau\) as
+an arbitrary reaction potential.
 
-\Cref{fig:implicit-poroplastic-history} shows the resulting coefficient and
-plastic distention.  Loading activates dilation and changes the elastic
-volume \(J^e=J/a^p\).  On unloading, the plastic factor is fixed while the
-mineral and skeleton respond elastically.  The coefficient consequently
-follows a different path from the virgin material at the same total
-compression.  Reloading retraces this elastic branch until the previous yield
-state is reached; further compression produces additional plastic distention.
+The mechanism force and an admissible uncoupled kinetic closure are
+\begin{align}
+ \mathcal A_{\mathrm{rxn}}
+ &=-\sum_{\xi\in\{A,B,f\}}\left(\psi_\xi+L_\xi\right)\nu_\xi,
+ \label{eq:mass-based-reaction-force}\\
+ r&=\ell\mathcal A_{\mathrm{rxn}},
+ \qquad \ell\geq0,
+ \qquad \mathcal A_{\mathrm{rxn}}r\geq0.
+ \label{eq:dissipative-reaction-kinetics}
+\end{align}
+The coefficients in \cref{eq:mass-based-reaction-force} must use the same
+mass-based stoichiometry as \cref{eq:balanced-phase-source}. A calibrated
+kinetic law may replace the linear choice only when it preserves the final
+dissipation inequality and the inventory bounds.
 
-\begin{figure}[ht]
- \centering
- \input{figures/implicit_poroplastic_history.pgf}
- \caption{Drained loading, unloading, and reloading of the implicit poroplastic
- model.  Left: the Biot coefficient plotted against axial compression; the
- dashed curve is the virgin elastic response at the same total deformation.
- Right: accumulated plastic distention along the prescribed path.  The stored
- state remains fixed during elastic reversal and evolves again after reloading
- reaches yield.}
- \label{fig:implicit-poroplastic-history}
-\end{figure}
+\subsection{Water balance and reaction-corrected Darcy flux}
+\label{sec:water-balance-and-flux}
 
-For this constitutive choice, the coefficient at the plastic state is below
-the virgin elastic value at equal total compression.  Equation
-\eqref{eq:poroplastic-biot-correction} explains the result: plastic dilation
-reduces \(J^e\), changing the mineral-volume tangent as well as its conversion
-to a derivative with respect to \(J\).  The direction of this change is a
-prediction of the selected energy and loading path, rather than a general
-sign restriction on the effect of plasticity.
+Let \(\Wref_f\) be the water mass flux through a solid-reference surface. The
+derived storage in \cref{eq:derived-water-material-storage} gives
+\begin{equation}
+ \dot M_f+\nabla_{\mbf X}\mathbin{\cdot}\Wref_f=J\nu_f r.
+ \label{eq:reference-water-reaction-balance}
+\end{equation}
+Thus the water equation is not an equation for an independently evolved water
+mass: its left-hand side differentiates the pressure-, skeleton-, and
+solid-mass-dependent storage.
 
-\subsection{Feedback at nonzero pore pressure}
-\label{sec:poroplastic-b-feedback}
+Let \(\bs\kappa_f\) be positive-definite permeability and
+\(\mu_f^{\mathrm{visc}}>0\) water viscosity. The conversion-corrected
+reference mobility is
+\begin{equation}
+ \widetilde{\bs\Lambda}_f
+ =J\F^{-1}
+ \left(\phi_f^2\mu_f^{\mathrm{visc}}\bs\kappa_f^{-1}+c_f^+\I\right)^{-1}
+ \F^{-T}.
+ \label{eq:reference-conversion-corrected-mobility}
+\end{equation}
+The inverse exists only when the shifted resistance is nonsingular. The
+reference Darcy flux is then
+\begin{align}
+ \Wref_f={}&\rbar_f\widetilde{\bs\Lambda}_f
+ \left[
+ \rbar_f\F^T\left(\mbf g-\mbf a_f\right)
+ -\phi_f\nabla_{\mbf X}p_E\right.
+ \notag\\
+ &\left.\qquad
+ +c_f^+\left(\nabla_{\mbf X}\tau-\F^T\mbf v_{\mathrm S}\right)
+ \right].
+ \label{eq:reaction-corrected-reference-darcy-flux}
+\end{align}
+The final term is the conversion insertion contribution to relative flow. When
+\(c_f^+=0\), \cref{eq:reaction-corrected-reference-darcy-flux} reduces to the
+usual reference Darcy form, subject to the retained inertia and body-force
+terms.
 
-To examine pressure feedback, we compress the material to \(F_{yy}=0.8\)
-while increasing pore pressure linearly from zero to a prescribed final
-value.  A companion calculation follows the same deformation and pressure
-history but substitutes the virgin elastic coefficient at the current total
-\(J\) in the single-prime stress reconstruction.  This substitution is a
-controlled numerical comparison; the consistent calculation obtains stress
-and coefficient from the same current plastic state.
+\subsection{Overall momentum and reaction insertion}
+\label{sec:reaction-momentum-insertion}
 
-\Cref{fig:implicit-poroplastic-feedback} shows that the two plastic responses
-coincide at zero pressure and separate as pressure increases.  In this example,
-the lower coefficient of the plastic state increases the isotropic term
-\((1-B)pJ\mbf I\) in \eqref{eq:single-prime-kirchhoff-stress}.  The resulting
-change in compressive mean stress promotes further dilative flow.  The
-coefficient therefore affects the state from which its subsequent value is
-computed.
-
-\begin{figure}[ht]
- \centering
- \input{figures/implicit_poroplastic_feedback.pgf}
- \caption{Pressure feedback during simultaneous compression and pore-pressure
- loading.  Left: the final constrained coefficient and the virgin elastic
- coefficient at the same total deformation and pressure.  Right: final plastic
- distention using the consistent coefficient in the driving stress and using
- the virgin coefficient in the companion comparison.  Each point represents
- a complete constitutive loading path.}
- \label{fig:implicit-poroplastic-feedback}
-\end{figure}
-
-\subsection{Constitutive verification}
-\label{sec:poroplastic-verification}
-
-Independent checks reconstruct the physical state from the MOOSE outputs.
-The intrinsic density and volume fraction satisfy solid mass conservation and
-the mineral EOS.  A centered difference of intrinsic volume, with the current
-plastic factor held fixed, agrees with the implicit coefficient.  Numerical
-differentiation of the pressure Legendre energy reconstructs the returned
-single-prime stress.  The logarithm of the incremental plastic factor checks
-the flow rule, while its determinant checks the accumulated distention.
-Yield admissibility, consistency on the active branch, and nonnegative
-plastic dissipation are checked separately.
-
-The same checks pass for a path with unequal principal stretches and nonzero
-pore pressure.  Increment refinement reduces the difference between successive
-returned plastic states on that path.  The active PETSc test described in
-Sec.~\ref{sec:nested-automatic-differentiation} verifies the outer derivative
-of the converged update.  These checks establish the material-level coupling
-on the smooth yield branch.  They do not constitute experimental validation
-of the selected mineral law or dilation mechanism.
-\FloatBarrier
+The quasi-static reference momentum residual is
+\begin{equation}
+ \nabla_{\mbf X}\mathbin{\cdot}\Pmat
+ +J\rho\mbf g
+ +J\sum_{\xi\in\{A,B,f\}}c_\xi^+
+ \left(\F^{-T}\nabla_{\mbf X}\tau-\mbf v_\xi\right)=\mbf0.
+ \label{eq:reference-overall-momentum-reaction-insertion}
+\end{equation}
+The stress \(\Pmat\) is given by \cref{eq:aggregate-reference-biot-stress}.
+The final sum is not eliminated by total mass conservation: the individual
+phase velocities and insertion momenta remain. The water velocity is recovered
+from its relative flux, while both solid velocities equal \(\mbf v_{\mathrm S}\).
+This establishes the source term that a reaction-momentum kernel must assemble.

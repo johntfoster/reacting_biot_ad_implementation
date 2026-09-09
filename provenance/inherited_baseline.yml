@@ -1,0 +1,35 @@
+schema_version: 1
+repository_identity:
+  name: reacting_biot_ad_implementation
+  phase: 1
+import:
+  source_description: nonlinear-Biot AD working-tree snapshot
+  source_commit: d685d143605df759f991f394bb6780798f2e9a49
+  receipt: IMPORT_PROVENANCE.md
+  copied_file_manifest_sha256: 200c09645d45cf32ffb770498fb97e38208e5be78e5d1573613c451d10b7a392
+baseline_scope:
+  code_and_tests:
+    - single-solid Mandel Q2/Q1 package
+    - implicit poroplastic material-point package
+  records:
+    - poroplastic and sandstone curated artifacts
+  interpretation: inherited nonreactive regression baseline only
+  exclusions:
+    - two-solid reacting phase state
+    - reaction kinetics
+    - reaction-corrected Darcy flux
+    - reaction momentum insertion
+historical_endpoint_data:
+  labels:
+    - Lawal--Kim HT14
+    - Lawal--Kim SP14
+    - Lawal--Kim SP30
+  interpretation: treatment-state endpoint pressure paths, never a continuous reaction extent
+  kinetics_claim: prohibited
+  status: not_imported
+  reason: Current repository-root history contains only the snapshot import and no official checksum-qualified historical artifact.
+  import_requirements:
+    - repository-root commit or tag
+    - path in that history
+    - source artifact checksum
+    - extraction method and unit convention

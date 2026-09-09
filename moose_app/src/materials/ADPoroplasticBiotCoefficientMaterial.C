@@ -1,11 +1,11 @@
-//* This file is part of the nonlinear-Biot implicit-AD application.
+//* This file is part of the ReactingBiotADApp inherited nonreactive nonlinear-Biot baseline.
 //* SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include "ADPoroplasticBiotCoefficientMaterial.h"
 
 #include "metaphysicl/raw_type.h"
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADPoroplasticBiotCoefficientMaterial);
+registerMooseObject("ReactingBiotADApp", ADPoroplasticBiotCoefficientMaterial);
 
 InputParameters
 ADPoroplasticBiotCoefficientMaterial::validParams()

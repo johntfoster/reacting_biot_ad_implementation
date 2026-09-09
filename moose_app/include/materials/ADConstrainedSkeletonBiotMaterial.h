@@ -4,7 +4,7 @@
 #include "Material.h"
 
 /**
- * Computes the nonlinear Biot coefficient from a constrained local implicit tangent.
+ * Computes the inherited nonreactive nonlinear-Biot coefficient from a constrained local implicit tangent.
  */
 class ADConstrainedSkeletonBiotMaterial : public DerivativeMaterialInterface<Material>
 {

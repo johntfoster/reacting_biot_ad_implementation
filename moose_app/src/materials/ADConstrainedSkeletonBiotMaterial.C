@@ -5,14 +5,14 @@
 #include <algorithm>
 #include <cmath>
 
-registerMooseObject("MulticomponentReactiveFlowApp", ADConstrainedSkeletonBiotMaterial);
+registerMooseObject("ReactingBiotADApp", ADConstrainedSkeletonBiotMaterial);
 
 InputParameters
 ADConstrainedSkeletonBiotMaterial::validParams()
 {
   InputParameters params = Material::validParams();
   params.addClassDescription(
-      "Computes the production nonlinear Biot coefficient from local implicit constraints "
+      "Computes the production inherited nonreactive nonlinear-Biot coefficient from local implicit constraints "
       "at each quadrature point. The material solves the implicit state derivative, forms "
       "the intrinsic skeleton density from the solid volume fraction and referential "
       "component masses, and returns the fixed-pressure coefficient with AD state dependence "
@@ -76,7 +76,7 @@ ADConstrainedSkeletonBiotMaterial::validParams()
       "reference_specific_volume",
       "reference_specific_volume > 0",
       "Reference phase specific volume v_s0=1/rho_s0, where rho_s0 is the bulk solid "
-      "partial density used by the parent nonlinear Biot definition.");
+      "partial density used by the parent inherited nonreactive nonlinear-Biot definition.");
   params.addRangeCheckedParam<Real>(
       "pivot_tolerance",
       1e-12,
