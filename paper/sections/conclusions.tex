@@ -1,11 +1,12 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-We developed an implementation-ready finite-deformation specialization for a
+We specified an implementation-ready finite-deformation specialization for a
 reactant solid, a product solid, and water.  The common skeleton kinematics
-separate true-solid deformation from phase allocation.  Reacting mass balances
-change the latter through the phase reference masses, while the true-solid
-mass convention supplies intrinsic density and distension evolution.
+separate true-solid deformation from phase allocation.  A coupled packing
+potential selects the two allocations at fixed pressure, while reacting mass
+balances change the reference masses and the true-solid mass convention
+supplies intrinsic density and distension evolution.
 
 The transfer potential provides a consistent gauge for phase transfer work.
 It yields a generalized reaction force with a nonnegative dissipation
@@ -15,14 +16,15 @@ aggregate nonlinear Biot coefficient, which supplies the pressure contribution
 to the total first Piola stress.
 
 The first numerical coefficient is explicitly frozen with respect to reaction
-and chemically equilibrated with respect to the permitted local mechanical
-allocation response.  This distinction fixes the controls of the local AD
-tangent and its centered-difference oracle.  The implementation contract and
+and mechanically equilibrated with respect to the permitted local allocation
+response.  This distinction fixes the controls of the planned local AD tangent
+and its centered-difference oracle.  The implementation contract and
 verification ladder retain the one-solid Mandel calculation as a nonreacting
 regression, then require material-point, sealed 0-D, manufactured-solution,
 and finite-deformation reacting tests before physical claims are made.
 
-The next implementation step is the phase-state and local tangent material
-layer.  A future chemical-equilibrium tangent requires a separately posed
-water-reservoir and inventory problem.  The Lawal--Kim endpoint data become a
-physical comparison only after their provenance and uncertainty are curated.
+The next implementation step is the coupled allocation, phase-state, tangent,
+and fixed-pressure stress material layer.  A future chemical-equilibrium
+tangent requires a separately posed water-reservoir and inventory problem.
+The Lawal--Kim endpoint data become a physical comparison only after their
+provenance, uncertainty, and independent state constraints are curated.

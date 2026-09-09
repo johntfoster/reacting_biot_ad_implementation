@@ -18,6 +18,9 @@ pressure,
 Here \(\mathrm{chem}\) denotes the chemical composition and reacted mass state
 selected by \eqref{eq:reacting-solid-material-balance}; the elastic
 true-deformation and allocation variables are the local mechanical variables.
+For the present specialization, their common fixed-pressure path is selected
+by the coupled residual in \eqref{eq:coupled-allocation-residual}.  It is not
+selected by independent phase pressure laws.
 
 To define the first implementation tangent, write
 \(\widehat{\mbf F}=J^{-1/3}\mbf F\) and hold \(\widehat{\mbf F}\) fixed.  The
@@ -31,13 +34,30 @@ frozen-reaction phase coefficient is
  \right|_{p_E,M_A,M_B,\widehat{\mbf F},\mathrm{chem},\mathrm{hist}},
  \qquad
  s\in\{A,B\}.
- \label{eq:frozen-reaction-phase-biot}
+\label{eq:frozen-reaction-phase-biot}
 \end{equation}
 The label \(\mathrm{hist}\) records any declared mechanical history variables.
 Equation~\eqref{eq:frozen-reaction-phase-biot} fixes chemical state but permits
 the local mechanical allocation and intrinsic-volume constraints to
 equilibrate.  It is therefore neither a constant-distension derivative nor a
 chemical-equilibrium derivative.
+
+For the reciprocal allocation state in
+\eqref{eq:coupled-allocation-state}, the same coefficient has the direct
+form
+\begin{equation}
+ \bar B_s^{\mathrm{fr}}
+ =-\frac{Jz_{s,J}}{z_s},
+ \qquad
+ z_{s,J}=-\left(\frac{\partial\mbf R}{\partial\mbf z}\right)^{-1}
+ \frac{\partial\mbf R}{\partial J}.
+ \label{eq:reactive-biot-coupled-allocation-tangent}
+\end{equation}
+The derivative in \eqref{eq:reactive-biot-coupled-allocation-tangent} is
+evaluated at the fixed controls listed in
+\eqref{eq:frozen-reaction-phase-biot}.  It makes explicit that the
+frozen-reaction derivative permits local mechanical allocation to equilibrate
+without allowing reaction progress to change.
 
 The common-skeleton stress transformation follows by differentiating the phase
 Legendre potential along that fixed-pressure path.  For partial first Piola
@@ -69,9 +89,10 @@ Summing the phase stress relations gives the aggregate coefficient
    -\phi_B\left(1-\bar B_B^{\mathrm{fr}}\right).
  \label{eq:frozen-reaction-aggregate-biot}
 \end{equation}
-With
-\(\mbf P^{\prime\prime}=\mbf P_A^{\prime\prime}+\mbf P_B^{\prime\prime}\),
-the total stress is
+The complete double-prime stress is defined by the common-energy derivative in
+\eqref{eq:coupled-allocation-stress-split}.  It contains the phase
+double-prime stresses and the common packing contribution.  The total stress
+is
 \begin{equation}
  \mbf P
  =

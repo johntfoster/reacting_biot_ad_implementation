@@ -29,19 +29,27 @@ insertion, and it supplies both the generalized reaction driving force and the
 conversion correction to the Darcy flux.  The phase tangents then combine into
 the aggregate nonlinear Biot coefficient that enters mixture momentum.
 
+The specialization selects the two solid allocations from a common packing
+potential at fixed equivalent pressure.  This is an explicit constitutive
+choice for the (A+B+w) model.  It couples the two allocation variables,
+supplies a local curvature test for mechanical stability, and leaves the
+chemical state fixed while the finite-rate tangent is evaluated.
+
 The coefficient used in a finite-rate transient calculation must be
 distinguished from a chemically equilibrated response.  We define a
 \emph{frozen-reaction} tangent by holding reacted masses, chemical composition,
 and reaction progress fixed while perturbing the common volume at fixed
 equivalent pressure.  Local mechanical allocation and distension are allowed
 to satisfy their constitutive constraints on that perturbation.  This is the
-tangent supplied to the automatic-differentiation material calculation.  A
+tangent required of the planned automatic-differentiation material calculation.  A
 fast-reversible-reaction coefficient requires a separate local system with an
 explicit water-reservoir control and chemical-equilibrium constraint; it is
 not inferred from the frozen-reaction calculation.
 
 The paper is organized as follows.  Section~\ref{sec:minimal-reacting-mixture}
 defines the common-skeleton kinematics, phase masses, and reference balances.
+Section~\ref{sec:coupled-allocation-closure} specifies the coupled allocation
+potential and its admissibility conditions.
 Section~\ref{sec:transfer-potential-kinetics} fixes the transfer-potential
 gauge and the generalized dissipative kinetic force.  The phase and aggregate
 Biot transformations are derived in

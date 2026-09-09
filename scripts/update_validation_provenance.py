@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate content hashes for the public nonlinear-Biot package."""
+"""Regenerate content hashes for the reacting nonlinear-Biot package."""
 
 from __future__ import annotations
 
@@ -12,6 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "validation/provenance.yml"
 
 FILES = [
+    "README.md",
+    "TASKS.md",
+    "THEORY.md",
+    "CODE.md",
+    "REACTING_BIOT_WORK_PLAN.md",
     "all.bib",
     "validation/equation_to_moose_map.yml",
     "validation/theory_traceability.yml",
@@ -40,11 +45,15 @@ FILES = [
     "paper/main.tex",
     "paper/defs.tex",
     "paper/sections/introduction.tex",
+    "paper/sections/coupled_allocation_closure.tex",
     "paper/sections/finite_deformation_biot.tex",
     "paper/sections/implicit_ad_implementation.tex",
+    "paper/sections/reactive_biot_transform.tex",
+    "paper/sections/verification.tex",
     "paper/sections/mandel_verification.tex",
     "paper/sections/lawal_kim_comparison.tex",
     "paper/sections/conclusions.tex",
+    "paper/appendices/frozen_reaction_tangent.tex",
     "validation/mandel_implicit_biot.yml",
     "validation/mandel_pressure_profiles.csv",
     "validation/mandel_displacement_profiles.csv",

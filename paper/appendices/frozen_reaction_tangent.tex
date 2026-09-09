@@ -2,10 +2,11 @@
 \label{app:frozen-reaction-tangent}
 
 Let \(h>0\) be a volume perturbation for which both neighboring local states
-remain admissible.  Solve the same local mechanical allocation problem at
-\(J-h\), \(J\), and \(J+h\), holding \(p_E\), \(M_A\), \(M_B\),
-\(\widehat{\mbf F}\), chemical composition/progress, and declared mechanical
-history fixed.  The centered oracle for each intrinsic specific volume is
+remain admissible.  Solve the coupled local residual
+\eqref{eq:coupled-allocation-residual} at \(J-h\), \(J\), and \(J+h\), holding
+\(p_E\), \(M_A\), \(M_B\), \(\widehat{\mbf F}\), chemical
+composition/progress, and declared mechanical history fixed.  The centered
+oracle for each intrinsic specific volume is
 \begin{equation}
  D_{s,h}
  =
@@ -22,7 +23,11 @@ It produces the independently evaluated phase coefficient
 The allocation factor is evaluated at the unperturbed state, consistent with
 the tangent definition in \eqref{eq:frozen-reaction-phase-biot}.  The test
 compares \(\bar B_{s,h}^{\mathrm{fr}}\) with the inner-AD result under
-successive reductions of \(h\), then checks the aggregate identity
-\eqref{eq:frozen-reaction-aggregate-biot}.  A finite-difference procedure that
-allows the reaction rate to change is an oracle for a different, chemically
-relaxed response and is not used here.
+successive reductions of \(h\), verifies second-order convergence, and then
+checks both the aggregate identity
+\eqref{eq:frozen-reaction-aggregate-biot} and the water-volume identity in
+\eqref{eq:coupled-allocation-biot-identities}.  A companion stress oracle
+differences the fixed-pressure energy along the same local stationary path and
+compares it with \eqref{eq:coupled-allocation-stress-split}.  A
+finite-difference procedure that allows the reaction rate to change is an
+oracle for a different, chemically relaxed response and is not used here.

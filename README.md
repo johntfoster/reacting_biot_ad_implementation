@@ -1,4 +1,13 @@
-# Spatial mass balances and nonlinear Biot coefficient
+# Reacting nonlinear-Biot A+B+water implementation paper
+
+> **Current scope.** The active formulation is the reacting common-skeleton
+> \(A+B+w\) specialization rooted at paper/main.tex, THEORY.md, CODE.md, and
+> validation/equation_to_moose_map.yml.  The inherited one-solid, poroplastic,
+> and Mandel material described below is retained solely as a nonreacting
+> regression baseline.  It does not implement the coupled allocation closure,
+> reaction kinetics, or reacting flux and momentum terms.
+
+## Inherited nonreacting baseline archive
 
 This repository contains the manuscript, minimal MOOSE application, validation
 data, and agent workflow for computing a finite-deformation Biot coefficient

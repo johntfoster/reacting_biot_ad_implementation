@@ -1,0 +1,361 @@
+\section{Coupled common-skeleton allocation closure}
+\label{sec:coupled-allocation-closure}
+
+The common-skeleton kinematics in
+Section~\ref{sec:minimal-reacting-mixture} determine how a solid allocation
+and its true deformation combine, and the fixed-pressure transformation in
+Section~\ref{sec:reactive-biot-transform} determines how a resulting phase
+tangent enters mixture stress.  To select the two allocations simultaneously,
+we now introduce a \emph{new constitutive assumption}: a local,
+common-skeleton packing potential.  This assumption is a specialization for
+the present \(A+B+w\) model.  It is not a consequence of the kinematic split
+or of the phase-to-aggregate Biot reduction.
+
+\subsection{Allocation state and fixed-pressure potential}
+\label{sec:coupled-allocation-state}
+
+Let the true reference volume represented by a solid reference mass be
+\(m_s=M_s\bar v_{s0}=M_s/\bar\rho_{s0}\), and introduce the reciprocal
+allocation variable \(z_s=a_s^{-1}\).  We choose isotropic allocation in this
+first closure, so the phase allocation and true deformation are
+\begin{equation}
+ \mbf A_s=z_s^{-1/3}\mbf I,
+ \qquad
+ \bar{\mbf F}_s=z_s^{1/3}\mbf F.
+ \label{eq:coupled-allocation-isotropic-map}
+\end{equation}
+Both \(m_s\) and \(z_s\) are dimensionless.  The kinematic and mass identities
+then give
+\begin{equation}
+ \bar J_s=Jz_s,
+ \qquad
+ \bar v_s=\bar v_{s0}Jz_s,
+ \qquad
+ \phi_s=m_sz_s,
+ \qquad
+ \phi_w=1-m_Az_A-m_Bz_B.
+ \label{eq:coupled-allocation-state}
+\end{equation}
+The isochoric true deformation is common to both solids,
+\begin{equation}
+ \widehat{\bar{\mbf F}}_s
+ \equiv\bar J_s^{-1/3}\bar{\mbf F}_s
+ =J^{-1/3}\mbf F\equiv\widehat{\mbf F}.
+ \label{eq:coupled-allocation-common-isochoric-map}
+\end{equation}
+Thus \(z_s\) carries the phase-allocation and true-volume response, whereas
+\(\widehat{\mbf F}\) carries the common distortional response.  The admissible
+saturated state has \(J>0\), \(m_s>0\), \(z_s>0\), and \(\phi_w>0\).
+
+For clarity, consider first the Helmholtz density per unit skeleton reference
+volume
+\begin{equation}
+ \mathcal H=
+ \sum_{s\in\{A,B\}}M_s\psi_s
+ \left(\widehat{\bar{\mbf F}}_s,\bar v_s,\eta,\mbf h\right)
+ +M_w\psi_w(\bar v_w)
+ +J\omega_{\mathrm{pk}}
+ \left(J,\mbf z,\widehat{\mbf F},\mbf h,\eta\right)
+ +\mathcal E_{\mathrm{chem}}(\eta).
+ \label{eq:coupled-allocation-helmholtz}
+\end{equation}
+Here \(\eta\) denotes a declared chemical-state variable, \(\mbf h\) denotes
+declared mechanical history variables, and
+\(M_w\bar v_w=J\phi_w\).  The packing energy
+\(\omega_{\mathrm{pk}}\) has units of pressure, so that
+\(J\omega_{\mathrm{pk}}\) has units of energy per reference volume.  The
+water equation of state identifies the compression-positive pressure by
+\(p_E=-\partial\psi_w/\partial\bar v_w\).
+
+The Phase~1 closure restricts the solid and packing energies as
+\begin{equation}
+ \psi_s=\psi_s^{\mathrm{dev}}
+ \left(\widehat{\mbf F},\eta,\mbf h\right)
+ +\psi_s^{\mathrm{vol}}\left(\bar v_s,\eta\right),
+ \qquad
+ \omega_{\mathrm{pk}}
+ =\omega_{\mathrm{pk}}^{\mathrm{vol}}(J,\mbf z,\mbf h,\eta)
+ +\omega_{\mathrm{pk}}^{\mathrm{dev}}(\widehat{\mbf F},\mbf h,\eta).
+ \label{eq:coupled-allocation-energy-split}
+\end{equation}
+This is also a new constitutive restriction.  It permits a common
+distortional packing stress, but requires the allocation-coupled part of the
+energy to depend on volume and allocation only.  Consequently the stationary
+water volume is a function of \(J\), rather than of an independently varied
+isochoric deformation, on the fixed \(\eta,\mbf h\) path.  Without this
+restriction, a general \(\psi_s(\bar{\mbf F}_s,\bar v_s)\) would contribute an
+additional true-deformation term to the allocation residual and would require
+a generalized, nonspherical pressure correction.
+
+The frozen-reaction mechanical subproblem is pressure controlled.  After the
+water equation of state has set \(p_E\), its local potential is chosen as
+\begin{align}
+ \mathcal G^{\mathrm{fr}}
+ &=\sum_s M_s\psi_s+J\omega_{\mathrm{pk}}
+ +\mathcal E_{\mathrm{chem}}-p_EJ\phi_w
+ \notag\\
+ &=\sum_sM_s\left(\psi_s+p_E\bar v_s\right)
+ +J\omega_{\mathrm{pk}}+\mathcal E_{\mathrm{chem}}-p_EJ.
+ \label{eq:coupled-allocation-fixed-pressure-potential}
+\end{align}
+This is a pressure-controlled mechanical potential: the last term is the
+work of the water-volume pressure reservoir.  It is used only for a tangent
+at fixed \(p_E\), \(M_A\), \(M_B\), \(\eta\),
+\(\widehat{\mbf F}=J^{-1/3}\mbf F\), and \(\mbf h\).  The full Helmholtz
+potential in \eqref{eq:coupled-allocation-helmholtz}, rather than
+\eqref{eq:coupled-allocation-fixed-pressure-potential} alone, supplies the
+chemical potentials used later in kinetics.
+
+The equivalent-pressure multiplier can be exhibited before eliminating the
+phase fractions.  With independent \(\phi_A,\phi_B,\phi_w\), define
+\begin{align}
+ \mathcal L={}&\sum_sM_s\psi_s+J\omega_{\mathrm{pk}}
+ +\mathcal E_{\mathrm{chem}}-p_EJ\phi_w
+ +J\sum_s\Lambda_s(\phi_s-m_sz_s) \notag\\
+ &-J\lambda(\phi_A+\phi_B+\phi_w-1).
+ \label{eq:coupled-allocation-multiplier-functional}
+\end{align}
+Stationarity with respect to the phase fractions and the multiplier gives
+\begin{equation}
+ \lambda=\Lambda_A=\Lambda_B=-p_E,
+ \qquad
+ \phi_s=m_sz_s,
+ \qquad
+ \phi_w=1-\sum_s m_sz_s.
+ \label{eq:coupled-allocation-multiplier-result}
+\end{equation}
+The sign in \eqref{eq:coupled-allocation-multiplier-result} is consistent
+with the compression-positive equivalent pressure used in the water balance.
+
+\subsection{Local residual, curvature, and a usable parameterization}
+\label{sec:coupled-allocation-residual}
+
+At fixed pressure and frozen chemical state, the two allocation variables are
+selected by
+\begin{equation}
+ R_s\equiv\frac{1}{J}\frac{\partial\mathcal G^{\mathrm{fr}}}
+ {\partial z_s}
+ =m_s\left(
+ \frac{\partial\psi_s}{\partial\bar v_s}+p_E\right)
+ +\frac{\partial\omega_{\mathrm{pk}}^{\mathrm{vol}}}{\partial z_s}=0,
+ \qquad s\in\{A,B\}.
+ \label{eq:coupled-allocation-residual}
+\end{equation}
+If \(\bar p_s=-\partial\psi_s/\partial\bar v_s\), this relation balances
+the intrinsic solid pressure, equivalent water pressure, and the packing
+force.  In particular, neither solid is assigned an independent pressure law
+without a common packing energy.
+
+Write \(\mbf z^{\mathrm{loc}}(J,p_E,M_A,M_B,\eta,\mbf h)\) for the interior
+solution of \eqref{eq:coupled-allocation-residual}.  This notation reserves
+\(\mbf z^\star\), introduced below, for a preferred packing state rather than
+the solution under a general load.
+
+One useful parameterization starts from a volumetric true-solid energy
+\begin{equation}
+ \psi_s^{\mathrm{vol}}
+ =K_s\bar v_{s0}\bar J_s^0(\eta)
+ \left[x_s\ln x_s-x_s+1\right],
+ \qquad
+ x_s=\frac{Jz_s}{\bar J_s^0(\eta)},
+ \qquad K_s>0,
+ \label{eq:coupled-allocation-intrinsic-energy}
+\end{equation}
+for which \(\partial\psi_s^{\mathrm{vol}}/\partial\bar v_s=K_s\ln x_s\).
+The stress-free true-volume ratio \(\bar J_s^0(\eta)\) may represent a
+reaction-state shift.  A compatible packing potential has the form
+\begin{align}
+\omega_{\mathrm{pk}}^{\mathrm{vol}}={}&\omega_{\mathrm{NB}}(J,z_A;m_A)
+ +\sum_s m_s q_s^{\mathrm{back}}(J,\eta)z_s
+ +\frac{1}{2}(\mbf z-\mbf z^\star)^T
+ \mbf H(\eta)(\mbf z-\mbf z^\star) \notag\\
+ &+\sum_s\theta_s(\eta)
+ \left(\frac{z_s}{z_s^\star}-1-\ln\frac{z_s}{z_s^\star}\right).
+ \label{eq:coupled-allocation-packing-potential}
+\end{align}
+Here \(\mbf z^\star(\eta)>0\), \(\theta_s(\eta)>0\), and the symmetric
+matrix \(\mbf H\) has units of pressure.  The function
+\(\omega_{\mathrm{NB}}\) is selected so that the verified one-solid
+nonreacting fixed-pressure law is recovered on the \(B\)-inactive active set;
+the additional two-solid terms must vanish or reduce to that law on the same
+set.  This requirement, rather than a particular analytic expression for
+\(q_s^{\mathrm{back}}\), preserves the inherited nonreacting oracle.  No
+\(\phi_w\)-dependent packing term is included in this Phase~1 potential, so
+the neutral no-capillarity specialization continues to identify \(p_E\) with
+the water pressure.
+
+For the intrinsic energy in
+\eqref{eq:coupled-allocation-intrinsic-energy}, the residual curvature and
+the fixed-pressure load derivative are
+\begin{align}
+ \mathsf K_{st}
+ &\equiv\frac{\partial R_s}{\partial z_t}
+ =\delta_{st}\frac{m_sK_s}{z_s}
+ +\frac{\partial^2\omega_{\mathrm{pk}}^{\mathrm{vol}}}
+ {\partial z_s\partial z_t},
+ \label{eq:coupled-allocation-hessian}\\
+ b_s&\equiv\frac{\partial R_s}{\partial J}
+ =\frac{m_sK_s}{J}
+ +\frac{\partial^2\omega_{\mathrm{pk}}^{\mathrm{vol}}}
+ {\partial z_s\partial J}.
+ \label{eq:coupled-allocation-volume-loading}
+\end{align}
+The proposed barrier terms provide an interior positive curvature.  Their
+purpose is constitutive, rather than numerical: they penalize collapse or
+unbounded allocation before a phase reaches the active-set boundary.
+
+\subsection{Frozen-reaction tangent and stress}
+\label{sec:coupled-allocation-tangent}
+
+Implicit differentiation of \eqref{eq:coupled-allocation-residual} under
+the frozen controls gives
+\begin{equation}
+ \mbf z_{,J}=-\mathsf K^{-1}\mbf b.
+ \label{eq:coupled-allocation-state-tangent}
+\end{equation}
+Since \(\bar v_s=\bar v_{s0}Jz_s\) and \(a_s=z_s^{-1}\), the phase tangent
+in Section~\ref{sec:reactive-biot-transform} becomes
+\begin{equation}
+ \bar B_s^{\mathrm{fr}}
+ =-\frac{Jz_{s,J}}{z_s},
+ \qquad
+ B^{\mathrm{fr}}
+ =1-\sum_s\phi_s(1-\bar B_s^{\mathrm{fr}})
+ =\phi_w+J\frac{\partial\phi_w}{\partial J}.
+ \label{eq:coupled-allocation-biot-identities}
+\end{equation}
+The final equality is an independent implementation diagnostic.  It follows
+from \eqref{eq:coupled-allocation-state}, without any phase-stress
+partitioning choice.
+
+Let
+\(\mathcal E_S=\sum_sM_s\psi_s+J\omega_{\mathrm{pk}}+
+\mathcal E_{\mathrm{chem}}\).  The fixed-pressure double-prime stress is
+the common-skeleton derivative of this stored energy along the stationary
+allocation path.  The energy split in
+\eqref{eq:coupled-allocation-energy-split} makes
+\(D(J\phi_w)/D\mbf F=B^{\mathrm{fr}}J\mbf F^{-T}\) on that path.  Hence
+\begin{equation}
+ \mbf P^{\prime\prime}
+ =\left.\frac{D\mathcal E_S
+ (\mbf F,\mbf z^{\mathrm{loc}}(\mbf F))}{D\mbf F}\right|_
+ {p_E,M_A,M_B,\eta,\mbf h},
+ \qquad
+ \mbf P
+ =\left.\frac{D\mathcal G^{\mathrm{fr}}
+ (\mbf F,\mbf z^{\mathrm{loc}}(\mbf F))}{D\mbf F}\right|_
+ {p_E,M_A,M_B,\eta,\mbf h}
+ =\mbf P^{\prime\prime}
+ -B^{\mathrm{fr}}p_EJ\mbf F^{-T}.
+ \label{eq:coupled-allocation-stress-split}
+\end{equation}
+The source phase transformation therefore remains valid, while the packing
+energy contributes to the common \(\mbf P^{\prime\prime}\).  It is not
+assigned arbitrarily to one partial solid stress.  Equation
+\eqref{eq:coupled-allocation-stress-split} is the stress supplied to the
+mixture momentum residual.
+
+\subsection{Admissibility, reaction state, and active sets}
+\label{sec:coupled-allocation-admissibility}
+
+The local equilibrium is admissible only when
+\begin{equation}
+ \begin{aligned}
+ &J>0,\qquad m_s>0,\qquad z_s>0,\qquad \phi_s>0,\\
+ &\phi_w\ge\phi_{w,\min}>0,\qquad
+ \bar\rho_w(p_E)>0,\qquad \mathsf K\succ0,\\
+ &0\le\bar B_s^{\mathrm{fr}}\le1,\qquad
+ \phi_w\le B^{\mathrm{fr}}\le1.
+ \end{aligned}
+ \label{eq:coupled-allocation-admissibility}
+\end{equation}
+For a linear barotropic water model, the density condition additionally
+requires \(p_E>-K_w\); an exponential equation of state instead enforces
+positive density for every finite pressure.  The coefficient bounds in
+\eqref{eq:coupled-allocation-admissibility} are constitutive admissibility
+conditions, not values to be clipped after a solve.
+
+The positive-definite curvature condition is exact for local mechanical
+stability.  A convenient sufficient certificate for the parameterization in
+\eqref{eq:coupled-allocation-packing-potential} is
+\begin{equation}
+ H_{AA}>0,
+ \qquad H_{BB}>0,
+ \qquad H_{AA}H_{BB}-H_{AB}^2>0,
+ \qquad H_{AB}\le0,
+ \qquad \mbf b\succeq\mbf0,
+ \qquad \mathsf K\mbf z-J\mbf b\succeq\mbf0.
+ \label{eq:coupled-allocation-sufficient-certificate}
+\end{equation}
+The first three inequalities, together with positive intrinsic and barrier
+curvature, make \(\mathsf K\) positive definite.  The nonpositive off-diagonal
+entry makes the two-by-two curvature an inverse-positive matrix.
+\(\mbf b\succeq\mbf0\) and
+\eqref{eq:coupled-allocation-state-tangent} supply the lower bound, while the
+final componentwise inequality supplies the upper bound.  The
+implementation will evaluate the exact conditions in
+\eqref{eq:coupled-allocation-admissibility}, while
+\eqref{eq:coupled-allocation-sufficient-certificate} guides a stable
+parameter choice.
+
+The first saturated two-solid implementation retains a positive product seed
+\(M_B\ge M_{B,\min}\) because \(B\) is the transfer-potential reference.
+It solves for \(u_s=\ln z_s\), so the local variables remain positive without
+division by an initial product volume fraction.  A product that reaches its
+mass bound is handled by a declared active-set transition: remove its
+allocation residual and phase tangent, use the verified one-solid potential,
+and change the transfer reference only through a separately verified gauge
+transition.  The current theory does not treat that transition as an
+unannounced numerical tolerance.
+
+Likewise, the saturated water closure is active only while
+\(\phi_w\ge\phi_{w,\min}\).  At the bound, a water-consuming reaction must be
+limited by a complementarity condition or the model must transition to a
+separately specified dry or unsaturated closure.  Darcy mobility and the
+pressure residual are not extrapolated through \(\phi_w=0\).
+
+The state-dependent packing energy has chemical consequences.  The
+pressure-controlled derivative
+\begin{equation}
+ \mu_s^{(p)}
+ =\left.\frac{\partial\mathcal G^{\mathrm{fr}}}{\partial M_s}\right|_
+ {p_E,\mbf z=\mbf z^{\mathrm{loc}}}
+ =\psi_s+p_E\bar v_s
+ +\left.\frac{\partial(J\omega_{\mathrm{pk}})}{\partial M_s}\right|_
+ {\mbf z,\eta}
+ \label{eq:coupled-allocation-pressure-chemical-potential}
+\end{equation}
+is useful for the fixed-pressure mechanical path.  The neutral chemical
+potentials used in the generalized force must instead be derived from the
+full Helmholtz potential \eqref{eq:coupled-allocation-helmholtz} under its
+mass and saturation constraints.  In particular,
+\(\partial\omega_{\mathrm{pk}}/\partial\eta\),
+\(\partial\mathcal E_{\mathrm{chem}}/\partial\eta\), and derivatives of
+the stress-free volume ratios are retained when a reaction-force material is
+introduced.  A prescribed time-dependent target allocation is not a substitute
+for those energetic derivatives.
+
+\subsection{Calibration and verification path}
+\label{sec:coupled-allocation-calibration-verification}
+
+The Lawal--Kim records define three pressure-dependent endpoint curves: HT14,
+SP14, and SP30.  They can calibrate separate endpoint parameter vectors
+\(\{K_s,\bar J_s^0,\mbf z^\star,\mbf H,\theta_s\}\) subject to
+\eqref{eq:coupled-allocation-admissibility}, together with independent
+constraints from porosity, mineral fraction, and elastic-modulus measurements.
+The fit compares the aggregate fixed-reaction coefficient at the measured
+pressures.  It neither identifies a kinetic rate nor treats treatment duration
+as a reaction extent.  Interpolation in \(\eta\) becomes identifiable only
+after an independent conversion, mineral-volume, or composition measurement
+is available.
+
+The implementation proceeds through a staged material-point program.  First,
+the energy gradient, multiplier result, mass identities, water storage, and
+curvature are checked directly.  Second, the nested-AD tangent in
+\eqref{eq:coupled-allocation-state-tangent} is compared with centered
+differences at fixed reaction state, including a nontrivial isochoric tensor
+\(\widehat{\mbf F}\).  Third, the aggregate identity in
+\eqref{eq:coupled-allocation-biot-identities} and the stress derivative in
+\eqref{eq:coupled-allocation-stress-split} are checked independently.  The
+one-solid, seed-boundary, and water-floor cases then establish the active-set
+limits before the reaction balances, flux, and momentum insertion are added.

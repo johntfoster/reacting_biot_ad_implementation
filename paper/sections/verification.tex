@@ -20,14 +20,27 @@ gauge and transfer-work recovery, the signed source identity
 \eqref{eq:conversion-corrected-positive-resistance}, and nonnegative reaction
 dissipation in \eqref{eq:onsager-reaction-kinetics}.
 
+Before a coupled tangent is accepted, the local suite will evaluate the
+gradient of \eqref{eq:coupled-allocation-fixed-pressure-potential}, recover
+the multiplier result in \eqref{eq:coupled-allocation-multiplier-result}, and
+compare the analytic curvature in \eqref{eq:coupled-allocation-hessian} with
+finite differences of the local residual.  It will reject states with a
+nonpositive curvature, phase fraction, water fraction, or density.  The
+phase and aggregate coefficient bounds are tested as constitutive conditions;
+no test accepts a value obtained by clipping a failed local solution.
+
 The phase tangent in \eqref{eq:frozen-reaction-phase-biot} will be compared
 with centered differences that hold the same chemical masses, reaction
-progress, pressure, isochoric deformation, and mechanical history fixed.  The
-aggregate coefficient will then be checked independently through
-\eqref{eq:frozen-reaction-aggregate-biot} and the stress identity
-\eqref{eq:reacting-total-first-piola}.  A PETSc finite-difference comparison
-will test the outer AD Jacobian after the full local material update has
-converged.
+progress, pressure, isochoric deformation, and mechanical history fixed.
+The \(O(h^2)\) study includes a nontrivial fixed
+\(\widehat{\mbf F}\), and separately checks
+\eqref{eq:coupled-allocation-state-tangent}.  The aggregate coefficient is
+then checked independently through both
+\eqref{eq:frozen-reaction-aggregate-biot} and the water-volume identity in
+\eqref{eq:coupled-allocation-biot-identities}.  A fixed-pressure stress
+finite difference checks \eqref{eq:coupled-allocation-stress-split}.  A PETSc
+finite-difference comparison will test the outer AD Jacobian after the full
+local material update has converged.
 
 \subsection{Balance and transport checks}
 \label{sec:reacting-balance-verification}
@@ -57,6 +70,13 @@ boundary-value cases then use explicitly stated drained and undrained water
 reservoir conditions.  They report phase fractions, phase and aggregate Biot
 coefficients, pressure, source terms, mass residuals, dissipation, and
 mesh/time sensitivity.
+
+The local test matrix includes both the positive-product-seed state and a
+declared phase-boundary transition to the one-solid reduction.  It also
+includes a water-floor case.  The latter must either activate an admissible
+reaction limiter or demonstrate a transition to a separately specified
+unsaturated closure; it cannot continue the saturated Darcy law at zero water
+fraction.
 
 The chemically equilibrated coefficient is outside this verification ladder.
 Before it can be introduced, the calculation must specify an open or closed

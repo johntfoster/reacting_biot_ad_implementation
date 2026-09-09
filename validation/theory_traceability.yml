@@ -1,4 +1,8 @@
 schema_version: 1
+status: inherited_nonreactive_baseline_only
+reacting_contract: validation/equation_to_moose_map.yml
+note: This file records retained one-solid evidence.  It is not a traceability
+  claim for the planned A+B+water coupled-allocation implementation.
 source_of_truth:
   manuscript: paper/main.tex
   notation: paper/defs.tex

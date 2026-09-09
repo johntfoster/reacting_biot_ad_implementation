@@ -24,10 +24,27 @@ scope:
   - transfer potential tau
   phase_selection:
     initial_policy: positive product seed; B remains the transfer reference
-    deferred_policy: phase disappearance requires a separately verified active-set or regularization method
+    deferred_policy: phase disappearance requires a separately verified active-set transition to the one-solid reduction
   coefficient_scope:
-    implemented_first: frozen reaction, mechanically equilibrated local allocation
+    planned_first: frozen reaction, mechanically equilibrated coupled local allocation
     deferred: chemically equilibrated reaction tangent with explicit reservoir and inventory controls
+  allocation_closure:
+    status: new_constitutive_assumption_production_planned
+    source_derived:
+    - common-skeleton kinematics
+    - true-solid mass relation
+    - phase-to-aggregate Biot reduction
+    new_specialization:
+    - isotropic allocation A_s = z_s^(-1/3) I
+    - fixed-pressure coupled z_A,z_B packing potential
+    - no phi_w-dependent packing term in the Phase 1 neutral no-capillarity closure
+    fixed_controls:
+    - p_E
+    - M_A
+    - M_B
+    - chemical state eta
+    - isochoric skeleton deformation F_hat
+    - declared mechanical history
 
 source_authority:
   mechanism_level:
@@ -91,6 +108,55 @@ mappings:
   - reacting_phase_state_material_point
   - reaction_off_mandel_regression
 
+- id: coupled_allocation_packing_closure
+  status: theory_specified_production_planned
+  constitutive_status: new assumption; not derived from the companion source theory
+  paper_equations:
+  - eq:coupled-allocation-isotropic-map
+  - eq:coupled-allocation-state
+  - eq:coupled-allocation-helmholtz
+  - eq:coupled-allocation-fixed-pressure-potential
+  - eq:coupled-allocation-multiplier-functional
+  - eq:coupled-allocation-multiplier-result
+  - eq:coupled-allocation-residual
+  - eq:coupled-allocation-intrinsic-energy
+  - eq:coupled-allocation-packing-potential
+  - eq:coupled-allocation-hessian
+  - eq:coupled-allocation-volume-loading
+  variables:
+  - z_A = 1 / a_A
+  - z_B = 1 / a_B
+  - eta
+  material_contract:
+    planned_name: ADCoupledAllocationPackingMaterial
+    local_unknowns:
+    - u_A = log(z_A)
+    - u_B = log(z_B)
+    residual: R_s = J^(-1) dG_fr / dz_s
+    outputs:
+    - z_A
+    - z_B
+    - allocation_multiplier
+    - local_residual
+    - allocation_hessian
+    - volume_loading_vector
+    - local_energy
+    - active_set_status
+  constraints:
+  - J > 0
+  - positive phase masses
+  - z_A > 0 and z_B > 0
+  - phi_w >= phi_w_min > 0
+  - water density positive
+  - local Hessian positive definite
+  - packing energy has no phi_w dependence in Phase 1
+  tests:
+  - coupled_allocation_energy_gradient
+  - coupled_allocation_multiplier_and_mass
+  - coupled_allocation_hessian_and_admissibility
+  - coupled_allocation_one_solid_reduction
+  - coupled_allocation_seed_and_water_floor
+
 - id: reacting_phase_mass_allocation
   status: planned
   paper_equations:
@@ -100,6 +166,7 @@ mappings:
   - eq:reacting-true-solid-mass
   - eq:reacting-allocation-mass-identity
   - eq:reacting-distension-evolution
+  - eq:coupled-allocation-state
   variables:
   - M_A
   - M_B
@@ -115,7 +182,9 @@ mappings:
   - distension_rates
   - M_w
   material_contract:
-    planned_name: ADReactingPhaseStateMaterial
+    planned_name: ADReactingCoupledPhaseStateMaterial
+    consumes:
+    - ADCoupledAllocationPackingMaterial
     AD_requirement: return all closures as AD material properties
     constraints:
     - positive phase masses and volume fractions
@@ -140,7 +209,7 @@ mappings:
   - M_B
   - p_E
   materials:
-  - ADReactingPhaseStateMaterial
+  - ADReactingCoupledPhaseStateMaterial
   - ADReactingKineticsMaterial
   - ADReactionCorrectedDarcyMaterial
   kernels:
@@ -155,6 +224,26 @@ mappings:
   - sealed_reaction_0d
   - reacting_transport_mms_1d
   - reacting_outer_ad_jacobian
+
+- id: provisional_g1_g2_plumbing
+  status: nonproduction_harness_only
+  source: separate provisional coding branch; not an implementation claim in this branch
+  retained_value:
+  - AD material-property publication pattern
+  - dense inner-AD tangent plumbing
+  - subject-matter guards for negative mass, oversaturation, and inadmissible coefficients
+  exclusions:
+  - independent per-phase q_s(J) closures do not satisfy eq:coupled-allocation-residual
+  - inherited one-solid double-prime stress does not satisfy eq:coupled-allocation-stress-split
+  - hard disappearance error is not the active-set policy
+  replacement_requirements:
+  - ADCoupledAllocationPackingMaterial implements the coupled residual and Hessian
+  - ADReactingCoupledPhaseStateMaterial derives state from the coupled solution
+  - ADReactingCoupledBiotTangentMaterial uses the coupled implicit derivative
+  - ADReactingFixedPressureStressMaterial differentiates the complete common energy
+  tests:
+  - provisional_property_publication_regression
+  - provisional_inner_ad_plumbing_regression
 
 - id: transfer_potential_gauge
   status: planned
@@ -219,8 +308,15 @@ mappings:
   - eq:local-frozen-reaction-volume-tangent
   - eq:centered-frozen-reaction-volume-tangent
   - eq:centered-frozen-reaction-phase-biot
+  - eq:coupled-allocation-residual
+  - eq:coupled-allocation-hessian
+  - eq:coupled-allocation-state-tangent
+  - eq:coupled-allocation-biot-identities
   material_contract:
-    planned_name: ADReactingBiotTangentMaterial
+    planned_name: ADReactingCoupledBiotTangentMaterial
+    consumes:
+    - ADCoupledAllocationPackingMaterial
+    - ADReactingCoupledPhaseStateMaterial
     controls_held_fixed:
     - p_E
     - M_A
@@ -234,13 +330,17 @@ mappings:
     outputs:
     - phase_biot_A
     - phase_biot_B
-    - local residual vector
-    - local tangent matrix
+    - allocation_state_tangent
+    - local_residual_vector
+    - local_tangent_matrix
+    - water_volume_biot_diagnostic
   AD_requirement:
     inner: dense implicit tangent evaluated with AD partial derivatives
     outer: phase tangents retain dependence on all global primary fields
   tests:
+  - coupled_allocation_hessian_and_admissibility
   - frozen_phase_tangent_centered_difference
+  - coupled_allocation_stress_finite_difference
   - reacting_outer_ad_jacobian
 
 - id: aggregate_biot_and_stress
@@ -250,19 +350,22 @@ mappings:
   - eq:phase-cauchy-stress-transform
   - eq:frozen-reaction-aggregate-biot
   - eq:reacting-total-first-piola
+  - eq:coupled-allocation-stress-split
   materials:
-  - ADReactingBiotTangentMaterial
-  - ADReactingMixtureStressMaterial
+  - ADReactingCoupledBiotTangentMaterial
+  - ADReactingFixedPressureStressMaterial
   outputs:
   - aggregate_biot_coefficient
   - double_prime_first_piola
   - total_first_piola
   invariants:
   - aggregate B is volume-fraction weighted across A and B
+  - aggregate B equals phi_w plus J times the fixed-pressure derivative of phi_w
   - no individual phase coefficient may replace aggregate B in mixture momentum
   tests:
   - aggregate_biot_rollup_material_point
   - frozen_phase_tangent_centered_difference
+  - coupled_allocation_stress_finite_difference
   - reaction_off_single_solid_limit
 
 - id: reaction_corrected_darcy_flux
@@ -307,7 +410,7 @@ mappings:
   - eq:reaction-momentum-weak-residual
   variable: displacement u
   materials:
-  - ADReactingMixtureStressMaterial
+  - ADReactingFixedPressureStressMaterial
   - ADReactingKineticsMaterial
   - ADReactionCorrectedDarcyMaterial
   kernel_contract:
@@ -349,10 +452,82 @@ verification_matrix:
   class: implementation_verification
   exercises:
   - common_skeleton_kinematics
+  - coupled_allocation_packing_closure
   - reacting_phase_mass_allocation
   acceptance:
   - phase allocations, saturation, and true-mass constraints agree with analytic identities
   - all active phase fractions remain positive
+
+- id: coupled_allocation_energy_gradient
+  class: implementation_verification
+  exercises:
+  - coupled_allocation_packing_closure
+  acceptance:
+  - fixed-pressure potential gradient agrees with the coupled local residual
+  - pressure multiplier equals minus the equivalent water pressure
+  - no phi_w-dependent packing contribution is present in the Phase 1 path
+
+- id: coupled_allocation_multiplier_and_mass
+  class: implementation_verification
+  exercises:
+  - coupled_allocation_packing_closure
+  - reacting_phase_mass_allocation
+  acceptance:
+  - phi_s equals M_s z_s divided by rho_bar_s0
+  - phi_A plus phi_B plus phi_w equals one
+  - true-solid volume and distension identities meet tolerance
+
+- id: coupled_allocation_hessian_and_admissibility
+  class: implementation_verification
+  exercises:
+  - coupled_allocation_packing_closure
+  - frozen_reaction_phase_tangent
+  acceptance:
+  - local Hessian agrees with finite differences of the residual
+  - local Hessian is positive definite throughout the declared parameter grid
+  - phase and aggregate Biot bounds are satisfied without coefficient clipping
+
+- id: coupled_allocation_stress_finite_difference
+  class: implementation_verification
+  exercises:
+  - frozen_reaction_phase_tangent
+  - aggregate_biot_and_stress
+  acceptance:
+  - fixed-pressure common-energy stress agrees with a centered deformation difference
+  - aggregate B equals phi_w plus J times the fixed-pressure phi_w derivative
+
+- id: coupled_allocation_one_solid_reduction
+  class: regression
+  exercises:
+  - coupled_allocation_packing_closure
+  - nonreacting_regression
+  acceptance:
+  - B-inactive closure recovers the inherited one-solid fixed-pressure oracle
+  - no two-solid packing term survives the inactive reduction
+
+- id: coupled_allocation_seed_and_water_floor
+  class: implementation_verification
+  exercises:
+  - coupled_allocation_packing_closure
+  acceptance:
+  - positive product seed retains the B reference state without singular division
+  - phase-boundary transition is explicit rather than a hidden tolerance
+  - water floor limits water-consuming reaction or selects a separate dry or unsaturated closure
+
+- id: provisional_property_publication_regression
+  class: harness_regression_not_production
+  exercises:
+  - provisional_g1_g2_plumbing
+  acceptance:
+  - provisional properties remain available only as a nonproduction harness
+
+- id: provisional_inner_ad_plumbing_regression
+  class: harness_regression_not_production
+  exercises:
+  - provisional_g1_g2_plumbing
+  acceptance:
+  - provisional dense AD plumbing is not reported as the coupled closure
+
 - id: transfer_potential_material_point
   class: implementation_verification
   exercises:
@@ -372,7 +547,8 @@ verification_matrix:
   - frozen_reaction_phase_tangent
   - aggregate_biot_and_stress
   acceptance:
-  - each phase tangent agrees with a centered difference at identical frozen controls
+  - each phase tangent agrees at O(h^2) with a centered difference at identical frozen controls
+  - the isochoric tensor F_hat and declared mechanical history remain fixed in every oracle state
   - aggregate B matches phase rollup
 - id: sealed_reaction_0d
   class: implementation_verification
@@ -429,10 +605,12 @@ verification_matrix:
   - mass, local constraint, dissipation, mesh, and time diagnostics are reported
   - drained and undrained water-reservoir controls are explicit
 - id: lawal_kim_endpoint_comparison
-  class: physical_comparison_pending_provenance
+  class: physical_comparison_pending_reacting_solution_and_calibration
   exercises:
   - aggregate_biot_and_stress
   acceptance:
   - raw data or digitization, checksum, metadata, and uncertainty are curated
   - treatment age is not represented as measured reaction extent
-  status: blocked_pending_data_provenance
+  - endpoint fit respects curvature and coefficient admissibility constraints
+  - independent porosity, mineral fraction, or elastic-modulus constraints are reported
+  status: pending_reacting_solution_and_endpoint_calibration

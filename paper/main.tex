@@ -35,8 +35,9 @@ Biot coefficient for a two-solid--water mixture}
 Reaction transfers mass between a reactant solid, a product solid, and water
 while changing the allocation of true solid material within a common porous
 skeleton.  We formulate a finite-deformation \(A+B+w\) mixture in which that
-allocation and the intrinsic volume response of each solid determine a
-reaction-modified nonlinear Biot coefficient.  The primary fields are skeleton
+allocation is selected by a coupled fixed-pressure packing potential, and the
+intrinsic volume response of each solid determines a reaction-modified
+nonlinear Biot coefficient.  The primary fields are skeleton
 displacement, equivalent water pressure, the two reference solid masses, and a
 transfer potential.  Phase balances use one mass-conserving reaction
 mechanism.  A transfer-potential gauge recovers phase transfer work, provides
@@ -61,6 +62,7 @@ differentiation; MOOSE
 
 \input{paper/sections/introduction.tex}
 \input{paper/sections/minimal_reacting_mixture.tex}
+\input{paper/sections/coupled_allocation_closure.tex}
 \input{paper/sections/transfer_potential_and_kinetics.tex}
 \input{paper/sections/reactive_biot_transform.tex}
 \input{paper/sections/solid_reference_governing_equations.tex}

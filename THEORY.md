@@ -65,6 +65,245 @@ Equations (T1)--(T2) reduce
 The material layer must return these quantities and their AD derivatives; they
 cannot be reconstructed only for postprocessing.
 
+## Coupled allocation closure (new constitutive assumption)
+
+The source theory fixes the common-skeleton kinematics, the true-mass
+identity, the phase stress transformation, and the aggregate coefficient.  It
+does not choose a joint \(A\)--\(B\) packing energy.  The Phase 1
+specialization makes that additional constitutive choice explicitly.
+
+Use isotropic phase allocation and reciprocal allocation variables
+
+\[
+ \mbf A_s=z_s^{-1/3}\mbf I,\qquad
+ \bar{\mbf F}_s=z_s^{1/3}\mbf F,\qquad
+ m_s=M_s\bar v_{s0}=\frac{M_s}{\bar\rho_{s0}},
+ \tag{T2a}\label{eq:theory-coupled-allocation-map}
+\]
+
+so that
+
+\[
+ \bar J_s=Jz_s,\qquad
+ \bar v_s=\bar v_{s0}Jz_s,\qquad
+ \phi_s=m_sz_s,\qquad
+ \phi_w=1-m_Az_A-m_Bz_B.
+ \tag{T2b}\label{eq:theory-coupled-allocation-state}
+\]
+
+Here \(m_s\) and \(z_s\) are dimensionless.  The source material relation
+(T1) follows directly from (T2b).  The allocation potential below is a
+new closure; it is not attributed to the source derivation.
+
+The isochoric true deformation is common to both solids:
+
+\[
+ \widehat{\bar{\mbf F}}_s
+ =\bar J_s^{-1/3}\bar{\mbf F}_s
+ =J^{-1/3}\mbf F\equiv\widehat{\mbf F}.
+\]
+
+For a declared chemical state \(\eta\), mechanical history \(\mbf h\), and
+water specific Helmholtz energy \(\psi_w\), use the full local Helmholtz
+density
+
+\[
+ \mathcal H=
+ \sum_sM_s\psi_s(\widehat{\bar{\mbf F}}_s,\bar v_s,\eta,\mbf h)
+ +M_w\psi_w(\bar v_w)
+ +J\omega_{\mathrm{pk}}(J,\mbf z,\widehat{\mbf F},\mbf h,\eta)
+ +\mathcal E_{\mathrm{chem}}(\eta),
+ \qquad M_w\bar v_w=J\phi_w.
+ \tag{T2c}\label{eq:theory-coupled-allocation-helmholtz}
+\]
+
+The packing energy \(\omega_{\mathrm{pk}}\) has units of pressure.  The
+neutral water equation of state sets
+\(p_E=-\partial\psi_w/\partial\bar v_w\).  At fixed \(p_E\), fixed
+\(M_A,M_B,\eta,\widehat{\mbf F}\), and fixed \(\mbf h\), the mechanical
+allocation problem is the pressure-controlled potential
+
+\[
+ \psi_s=\psi_s^{\mathrm{dev}}(\widehat{\mbf F},\eta,\mbf h)
+ +\psi_s^{\mathrm{vol}}(\bar v_s,\eta),\qquad
+ \omega_{\mathrm{pk}}
+ =\omega_{\mathrm{pk}}^{\mathrm{vol}}(J,\mbf z,\mbf h,\eta)
+ +\omega_{\mathrm{pk}}^{\mathrm{dev}}(\widehat{\mbf F},\mbf h,\eta).
+\]
+
+This additive split is a further new closure assumption.  It permits a common
+distortional packing stress while requiring the allocation-coupled energy to
+depend on \(J\) and \(\mbf z\), not on an independently varied
+\(\widehat{\mbf F}\).  It is the condition that retains a spherical Biot
+pressure correction; a general \(\psi_s(\bar{\mbf F}_s,\bar v_s)\) would add
+a true-deformation contribution to the allocation residual.
+
+\[
+ \mathcal G^{\mathrm{fr}}
+ =\sum_sM_s(\psi_s+p_E\bar v_s)
+ +J\omega_{\mathrm{pk}}+\mathcal E_{\mathrm{chem}}-p_EJ
+ =\sum_sM_s\psi_s+J\omega_{\mathrm{pk}}
+ +\mathcal E_{\mathrm{chem}}-p_EJ\phi_w.
+ \tag{T2d}\label{eq:theory-coupled-allocation-potential}
+\]
+
+The last term is water-volume reservoir work.  It is a fixed-pressure
+mechanical potential, not a substitute for the full Helmholtz energy when
+chemical potentials or reaction kinetics are derived.
+
+The equivalent-pressure multiplier form is
+
+\[
+ \mathscr L=\sum_sM_s\psi_s+J\omega_{\mathrm{pk}}
+ +\mathcal E_{\mathrm{chem}}-p_EJ\phi_w
+ +J\sum_s\Lambda_s(\phi_s-m_sz_s)
+ -J\lambda(\phi_A+\phi_B+\phi_w-1).
+ \tag{T2e}\label{eq:theory-coupled-allocation-multiplier}
+\]
+
+Its phase-fraction variations give
+\(\lambda=\Lambda_A=\Lambda_B=-p_E\), recovering (T2b).  The coupled
+allocation residuals are
+
+\[
+ R_s\equiv J^{-1}\frac{\partial\mathcal G^{\mathrm{fr}}}{\partial z_s}
+ =m_s\left(\frac{\partial\psi_s}{\partial\bar v_s}+p_E\right)
+ +\frac{\partial\omega_{\mathrm{pk}}^{\mathrm{vol}}}{\partial z_s}=0,
+ \qquad s\in\{A,B\}.
+ \tag{T2f}\label{eq:theory-coupled-allocation-residual}
+\]
+
+With \(\bar p_s=-\partial\psi_s/\partial\bar v_s\), (T2f) balances
+intrinsic-solid pressure, water equivalent pressure, and a common packing
+force.  There is no independent per-phase packing-pressure closure in the
+production model.  Write
+\(\mbf z^{\mathrm{loc}}(J,p_E,M_A,M_B,\eta,\mbf h)\) for the interior
+solution of (T2f); the target \(\mbf z^\star\) below is not generally this
+loaded stationary state.
+
+An admissible initial parameterization is
+
+\[
+ \psi_s^{\mathrm{vol}}
+ =K_s\bar v_{s0}\bar J_s^0(\eta)[x_s\ln x_s-x_s+1],\quad
+ x_s=\frac{Jz_s}{\bar J_s^0(\eta)},\quad K_s>0,
+ \tag{T2g}\label{eq:theory-coupled-intrinsic-energy}
+\]
+
+\[
+ \omega_{\mathrm{pk}}^{\mathrm{vol}}=\omega_{\mathrm{NB}}(J,z_A;m_A)
+ +\sum_sm_sq_s^{\mathrm{back}}(J,\eta)z_s
+ +\frac12(\mbf z-\mbf z^\star)^T\mbf H(\eta)(\mbf z-\mbf z^\star)
+ +\sum_s\theta_s(\eta)
+ \left(\frac{z_s}{z_s^\star}-1-\ln\frac{z_s}{z_s^\star}\right).
+ \tag{T2h}\label{eq:theory-coupled-packing-energy}
+\]
+
+Here \(\mbf z^\star>0\), \(\theta_s>0\), and \(\mbf H\) is symmetric.
+\(\omega_{\mathrm{NB}}\) and the two-solid terms must reduce exactly to the
+verified one-solid nonreacting law when \(B\) is inactive.  No
+\(\phi_w\)-dependent packing term is included in this first closure, retaining
+the neutral no-capillarity identification of \(p_E\) with water pressure.
+
+For (T2g), define
+
+\[
+ \mathsf K_{st}=\frac{\partial R_s}{\partial z_t}
+ =\delta_{st}\frac{m_sK_s}{z_s}
+ +\frac{\partial^2\omega_{\mathrm{pk}}^{\mathrm{vol}}}
+ {\partial z_s\partial z_t},
+ \qquad
+ b_s=\frac{\partial R_s}{\partial J}
+ =\frac{m_sK_s}{J}
+ +\frac{\partial^2\omega_{\mathrm{pk}}^{\mathrm{vol}}}
+ {\partial z_s\partial J}.
+ \tag{T2i}\label{eq:theory-coupled-allocation-curvature}
+\]
+
+The fixed-reaction tangent is the implicit derivative
+
+\[
+ \mbf z_{,J}=-\mathsf K^{-1}\mbf b,\qquad
+ \bar B_s^{\mathrm{fr}}=-\frac{Jz_{s,J}}{z_s},\qquad
+ B^{\mathrm{fr}}=1-\sum_s\phi_s(1-\bar B_s^{\mathrm{fr}})
+ =\phi_w+J\partial_J\phi_w.
+ \tag{T2j}\label{eq:theory-coupled-biot}
+\]
+
+It holds \(p_E,M_A,M_B,\eta,\widehat{\mbf F}\), and declared history fixed;
+the chemical state is frozen but mechanical allocation is not.  The source
+phase-to-aggregate identity is used in the second equality.  The final
+equality is an independent water-volume diagnostic.
+
+Let
+\(\mathcal E_S=\sum_sM_s\psi_s+J\omega_{\mathrm{pk}}+
+\mathcal E_{\mathrm{chem}}\).  The resulting stress split is
+
+\[
+ \mbf P^{\prime\prime}
+ =\left.\frac{D\mathcal E_S
+ (\mbf F,\mbf z^{\mathrm{loc}}(\mbf F))}{D\mbf F}\right|_
+ {p_E,M_A,M_B,\eta,\mbf h},
+ \qquad
+ \mbf P
+ =\left.\frac{D\mathcal G^{\mathrm{fr}}
+ (\mbf F,\mbf z^{\mathrm{loc}}(\mbf F))}{D\mbf F}\right|_
+ {p_E,M_A,M_B,\eta,\mbf h}
+ =\mbf P^{\prime\prime}-B^{\mathrm{fr}}p_EJ\mbf F^{-T}.
+ \tag{T2k}\label{eq:theory-coupled-stress}
+\]
+
+The energy split above gives
+\(D(J\phi_w)/D\mbf F=B^{\mathrm{fr}}J\mbf F^{-T}\) on the stationary path.
+The packing contribution is common-skeleton double-prime stress; it is not
+assigned arbitrarily to either phase partial stress.
+
+### Admissibility and active-set policy
+
+The exact local acceptance conditions are \(J>0\), \(m_s>0\), \(z_s>0\),
+\(\phi_s>0\), \(\phi_w\ge\phi_{w,\min}>0\),
+\(\bar\rho_w(p_E)>0\), \(\mathsf K\succ0\),
+\(0\le\bar B_s^{\mathrm{fr}}\le1\), and
+\(\phi_w\le B^{\mathrm{fr}}\le1\).  No coefficient is clipped after the
+local solve.  A linear water EOS additionally requires \(p_E>-K_w\).
+
+For the parameterization (T2h), a useful sufficient design certificate is
+\(H_{AA}>0\), \(H_{BB}>0\), \(H_{AA}H_{BB}-H_{AB}^2>0\),
+\(H_{AB}\le0\), \(\mbf b\succeq\mbf0\), and
+\(\mathsf K\mbf z-J\mbf b\succeq\mbf0\).  It makes
+\(\mathsf K\) inverse positive and provides nonnegative and bounded phase
+tangents.  The code must test the exact conditions, not merely this
+sufficient certificate.
+
+The first two-solid model uses a positive product seed
+\(M_B\ge M_{B,\min}\) because \(B\) is the transfer-potential reference.
+It solves for \(u_s=\ln z_s\).  A phase reaching its mass bound is an explicit
+future active-set transition: remove that phase's local equation, recover the
+verified one-solid potential, and transition the transfer reference only with
+a verified gauge rule.  Water is retained only while
+\(\phi_w\ge\phi_{w,\min}\).  At the water floor, a water-consuming reaction
+must be limited by a complementarity condition or replaced by a separately
+specified dry/unsaturated model; the saturated Darcy law is not extrapolated
+to \(\phi_w=0\).
+
+### Chemical-state and data implications
+
+The full Helmholtz potential (T2c) determines the constrained neutral
+chemical potentials used by (T5).  A fixed-pressure derivative
+\(\partial\mathcal G^{\mathrm{fr}}/\partial M_s\) contains
+\(\psi_s+p_E\bar v_s+\partial(J\omega_{\mathrm{pk}})/\partial M_s\), but
+does not by itself replace the kinetic chemical potential.  Future reaction
+force work must retain \(\partial_\eta\omega_{\mathrm{pk}}\),
+\(\partial_\eta\mathcal E_{\mathrm{chem}}\), and stress-free-map
+derivatives.
+
+The Lawal--Kim HT14, SP14, and SP30 records calibrate separate pressure-path
+endpoints subject to these stability/bound constraints and independent
+porosity, mineral-fraction, and elastic-modulus data.  Treatment duration is
+not reaction extent, and the endpoint curves do not identify a kinetic rate
+or either phase coefficient.  A continuous \(\eta\) interpolation requires
+an independent conversion or composition measurement.
+
 ## Reference balances and water closure
 
 The two solid fields and the water-pressure residual are

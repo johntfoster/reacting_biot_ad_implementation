@@ -1,4 +1,6 @@
 schema_version: 1
+status: inherited_nonreactive_baseline_only
+reacting_contract: validation/equation_to_moose_map.yml
 study: finite-deformation solid-water spatial-mass and fixed-pressure Biot verification
 evidence_class: implementation_verification_and_analytical_benchmark
 entries:
