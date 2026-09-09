@@ -1,22 +1,72 @@
 \section{Reaction-state data comparison}
 \label{sec:lawal-kim-comparison}
 
-The planned physical comparison uses the Lawal--Kim pressure-dependent Biot
-coefficient paths for a control specimen and 14-day and 30-day treated
-specimens.  These are distinct treatment states.  They can test whether
-reaction-associated changes in the phase allocation and intrinsic-volume
-tangents produce shifts of the same order and pressure dependence as the
-reported endpoints.
+Lawal and Kim \citep{lawalkim2026} measured the pressure-dependent drained
+bulk modulus \(K\) and unjacketed bulk modulus \(K_s'\) of an olivine-rich
+dunite after dry heat treatment (HT14) and after 14-day (SP14) and 30-day
+(SP30) serpentinization treatments.  Their Figure~3 reports the apparent
+poroelastic coefficient \(\alpha=1-K/K_s'\).  We curate the released
+workbook and Figure~3 image from the companion public record
+\citep{lawalkim2026dataset} rather than digitizing the plotted curves.  The
+resulting pressure paths are shown in Figure~\ref{fig:lawal-kim-biot}.
 
-The treatment duration is not a measured reaction extent.  Accordingly, this
-paper will not fit \(r\), identify \(\zeta_A\) or \(\zeta_w\), or plot the
-experimental paths against a model reaction coordinate until an independently
-measured extent is available.  The comparison will instead construct one
-model state for each reported endpoint under its measured pressure path.
+The worksheet uses internal labels instead of the paper labels.  The mapping
+in Table~\ref{tab:lawal-kim-mapping} follows the distinct high-pressure
+plateaus in the published \(K\) curves: 48.5~GPa for HT14, 35.2~GPa for
+SP14, and 23.4~GPa for SP30.  The workbook calls its constant coefficient
+denominator \texttt{Km}; the corresponding Figure~3 panel labels it
+\(K_s'\).  The curated \(\alpha\) values reproduce the exact workbook
+formula using that denominator.
 
-Before the comparison is populated, the archive must contain the raw source or
-digitization record, a checksum, specimen and pressure metadata, a curated
-table, and digitization uncertainty.  The present repository does not yet
-contain that provenance package.  This section therefore fixes the comparison
-claim and acceptance conditions without representing an uncurated endpoint
-curve as a validation result.
+The data establish pressure-dependent endpoint curves, not a continuous
+reaction trajectory.  Treatment duration is therefore not used as a measured
+reaction extent, and these records do not identify a kinetic rate, a
+stoichiometric coefficient, or a phase-specific tangent \(\bar B_s\).  The
+experimentally reconstructed \(\alpha\) is also not automatically identical
+to the aggregate frozen-reaction coefficient in
+Equation~\eqref{eq:frozen-reaction-aggregate-biot}; the two quantities require matched
+pressure, drainage, chemical-state, and constitutive controls before a
+quantitative comparison is made.
+
+The public workbook provides no pointwise uncertainty or replicate field.
+Consequently, the curated archive preserves blank uncertainty cells rather
+than imposing a digitization uncertainty on source data.  Its provenance
+manifest records source URLs, licenses, original filenames, checksums, and the
+one incomplete SP30 coordinate.  Once the reacting boundary-value problems
+are verified, one model state may be posed for each of these measured endpoint
+pressure paths, with uncalibrated kinetic and constitutive parameters stated
+separately.
+
+\begin{figure}[!b]
+  \centering
+  \includegraphics[width=0.78\linewidth]{lawal_kim_biot_endpoints.pdf}
+  \caption{Apparent coefficient \(\alpha=1-K/K_s'\) reconstructed from the
+  released Lawal--Kim workbook.  Each curve is a separately prepared
+  treatment endpoint.  The source archive supplies neither replicate counts
+  nor pointwise uncertainty, so no uncertainty interval is assigned here.  An
+  SP30 workbook observation with \(K=5\)~GPa and no pressure coordinate is
+  retained in the curated table but cannot appear on this pressure plot.}
+  \label{fig:lawal-kim-biot}
+\end{figure}
+
+\begin{table}[!b]
+  \centering
+  \small
+  \caption{Paper-to-workbook mapping and the unjacketed-modulus values that
+  affect the reconstructed apparent coefficient.  The article narrative for
+  SP14 and SP30 differs from both the released workbook and the Figure~3
+  annotation; these values are reported to preserve the source record, while
+  the workbook denominator is used to reproduce its \(\alpha\) formulas.}
+  \label{tab:lawal-kim-mapping}
+  \begin{tabular}{@{}l l r r r@{}}
+    \toprule
+    specimen & workbook label & workbook \(K_s'\) & Figure~3 \(K_s'\) & text \(K_s'\) \\
+     &  & \multicolumn{3}{c}{[GPa]} \\
+    \midrule
+    HT14 & \texttt{2w dry} & 85.3 & 85.3 & 85.3 \\
+    SP14 & \texttt{2w wet} & 65.0 & 65.5 & 55.1 \\
+    SP30 & \texttt{4w wet} & 47.6 & 47.6 & 40.1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier

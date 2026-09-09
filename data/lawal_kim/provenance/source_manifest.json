@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "accessed_date": "2026-09-09",
+  "article": {
+    "citation_key": "lawalkim2026",
+    "title": "Poromechanical and Crack Evolution of Olivine-Rich Rock During Serpentinization",
+    "authors": [
+      "Ummu-kulthum Lawal",
+      "Kiseok Kim"
+    ],
+    "journal": "Geophysical Research Letters",
+    "year": 2026,
+    "volume": 53,
+    "article_number": "e2025GL120883",
+    "doi": "10.1029/2025GL120883",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL120883",
+    "license": "CC BY 4.0 (publisher/Crossref metadata)",
+    "role": "Primary report for specimen identities, Figure 3 labels, test interpretation, and the apparent coefficient definition."
+  },
+  "dataset": {
+    "citation_key": "lawalkim2026dataset",
+    "title": "Dataset for Poromechanical and Crack Evolution of Olivine-Rich Rock During Serpentinization",
+    "doi": "10.5281/zenodo.20089570",
+    "record_url": "https://zenodo.org/records/20089570",
+    "api_url": "https://zenodo.org/api/records/20089570",
+    "version": "v1",
+    "published_date": "2026-05-08",
+    "access_right": "open",
+    "license": "CC-BY-4.0",
+    "role": "Primary numerical source for the curated pressure-dependent K and alpha data."
+  },
+  "downloaded_files": [
+    {
+      "original_filename": "GRL_Poromechanical Measurements.xlsx",
+      "local_path": "data/lawal_kim/raw/GRL_Poromechanical Measurements.xlsx",
+      "download_url": "https://zenodo.org/api/records/20089570/files/GRL_Poromechanical%20Measurements.xlsx/content",
+      "zenodo_md5": "c995782d56ef24e72a0df32999d49c12",
+      "sha256": "17556ce70cf0f3b22cd13d8037515b3b4d385d7b60c914c27747687787c4bae4",
+      "license": "CC-BY-4.0",
+      "use": "Integrated worksheet supplies K(P), workbook K_m denominators, and alpha formulas."
+    },
+    {
+      "original_filename": "Figure 3.jpg",
+      "local_path": "data/lawal_kim/raw/Figure 3.jpg",
+      "download_url": "https://zenodo.org/api/records/20089570/files/Figure%203.jpg/content",
+      "zenodo_md5": "a8b16259f9f1689d5e40ab04037a4a8b",
+      "sha256": "67cc567ac5e4940baaf1cc416bb5990335d39441022b1088e4bed810ef745c3e",
+      "license": "CC-BY-4.0",
+      "use": "Primary Figure 3 resolves the paper specimen labels and displays the annotated unjacketed-modulus values."
+    },
+    {
+      "original_filename": "zenodo_record_20089570.json",
+      "local_path": "data/lawal_kim/provenance/zenodo_record_20089570.json",
+      "download_url": "https://zenodo.org/api/records/20089570",
+      "sha256": "9f7ce276690d2a25bb5d493d0b9062d87760f2f17c568b3f84b83c89c0b1e1f1",
+      "license": "CC-BY-4.0 metadata record",
+      "use": "Machine-readable snapshot of the accessed Zenodo metadata and remote file checksums."
+    }
+  ],
+  "curation_policy": {
+    "alpha": "Recompute the workbook formula alpha = 1 - K/K_s' using the workbook K_m denominator; alpha is not independently measured.",
+    "uncertainty": "The workbook and article Figure 3 do not provide pointwise uncertainty or replicate fields. Curated uncertainty cells remain blank rather than assigning a digitization or model uncertainty.",
+    "reaction_state": "HT14, SP14, and SP30 are treatment-state endpoints. They are not continuous reaction coordinates and are not used to infer a kinetic law, reaction extent, or phase-specific Biot coefficient.",
+    "missing_coordinate": "The SP30 workbook record W33 = 5 GPa has an alpha formula but no accompanying V33 pressure. It remains in the curated CSV and is excluded from the pressure-dependent plot."
+  }
+}
