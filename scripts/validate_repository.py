@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed audit of the standalone nonlinear-Biot repository."""
+"""Fail-closed audit of the standalone reacting-Biot repository."""
 
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def audit_manuscript() -> None:
     require("Undefined control sequence" not in log, "LaTeX undefined control sequence")
     require("There were undefined references" not in log, "LaTeX undefined references")
     require("Citation" not in log or "undefined" not in log.lower(), "LaTeX undefined citation")
-    require((ROOT / "moose_app/nonlinear_biot_ad-opt").is_file(), "standalone MOOSE executable is missing")
+    require((ROOT / "moose_app/reacting_biot_ad-opt").is_file(), "standalone MOOSE executable is missing")
 
 
 def main() -> int:
@@ -217,7 +217,7 @@ def main() -> int:
     for audit in audits:
         audit()
         print(f"PASS {audit.__name__}")
-    print("PASS standalone nonlinear-Biot repository audit")
+    print("PASS standalone reacting-Biot repository audit")
     return 0
 
 

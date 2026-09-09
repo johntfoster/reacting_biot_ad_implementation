@@ -15,6 +15,7 @@ sync-push:
 
 build:
 	$(MOOSE_ENV) run -- $(MAKE) -C moose_app -j1
+	$(MOOSE_ENV) run -- $(MAKE) -C moose_app app_alias -j1
 
 test: build
 	cd moose_app && ../$(MOOSE_ENV) run -- $(PYTHON) \

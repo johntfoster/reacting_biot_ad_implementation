@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DECK = os.path.join(ROOT, "moose_app", "test", "tests", "poroplastic_biot",
                     "poroplastic_unload_tangent.i")
-BINARY = os.path.join(ROOT, "moose_app", "nonlinear_biot_ad-opt")
+BINARY = os.path.join(ROOT, "moose_app", "reacting_biot_ad-opt")
 GENERAL = os.path.join(ROOT, "validation", "poroplastic_general_path.csv")
 OUT = os.path.join(ROOT, "validation", "poroplastic_load_unload.csv")
 SCRATCH = os.path.join(ROOT, ".agent-runtime", "poroplastic_load_unload")

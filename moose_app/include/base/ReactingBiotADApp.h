@@ -2,13 +2,13 @@
 
 #include "MooseApp.h"
 
-class NonlinearBiotADApp : public MooseApp
+class ReactingBiotADApp : public MooseApp
 {
 public:
   static InputParameters validParams();
 
-  NonlinearBiotADApp(const InputParameters & parameters);
-  virtual ~NonlinearBiotADApp();
+  ReactingBiotADApp(const InputParameters & parameters);
+  virtual ~ReactingBiotADApp();
 
   static void registerApps();
   static void registerAll(Factory & factory, ActionFactory & action_factory, Syntax & syntax);

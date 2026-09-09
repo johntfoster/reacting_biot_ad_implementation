@@ -74,6 +74,6 @@ reproduction:
   figures: make figures
   paper: make paper
   full: make reproduce
-  executable: moose_app/nonlinear_biot_ad-opt
+  executable: moose_app/reacting_biot_ad-opt
   input: moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i
 provenance: validation/provenance.yml

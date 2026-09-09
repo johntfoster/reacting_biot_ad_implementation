@@ -2,6 +2,7 @@
 /lib/
 /.jitcache/
 /nonlinear_biot_ad-opt
+/reacting_biot_ad-opt
 /*.csv
 *.lo
 *.lo.d
@@ -13,7 +14,9 @@
 *.os
 .libs/
 .previous_test_results.json
-/nonlinear_biot_ad.yaml
+/reacting_biot_ad.yaml
 
 # Poroplastic single-element test run outputs
 test/tests/poroplastic_biot/*_out.csv
+# Rebranded-baseline snapshot test run output
+test/tests/app_identity/baseline_elastic_out.csv

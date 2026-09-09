@@ -1,0 +1,22 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+
+  [reacting_biot_app_identity]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_app_identity.py'
+    max_time = 120
+    requirement = 'The rebranded application shall build the reacting_biot_ad-opt executable and a libreacting_biot_ad-opt application library exporting ReactingBiotADApp__registerAll and ReactingBiotADApp__registerApps with no stale NonlinearBiotADApp registration symbols, and shall start successfully with --version.'
+  []
+
+  [nonreactive_elastic_baseline_snapshot]
+    type = CSVDiff
+    input = ../poroplastic_biot/poroplastic_delta_b_elastic.i
+    cli_args = 'Outputs/file_base=baseline_elastic_out'
+    csvdiff = 'baseline_elastic_out.csv'
+    rel_err = 0
+    abs_zero = 0
+    max_time = 120
+    requirement = 'The rebranded reacting-Biot application shall reproduce the nonreactive elastic single-element response bit-for-bit under drained compression with yield inactive (a^p = 1, Delta_gamma = 0, B = B_el), pinning unchanged constitutive behavior across the identity rebrand.'
+  []
+[]

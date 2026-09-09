@@ -9,6 +9,7 @@
 moose_app/build/
 moose_app/lib/
 moose_app/nonlinear_biot_ad-opt
+moose_app/reacting_biot_ad-opt
 *.aux
 *.bbl
 *.blg
