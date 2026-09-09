@@ -1,0 +1,350 @@
+\section{Deformation, distention, and pressure coupling}
+\label{sec:finite-deformation-biot}
+
+A saturated porous solid changes volume through deformation of its constituent
+material and through changes in pore volume.  These mechanisms enter the stress
+and the phase balances through different quantities.  We first identify those
+quantities and then obtain the Biot coefficient from the mineral-volume
+response at fixed pore pressure.
+
+\subsection{Solid motion and phase mass}
+\label{sec:solved-solid-state}
+
+Let the solid motion map a reference position \(\mbf X\) to
+\(\mbf x=\bs\chi(\mbf X,t)\).  Its deformation gradient and solid-reference
+Jacobian are
+\begin{equation}
+ \mbf F=\nabla_{\mbf X}\bs\chi,
+ \qquad J=\det\mbf F>0.
+ \label{eq:skeleton-kinematics}
+\end{equation}
+Following Drumheller \citep[Sec.~3]{drumheller2000}, we separate the true
+motion of the solid material from the distention gradient,
+\begin{equation}
+ \mbf F=\mbf A\bar{\mbf F},
+ \qquad \bar J=\det\bar{\mbf F},
+ \qquad a=\det\mbf A,
+ \qquad J=a\bar J.
+ \label{eq:inelastic-multiplicative-split}
+\end{equation}
+Here \(\bar{\mbf F}\) is the true-deformation gradient, \(\bar J\) is the
+true-deformation Jacobian, \(\mbf A\) is the distention gradient, and \(a\)
+is the distention.  We choose a reference state with \(J_0=\bar J_0=a_0=1\).
+The true-deformation Jacobian measures intrinsic solid volume change;
+distention describes how that material occupies mixture volume.
+
+Let \(\bar\rho_s\) be the solid intrinsic density and \(\phi_s\) its volume
+fraction.  The partial density per unit current mixture volume is
+\begin{equation}
+ \rho_s=\phi_s\bar\rho_s.
+ \label{eq:solid-volume-fraction-relation}
+\end{equation}
+For a source-free solid moving with velocity \(\mbf v_s\), mass conservation
+in spatial and solid-reference forms is
+\begin{align}
+ \left.\pder{\rho_s}{t}\right|_{\mbf x}
+ +\nabla_{\mbf x}\mathbin{\cdot}(\rho_s\mbf v_s)&=0,
+ \label{eq:spatial-solid-mass-balance}\\
+ \left.\pder{(J\rho_s)}{t}\right|_{\mbf X}&=0.
+ \label{eq:reference-solid-mass-balance}
+\end{align}
+For the uniform reference state used here,
+\(J\rho_s=\rho_{s0}=\phi_{s0}\bar\rho_{s0}\).  The true motion preserves
+mineral mass, giving
+\begin{equation}
+ \bar J=\frac{\bar\rho_{s0}}{\bar\rho_s},
+ \qquad \phi_s=\frac{\phi_{s0}\bar J}{J},
+ \qquad \phi_s a=\phi_{s0}.
+ \label{eq:distension}
+\end{equation}
+Thus the intrinsic density determines true volume change, while the ratio of
+partial to intrinsic density determines the solid volume fraction.  Saturation
+then gives the water volume fraction \(\phi_f=1-\phi_s\).
+
+\subsection{Pressure and the two effective stresses}
+\label{sec:intrinsic-pressure}
+
+Let \(\psi_s\) denote the solid free energy per unit mass, with skeleton
+deformation, intrinsic density, and constitutive internal state as its
+arguments.  Local equilibrium identifies the density conjugate with the pore
+pressure \citep[eq.~(27c)]{fosterxu2025},
+\begin{equation}
+ p=\bar p_f
+ =\bar\rho_s^2\left.\pder{\psi_s}{\bar\rho_s}\right|_{\mbf F},
+ \label{eq:local-pressure-equilibrium}
+\end{equation}
+where \(\bar p_f\) is the intrinsic water pressure and any internal variables
+are held fixed.  This thermodynamic pressure differs from the negative mean
+of the intrinsic grain stress, which also contains the contribution of
+skeleton deformation.  Consequently, pressure equilibrium does not require
+the effective solid stress to be deviatoric.
+
+Write \(W_s=\rho_{s0}\psi_s\) per unit reference mixture volume.  In terms
+of \(\bar J\), the density conjugacy becomes
+\begin{equation}
+ p=-\frac{1}{\phi_{s0}}
+ \left.\pder{W_s}{\bar J}\right|_{\mbf F}.
+ \label{eq:intrinsic-pressure-free-energy}
+\end{equation}
+Solving this relation selects \(\bar J\) at a specified \(\mbf F\) and
+\(p\).  Denote the energy evaluated on that state by \(W^{\prime\prime}\).
+The pressure Legendre transform is
+\begin{equation}
+ W^{\prime}(\mbf F,p)
+ =W^{\prime\prime}(\mbf F,p)+\phi_{s0}p\bar J(\mbf F,p).
+ \label{eq:pressure-legendre-potential}
+\end{equation}
+The single-prime first Piola stress is the deformation derivative at fixed
+intrinsic density, equivalently the derivative of \(W^{\prime}\) at fixed
+pressure.  The double-prime stress differentiates \(W^{\prime\prime}\) at
+fixed pressure \citep[eqs.~(34)--(36)]{fosterxu2025}:
+\begin{align}
+ \mbf P^{\prime}
+ &=\left.\pder{W_s}{\mbf F}\right|_{\bar J}
+ ,\label{eq:single-prime-fixed-density-conjugate}\\
+ \mbf P^{\prime}&=\left.\pder{W^{\prime}}{\mbf F}\right|_p,
+ \label{eq:single-prime-energy-conjugate}\\
+ \mbf P^{\prime\prime}
+ &=\left.\pder{W^{\prime\prime}}{\mbf F}\right|_p.
+ \label{eq:double-prime-energy-conjugate}
+\end{align}
+Internal variables remain fixed in these constitutive derivatives.
+
+\subsection{The finite-deformation Biot coefficient}
+\label{sec:biot-coefficient-and-momentum}
+
+For the isotropic volume response considered here, the fixed-state dependence
+of \(\bar J\) on deformation is through \(J\).  Differentiating
+\eqref{eq:pressure-legendre-potential} gives
+\begin{equation}
+ \mbf P^{\prime}
+ =\mbf P^{\prime\prime}
+ +\phi_{s0}p\left.\pder{\bar J}{J}\right|_{p,J\rho_s}
+ J\mbf F^{-T}.
+ \label{eq:single-prime-first-piola-mineral-transform}
+\end{equation}
+The corresponding Biot coefficient is
+\begin{equation}
+ B=1-\phi_{s0}\left.\pder{\bar J}{J}\right|_{p,J\rho_s}.
+ \label{eq:finite-deformation-biot-coefficient}
+\end{equation}
+This is the one-solid coefficient of Foster and Xu
+\citep[eq.~(39)]{fosterxu2025}.  It measures the fraction of a skeleton-volume
+increment available to change pore volume when pressure, referential solid
+mass, and the current internal state are fixed.  An incompressible mineral
+has \(\bar J=1\) and \(B=1\).
+
+Pushing the stresses forward gives
+\begin{align}
+ \bs\sigma^{\prime}
+ &=\bs\sigma^{\prime\prime}+(1-B)p\mbf I,
+ \label{eq:single-prime-biot-transform}\\
+ \bs\sigma
+ &=\bs\sigma^{\prime}-p\mbf I,
+ \label{eq:total-cauchy-single-prime}\\
+ \bs\sigma
+ &=\bs\sigma^{\prime\prime}-Bp\mbf I.
+ \label{eq:total-cauchy-stress}
+\end{align}
+Here \(\bs\sigma^{\prime}=J^{-1}\mbf P^{\prime}\mbf F^T\), with the same
+push-forward for the double-prime stress, and \(\mbf I\) is the identity
+tensor.  The total first Piola stress and quasi-static balance are
+\begin{align}
+ \mbf P&=\mbf P^{\prime\prime}-BpJ\mbf F^{-T},
+ \label{eq:total-first-piola-stress}\\
+ \nabla_{\mbf X}\mathbin{\cdot}\mbf P+J\rho\mbf g&=\mbf0,
+ \label{eq:reference-momentum-balance}
+\end{align}
+where \(\rho\) is total mixture density and \(\mbf g\) is body-force
+acceleration.  The same coefficient that enters the total stress also
+connects the drained response to the single-prime stress.  This connection
+becomes consequential when the latter supplies the work conjugate for
+plastic flow.
+
+\section{Poroplastic constitutive response}
+\label{sec:inelastic-plastic-driving-stress}
+
+We choose an isotropic constitutive model to examine how irreversible
+changes in distention enter the pressure coupling.  Its elastic specialization
+also supplies an independent test of the implicit coefficient.  The
+multiplicative kinematics follow Drumheller; the mineral energy, yield
+surface, and dilation rule specified below are constitutive choices.
+
+\subsection{Plastic distention and mineral compression}
+
+Separate elastic and plastic factors in the true motion and distention,
+\begin{equation}
+ \bar{\mbf F}=\bar{\mbf F}^e\bar{\mbf F}^p,
+ \qquad \mbf A=\mbf A^e\mbf A^p,
+ \qquad \det\bar{\mbf F}^p=1,
+ \qquad \mbf A^p=(a^p)^{1/3}\mbf I.
+ \label{eq:inelastic-kinematic-splits}
+\end{equation}
+The true-plastic flow is isochoric and the plastic distention is spherical.
+Its spherical factor commutes with \(\bar{\mbf F}^e\), so the aggregate split
+is
+\begin{equation}
+ \mbf F=\mbf F^e\mbf F^p,
+ \qquad \mbf F^e=\mbf A^e\bar{\mbf F}^e,
+ \qquad \mbf F^p=(a^p)^{1/3}\bar{\mbf F}^p,
+ \qquad \det\mbf F^p=a^p.
+ \label{eq:aggregate-plastic-split}
+\end{equation}
+Thus \(J^e=\det\mbf F^e=J/a^p\).  The total distention remains
+\(a=a^ea^p\), and mass conservation still requires
+\(\phi_s=\phi_{s0}\bar J/J\).  Plastic distention changes the elastic
+state at which mineral compression is evaluated.
+
+The zero-pressure skeleton energy is
+\begin{equation}
+ W_0(\mbf F^e)
+ =\frac{G}{2}\left[(J^e)^{-2/3}I_1^e-3\right]
+ +\frac{K}{2}(\ln J^e)^2,
+ \qquad I_1^e=\mbf F^e:\mbf F^e,
+ \label{eq:verification-skeleton-potential}
+\end{equation}
+where \(G\) and \(K\) are the skeleton shear and bulk moduli.  Define the
+zero-pressure true-deformation Jacobian by
+\begin{equation}
+ \bar J_0(J^e)
+ =\exp\left(\frac{K\ln J^e}{\phi_{s0}K_sJ^e}\right),
+ \label{eq:zero-pressure-mineral-jacobian}
+\end{equation}
+where \(K_s\) is the mineral bulk modulus.  Here the subscript on
+\(\bar J_0(J^e)\) denotes zero pressure at the indicated elastic deformation;
+its reference value is unity.  Choose the solid energy
+\begin{equation}
+ W_s(\mbf F^e,\bar J)
+ =W_0(\mbf F^e)
+ +\phi_{s0}K_s\left[
+ \bar J\ln\left(\frac{\bar J}{\bar J_0(J^e)}\right)
+ -\bar J+\bar J_0(J^e)\right].
+ \label{eq:coupled-skeleton-mineral-energy}
+\end{equation}
+Its density conjugate \eqref{eq:intrinsic-pressure-free-energy} yields
+\begin{equation}
+ p=-K_s\ln\bar J+\frac{K\ln J^e}{\phi_{s0}J^e}.
+ \label{eq:elastic-mineral-pressure}
+\end{equation}
+The first term describes mineral compression; the second couples that
+compression to the elastic skeleton volume.  Solving gives
+\begin{equation}
+ \bar J(p,J^e)=\bar J_0(J^e)\exp(-p/K_s),
+ \qquad \frac{\bar\rho_s}{\bar\rho_{s0}}=\frac{1}{\bar J(p,J^e)}.
+ \label{eq:verification-mineral-factors}
+\end{equation}
+The true volume responds elastically, while the stored \(a^p\) changes the
+elastic volume associated with a prescribed total deformation.
+
+Evaluating \eqref{eq:coupled-skeleton-mineral-energy} on the mineral EOS gives
+\begin{align}
+ W^{\prime\prime}(\mbf F^e,p)
+ &=W_0(\mbf F^e)+\phi_{s0}K_s\left[\bar J_0(J^e)-\bar J(p,J^e)\right]
+ -\phi_{s0}p\bar J(p,J^e),
+ \label{eq:verification-fixed-pressure-potential}\\
+ W^{\prime}(\mbf F^e,p)
+ &=W_0(\mbf F^e)+\phi_{s0}K_s\left[\bar J_0(J^e)-\bar J(p,J^e)\right].
+ \label{eq:constitutive-pressure-legendre-energy}
+\end{align}
+Both reduce to \(W_0\) at zero pressure.  The stress follows by
+differentiation, with \(\mbf F^p\) fixed.  The elastic Mandel calculations
+use \(\mbf F^p=\mbf I\), so \(\mbf F^e=\mbf F\).
+
+\subsection{Fixed-state coefficient and its elastic limit}
+\label{sec:elastic-verification-closure}
+
+Holding the current plastic state fixed gives
+\(\partial J^e/\partial J=1/a^p\).  Consequently,
+\begin{equation}
+ B=1-\frac{K\bar J(p,J^e)(1-\ln J^e)}{K_s a^p(J^e)^2}.
+ \label{eq:poroplastic-biot-correction}
+\end{equation}
+This expression is a closed-form check of the implicit construction developed
+in Sec.~\ref{sec:implicit-ad-implementation}.  In the virgin elastic state,
+\begin{equation}
+ B_{\mathrm{el}}(p,J)
+ =1-\frac{K\bar J(p,J)(1-\ln J)}{K_sJ^2},
+ \label{eq:elastic-finite-deformation-biot-coefficient}
+\end{equation}
+and the reference value is \(B_0=1-K/K_s\)
+\citep{biotwillis1957}.  Equivalently,
+\(B=1-[1-B_{\mathrm{el}}(p,J^e)]/a^p\).  Both the change in elastic volume
+and the factor \(1/a^p\) enter the result.  Their combined effect determines
+whether a plastically deformed state has a larger or smaller coefficient
+than the virgin material at the same total deformation.
+
+\subsection{Work conjugacy, yield, and flow}
+\label{sec:plastic-loading-incremental-rate}
+
+Plastic flow changes \(\mbf F^e\) at fixed total deformation.  The
+single-prime Kirchhoff stress and the deviatoric stress in the intermediate
+configuration are
+\begin{align}
+ \bs\tau^{\prime}
+ &=\mbf P^{\prime}\mbf F^T,
+ \label{eq:kirchhoff-stress-definition}\\
+ \bs\tau^{\prime}&=\mbf P^{\prime\prime}\mbf F^T+(1-B)pJ\mbf I,
+ \label{eq:single-prime-kirchhoff-stress}\\
+ \mbf S&=(\mbf F^e)^T
+ \operatorname{dev}\bs\tau^{\prime}(\mbf F^e)^{-T}.
+ \label{eq:mandel-driving-stress}
+\end{align}
+For the isotropic energy, \(\mbf S\) is symmetric.  Define the
+compression-positive mean and equivalent shear stresses by
+\begin{equation}
+ p^{\prime}=-\frac{1}{3}\tr\bs\tau^{\prime},
+ \qquad q=\sqrt{\frac{3}{2}\mbf S:\mbf S}.
+ \label{eq:finite-plastic-stress-invariants}
+\end{equation}
+The prime distinguishes the plastic mean-stress argument from pore pressure
+\(p\).  We choose the Drucker--Prager surface and dilation rule
+\begin{align}
+ f&=q-Mp^{\prime}-c\leq0,
+ \label{eq:dp-yield-observable}\\
+ \dot{\mbf F}^p(\mbf F^p)^{-1}
+ &=\dot\gamma\left(\frac{3\mbf S}{2q}+\frac{\beta}{3}\mbf I\right),
+ \label{eq:dp-flow}\\
+ \dot\gamma&\geq0,
+ \qquad \dot\gamma f=0.
+ \label{eq:plastic-complementarity}
+\end{align}
+Here \(M\) is the friction slope, \(c\) is cohesion, and \(\beta\) is the
+dilation slope, with \(0\leq\beta\leq M\) and \(c\geq0\).  We consider
+the smooth cone branch \(q>0\).  Taking the trace of the flow rule gives
+\begin{equation}
+ \frac{\dot a^p}{a^p}=\beta\dot\gamma.
+ \label{eq:reconstruct-pore-allocation}
+\end{equation}
+The remaining plastic factor is isochoric.  On the yield surface, the
+plastic dissipation per unit reference volume is
+\begin{align}
+ \mc D^p&=\dot\gamma(q-\beta p^{\prime}),
+ \label{eq:plastic-power}\\
+ \mc D^p&=\dot\gamma\left[c+(M-\beta)p^{\prime}\right]\geq0.
+ \label{eq:plastic-dissipation-on-yield}
+\end{align}
+The inequality follows from \(q\geq0\), the yield condition, and the stated
+parameter restrictions.  These equations specify a dilative model without
+hardening; pore-collapse, cap, and apex mechanisms require additional
+constitutive branches.
+
+Over a load increment, introduce the symmetric plastic flow increment
+\(\mbf W\) and solve
+\begin{align}
+ \mbf F^p_{n+1}&=\exp(\mbf W)\mbf F^p_n,
+ \label{eq:plastic-exponential-update}\\
+ \mbf W&=\Delta\gamma\left(
+ \frac{3\mbf S_{n+1}}{2q_{n+1}}+\frac{\beta}{3}\mbf I\right),
+ \label{eq:implicit-plastic-flow-increment}\\
+ f_{n+1}&=0
+ \quad\text{on the active branch}.
+ \label{eq:discrete-consistency}
+\end{align}
+This exponential update evaluates the flow direction at the returned state.
+The elastic trial uses \(\mbf F^p_n\); an admissible trial leaves the history
+unchanged.  An active trial requires a coupled solve for the six independent
+components of \(\mbf W\) and \(\Delta\gamma\).  At every local iteration,
+\(\mbf F^e\), intrinsic density, \(B\), and stress are recomputed from the
+same candidate state.  The determinant identity
+\(a^p_{n+1}=a^p_n\exp(\beta\Delta\gamma)\) provides an independent check
+of this update.

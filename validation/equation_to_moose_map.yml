@@ -1,0 +1,168 @@
+schema_version: 1
+scope: single-solid single-water finite-deformation Biot coefficient
+mappings:
+- id: solid_kinematics
+  paper_equations:
+  - eq:skeleton-kinematics
+  moose_objects:
+  - ADSolidReferenceKinematics
+  tests:
+  - mandel_water_q2_q1_smoke
+  - mandel_water_q2_q1_verification
+- id: solid_spatial_mass_balance
+  paper_equations:
+  - eq:spatial-solid-mass-balance
+  - eq:reference-solid-mass-balance
+  - eq:solid-mass-weak-residual
+  moose_objects:
+  - ADBinarySolidSpatialMassMaterial
+  - ADReferenceMaterialStorageRateTerm
+  variables:
+  - Q2 solid partial density stored in reference-normalized form
+  tests:
+  - mandel_water_q2_q1_smoke
+  - mandel_water_q2_q1_bdf2
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: local_mineral_state
+  paper_equations:
+  - eq:general-local-constitutive-system
+  - eq:local-material-mass-constraint
+  - eq:local-mineral-eos-constraint
+  - eq:verification-mineral-factors
+  moose_objects:
+  - ADLocalElasticMineralBiotMaterial
+  outputs:
+  - elastic intrinsic solid density stored in reference-normalized form
+  - solid volume fraction
+  - material rates
+  - constraint residuals and partial derivatives
+  - closed-form Biot oracle
+  tests:
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: fixed_pressure_biot_tangent
+  paper_equations:
+  - eq:finite-deformation-biot-coefficient
+  - eq:implicit-local-state-tangent
+  - eq:constrained-mineral-jacobian-tangent
+  - eq:general-implicit-biot-coefficient
+  - eq:elastic-finite-deformation-biot-coefficient
+  moose_objects:
+  - ADConstrainedSkeletonBiotMaterial
+  - ADLocalElasticMineralBiotMaterial
+  production_output: ADConstrainedSkeletonBiotMaterial supplies solid_biot_coefficient from the dense
+    AD-valued implicit tangent
+  verification_oracle: ADLocalElasticMineralBiotMaterial supplies elastic_biot_closed_form under a separate
+    property name
+  tests:
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: stress_and_momentum
+  paper_equations:
+  - eq:total-first-piola-stress
+  - eq:momentum-weak-residual
+  moose_objects:
+  - ADVolumetricBarotropicSkeletonStressMaterial
+  - ADReferenceSolidStressMaterial
+  - ADReferenceSolidMomentum
+  tests:
+  - mandel_water_q2_q1_smoke
+  - mandel_water_q2_q1_jacobian
+- id: water_mass_balance
+  paper_equations:
+  - eq:reference-water-mass-balance
+  - eq:barotropic-water-density
+  - eq:water-pressure-weak-residual
+  moose_objects:
+  - ADBiotPressureStorageMaterial
+  - ADReferenceMaterialStorageRateTerm
+  time_discretization: AD time kernel using pressure, solid-volume-fraction, and displacement-gradient
+    rates supplied by the selected MOOSE time integrator
+  tests:
+  - mandel_water_q2_q1_bdf2
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: water_darcy_flux
+  paper_equations:
+  - eq:reference-darcy-flux
+  - eq:water-pressure-weak-residual
+  moose_objects:
+  - ADBiotDarcyReferenceFluxMaterial
+  - ADReferenceComponentFluxTerm
+  tests:
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: mandel_discretization
+  paper_equations:
+  - eq:finite-element-spaces
+  - eq:mandel-boundary-conditions
+  variables:
+  - Q2 displacement
+  - continuous Q1 water pressure
+  - Q2 solid partial density
+  pressure_enrichment: false
+  tests:
+  - mandel_water_q2_q1_smoke
+  - mandel_water_q2_q1_verification
+  - mandel_water_q2_q1_jacobian
+- id: prescribed_deformation_helper
+  paper_equations:
+  - eq:skeleton-kinematics
+  moose_objects:
+  - ADConstantDeformationGradientMaterial
+  role: Homogeneous AD axial deformation with optional superposed rotation for constitutive tests
+  tests:
+  - implicit_plastic_active_jacobian
+  - implicit_plastic_consistency
+- id: implicit_poroplastic_state
+  paper_equations:
+  - eq:coupled-skeleton-mineral-energy
+  - eq:local-material-mass-constraint
+  - eq:local-mineral-eos-constraint
+  - eq:implicit-local-state-tangent
+  - eq:poroplastic-biot-correction
+  - eq:mandel-driving-stress
+  - eq:plastic-exponential-update
+  - eq:implicit-plastic-flow-increment
+  - eq:discrete-consistency
+  moose_objects:
+  - ADImplicitPoroplasticBiotMaterial
+  configuration: solid reference; symmetric flow in intermediate configuration
+  inputs:
+  - AD deformation gradient
+  - AD pressure
+  - previous plastic factor
+  outputs:
+  - current AD plastic and elastic factors
+  - mineral density
+  - solid volume fraction
+  - Biot coefficient
+  - single-prime Kirchhoff and total first Piola stresses
+  assumptions:
+  - isotropic energy
+  - constant reference solid mass
+  - smooth Drucker-Prager cone
+  - nonassociated dilation
+  - no hardening or apex branch
+  tests:
+  - implicit_plastic_active_jacobian
+  - implicit_plastic_consistency
+- id: constitutive_verification_residuals
+  paper_equations:
+  - sec:nested-automatic-differentiation
+  moose_objects:
+  - ADMaterialPropertyResidual
+  - ADMaterialScalarL2Error
+  role: algebraic AD material probes and spatial error norms
+  tests:
+  - implicit_plastic_active_jacobian
+  - mandel_water_q2_q1_verification
+legacy_prototypes:
+  objects:
+  - ADTensorialPoroplasticBiotMaterial
+  - ADDruckerPragerPoroplasticBiotMaterial
+  - ADPlasticStateBiotMaterial
+  - ADPoroplasticBiotCoefficientMaterial
+  evidence_status: not used by current manuscript
+  audit: validation/manuscript_constitutive_audit_2026-09-08.md

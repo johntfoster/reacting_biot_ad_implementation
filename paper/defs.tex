@@ -1,0 +1,13 @@
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\pder}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\heldfixed}[1]{\mathrel{\big|}_{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+
+% Bibliography DOI rendering (hyperref): every DOI is a clickable link to
+% https://dx.doi.org/<doi> so references resolve directly.  plainnat emits
+% \doi{...}; this preamble definition wins because the .bbl uses
+% \providecommand.
+\providecommand{\doi}[1]{\href{https://dx.doi.org/#1}{#1}}

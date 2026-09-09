@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{array}
+\usepackage{authblk}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pgf}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\input{paper/defs.tex}
+\graphicspath{{figures/}{../figures/}}
+
+\title{An implicit Biot coefficient for finite-deformation poroplasticity}
+\author[1,2,3]{John T. Foster\thanks{Electronic address: \href{mailto:john.foster@utexas.edu}{john.foster@utexas.edu}}}
+\affil[1]{The Hildebrand Department of Petroleum \& Geosystems Engineering, The University of Texas at Austin, Austin, TX 78712, USA}
+\affil[2]{Department of Aerospace Engineering \& Engineering Mechanics, The University of Texas at Austin, Austin, TX 78712, USA}
+\affil[3]{The Oden Institute for Computational Engineering \& Science, The University of Texas at Austin, Austin, TX 78712, USA}
+\date{}
+\hypersetup{
+  pdftitle={An implicit Biot coefficient for finite-deformation poroplasticity},
+  pdfauthor={John T. Foster}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Plastic deformation changes the pore volume of a saturated solid and the
+constitutive response through which pore pressure enters stress.  We develop
+an implicit finite-deformation Biot coefficient that follows this evolving
+state.  The coefficient is obtained by differentiating solid mass and the
+mineral equation of state at fixed pressure and current plastic configuration.
+A multiplicative split separates isochoric true-plastic flow from plastic
+distention.  An implicit exponential return mapping updates these mechanisms
+and recomputes the mineral state, coefficient, and driving stress together.
+Automatic differentiation retains their active dependence in the outer
+Newton Jacobian.
+
+Independent checks verify mass conservation, the mineral EOS, energy-derived
+stress, plastic flow, yield consistency, and both constitutive and algorithmic
+derivatives.  Material-point calculations demonstrate a history-dependent
+coefficient on unloading and feedback into plastic flow at nonzero pore
+pressure.  The elastic specialization is coupled to solid and water mass
+conservation and momentum balance and tested against the Mandel solution.
+A finite-deformation continuation resolves the evolving coefficient field.
+The results establish a consistent computational connection between mineral
+compressibility, plastic distention, and pressure coupling, with physical
+validation and active coupled-flow verification remaining subsequent steps.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite-deformation poromechanics; Biot coefficient;
+poroplasticity; plastic driving stress; automatic differentiation; spatial
+mass balance; Mandel problem
+
+\input{paper/sections/introduction.tex}
+\input{paper/sections/finite_deformation_biot.tex}
+\input{paper/sections/implicit_ad_implementation.tex}
+\input{paper/sections/poroplastic_results.tex}
+\input{paper/sections/mandel_verification.tex}
+\input{paper/sections/conclusions.tex}
+
+\appendix
+\input{paper/sections/mandel_analytical_appendix.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{all}
+\end{document}
