@@ -1,36 +1,46 @@
 # Vision
 
-This repository develops a reproducible paper on the numerical evaluation of a
-finite-deformation Biot coefficient for a body containing one deformable solid
-and one water phase. The global fields are Q2 displacement, continuous Q1 water
-pressure, and Q2 solid partial density. Spatial solid mass balance evolves the
-partial density, while a general local constitutive update supplies intrinsic
-solid density, solid volume fraction, and any inelastic internal variables.
-Quadrature-point implicit differentiation of the complete local residual system
-supplies the fixed-pressure Biot coefficient. The elastic specialization is an
-analytical and centered-difference test of that general path. The
-water balance uses a barotropic pressure--density equation of state. The Biot
-transform maps the constitutive double-prime stress to the single-prime material
-stress and total mixture stress, and all local dependencies remain inside the
-automatic-differentiation graph used by the global MOOSE Newton solve.
+This repository develops a reproducible finite-deformation reacting-mixture
+paper and MOOSE application for the reaction
 
-The work has three coupled tracks:
+\[
+ A+w\rightleftharpoons B,
+\]
 
-1. **Manuscript and publication.** Present the finite-deformation solid-water
-   equations, spatial phase-mass balances, general local update, elastic
-   verification specialization, Biot stress
-   transform, and automatic-differentiation implementation without reproducing
-   the general multicomponent derivation.
-2. **Implementation and verification.** Maintain a minimal MOOSE application
-   with Q2 displacement, continuous Q1 water pressure, Q2 solid partial density,
-   spatial solid and water mass conservation, the mineral and water equations
-   of state, and the nonlinear Biot coefficient.
-3. **Mandel benchmark.** Compare spatial water-pressure and displacement
-   profiles with the analytical Mandel solution and report two-dimensional
-   Biot-coefficient and density snapshots at several times. A finite-deformation
-   continuation demonstrates departure from the reference coefficient.
+where \(A\) and \(B\) are load-bearing solids sharing a skeleton motion and
+\(w\) is water mobile relative to that skeleton.  The paper derives how
+reaction changes the nonlinear Biot coefficient through intrinsic
+compressibility, phase volume allocation, and current reacted mass.  The first
+numerical result is the frozen-reaction coefficient used by finite-rate
+transient simulations; a chemically equilibrated coefficient is a later,
+separately controlled constitutive limit.
 
-The repository must build the paper and reproduce its numerical evidence from
-a clean clone. It owns its manuscript workflow and agent skills. Shared MOOSE
-files remain synchronized with the authoritative general simulator repository
-through a hash-checked, conflict-detecting workflow.
+The unknowns are Q2 displacement, continuous Q1 equivalent water pressure,
+and continuous scalar reference masses \(M_A\) and \(M_B\), together with the
+transfer potential \(\tau\).  Water storage is obtained from saturation and a
+barotropic water EOS.  The implementation retains the imported nonlinear-Biot
+AD/Mandel path as a nonreacting regression while adding only the reacting
+closures required by the three-phase specialization.
+
+The work has four coupled tracks:
+
+1. **Theory and manuscript.** Derive reacting mass allocation, the
+   transfer-potential gauge, generalized dissipative kinetics, reaction-aware
+   flux/momentum, phase and aggregate nonlinear-Biot tangents, and their
+   physical limits.
+2. **AD implementation.** Add small, traceable materials and residual kernels
+   for phase masses, reaction sources, transfer-potential recovery,
+   conversion-corrected flux, and mixture momentum.  Each object remains tied
+   to one manuscript equation and one focused test.
+3. **Verification.** Establish material-point identities, sealed 0-D reaction
+   mass/energy/dissipation checks, a manufactured 1-D reacting transport
+   solution, and drained/undrained finite-deformation response.  Retain Mandel
+   and one-solid tests as limiting regressions.
+4. **Physical comparison.** Compare pressure-dependent coefficient shifts
+   among the Lawal--Kim control, 14-day, and 30-day reaction states only after
+   documenting data extraction and uncertainty.  Those states are endpoint
+   comparisons, not a continuous reaction-extent calibration.
+
+The final archive must build the paper, reproduce every reported verification
+result, preserve source-to-object traceability, and state clearly which
+constitutive limits and physical data comparisons have been demonstrated.

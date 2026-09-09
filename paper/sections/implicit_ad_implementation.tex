@@ -1,193 +1,118 @@
-\section{Implicit coefficient and numerical implementation}
+\section{Implicit AD implementation}
 \label{sec:implicit-ad-implementation}
 
-The constitutive calculation contains two distinct derivatives.  The definition
-of \(B\) holds the current plastic state fixed while perturbing skeleton
-volume at fixed pressure.  The global Newton derivative includes the change
-of that plastic state during the return mapping.  We evaluate the former with
-an implicit state tangent and preserve its dependence in the latter with
-automatic differentiation.
+The numerical implementation contains two derivative levels.  The inner
+derivative defines the frozen-reaction Biot coefficient at fixed pressure and
+reacted state.  The outer derivative is the MOOSE automatic-differentiation
+Jacobian of the coupled residuals.  These derivatives have different control
+sets and must remain distinct.
 
-\subsection{The constrained mineral tangent}
-\label{sec:fixed-pressure-constrained-tangent}
+\subsection{Local frozen-reaction tangent}
+\label{sec:local-frozen-reaction-tangent}
 
-At a quadrature point, let \(\mbf y=(\bar\rho_s,\phi_s)\) contain the
-intrinsic density and solid volume fraction.  For prescribed \(J\), \(p\),
-referential mass \(J\rho_s\), and current \(\mbf F^p\), the local state
-satisfies
+At each quadrature point, let \(\mbf y\) collect the local mechanical
+allocation and intrinsic-volume variables required by the selected phase
+energies.  It can contain, for example, \(\bar v_A,\bar v_B,a_A,a_B\) and
+mechanical history variables, but it does not contain reaction progress as an
+unknown of the frozen tangent.  The local residual system is written
 \begin{equation}
- \mbf R(\mbf y;J,p,J\rho_s,\mbf F^p)=\mbf0.
- \label{eq:general-local-constitutive-system}
+ \mbf R\left(
+ \mbf y;J,p_E,M_A,M_B,\widehat{\mbf F},
+ \mathrm{chem},\mathrm{hist}
+ \right)=\mbf0.
+ \label{eq:local-frozen-reaction-system}
 \end{equation}
-The two residuals enforce the partial-density identity and mineral EOS,
+It includes the phase equations of state, the mass-allocation identities
+\eqref{eq:reacting-allocation-mass-identity}, saturation, and any stated local
+mechanical equilibrium conditions.  A specific implementation must list every
+residual in \(\mbf R\) before it supplies a coefficient.
+
+At fixed \(p_E\), \(M_A\), \(M_B\), \(\widehat{\mbf F}\), chemical state, and
+declared history, implicit differentiation gives
 \begin{align}
- R_m&=J\phi_s\bar\rho_s-J\rho_s=0,
- \label{eq:local-material-mass-constraint}\\
- R_e&=\ln\left(\frac{\bar\rho_s}{\bar\rho_{s0}}\right)
- -\frac{1}{K_s}\left(p-\frac{K\ln J^e}{\phi_{s0}J^e}\right)=0,
- \qquad J^e=\frac{J}{a^p}.
- \label{eq:local-mineral-eos-constraint}
+ \frac{\partial\mbf R}{\partial\mbf y}\mbf y_J
+ +\frac{\partial\mbf R}{\partial J}
+ &=\mbf0,
+ \label{eq:local-frozen-reaction-linearization}\\
+ \mbf y_J
+ &=-\left(\frac{\partial\mbf R}{\partial\mbf y}\right)^{-1}
+ \frac{\partial\mbf R}{\partial J}.
+ \label{eq:local-frozen-reaction-state-tangent}
 \end{align}
-The product \(J\rho_s\) is one independent argument of the local problem.
-It remains fixed when \(J\) is perturbed.  The selected EOS permits an
-explicit evaluation of the state satisfying these residuals; the coefficient
-is obtained from their implicit tangent.
-
-Differentiating the residual system gives
+For each phase, the derivative needed in
+\eqref{eq:frozen-reaction-phase-biot} is
 \begin{equation}
- \pder{\mbf R}{\mbf y}
- \left.\pder{\mbf y}{J}\right|_{p,J\rho_s,\mbf F^p}
- =-\pder{\mbf R}{J}.
- \label{eq:implicit-local-state-tangent}
+ \left.
+ \frac{\partial\bar v_s}{\partial J}
+ \right|_{\mathrm{fr}}
+ =
+ \frac{\partial\bar v_s}{\partial J}
+ +\frac{\partial\bar v_s}{\partial\mbf y}\mbf y_J.
+ \label{eq:local-frozen-reaction-volume-tangent}
 \end{equation}
-For the physical density variables, its entries are
+The partial derivatives in
+\eqref{eq:local-frozen-reaction-linearization}--\eqref{eq:local-frozen-reaction-volume-tangent}
+are evaluated by an inner AD calculation.  The resulting
+\(\bar B_A^{\mathrm{fr}}\), \(\bar B_B^{\mathrm{fr}}\), and
+\(B^{\mathrm{fr}}\) remain AD-valued material properties of the outer solve.
+
+\subsection{Object contract}
+\label{sec:reacting-object-contract}
+
+The implementation uses small materials and weak-form kernels.  The following
+objects are planned names rather than claims that the corresponding reacting
+code has been completed.
+\begin{table}[ht]
+ \centering
+ \caption{Phase~1 implementation contract.}
+ \label{tab:reacting-object-contract}
+ \begin{tabular}{p{0.31\linewidth}p{0.27\linewidth}p{0.31\linewidth}}
+ \toprule
+ Object family & Governing equations & Required outputs or residual \\
+ \midrule
+ Phase-state material &
+ \eqref{eq:reacting-solid-reference-masses}--\eqref{eq:reacting-distension-evolution} &
+ Phase fractions, true densities, distensions, water storage, constraints \\
+ Transfer/kinetics material &
+ \eqref{eq:transfer-potential-gauge}--\eqref{eq:onsager-reaction-kinetics} &
+ Transfer-work recovery, \(G\), \(r\), source rates, dissipation \\
+ Biot tangent material &
+ \eqref{eq:local-frozen-reaction-system}--\eqref{eq:frozen-reaction-aggregate-biot} &
+ Phase tangents, aggregate coefficient, double-prime stress \\
+ Darcy material &
+ \eqref{eq:conversion-corrected-current-mobility}--\eqref{eq:reaction-corrected-reference-darcy-flux} &
+ Reference water flux and resistance margin \\
+ Balance and momentum kernels &
+ \eqref{eq:reaction-momentum-weak-residual}--\eqref{eq:transfer-potential-weak-residual} &
+ Coupled AD residuals \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Existing reference kinematics, generic material-storage, component-flux, and
+momentum kernels from the inherited application are reused only where their
+equation-map entries remain valid.  The pressure-gradient-only Darcy material
+and single-solid mass material are limiting-regression assets; they do not
+implement \eqref{eq:reaction-corrected-reference-darcy-flux} or the two-solid
+storage system.  MOOSE AD provides the outer coupled derivative once each
+material property preserves its dependence on the primary fields
+\citep{lindsayetal2021ad}.
+
+\subsection{Discretization and branch policy}
+\label{sec:reacting-discretization}
+
+The initial discretization is
 \begin{equation}
- \pder{\mbf R}{\mbf y}
- =\begin{pmatrix}
- J\phi_s & J\bar\rho_s\\
- 1/\bar\rho_s & 0
- \end{pmatrix},
+ \mbf u_h\in[\mathcal Q_2]^d,
  \qquad
- \pder{\mbf R}{J}
- =\begin{pmatrix}
- \phi_s\bar\rho_s\\
- K(1-\ln J^e)/(\phi_{s0}K_s a^p(J^e)^2)
- \end{pmatrix}.
- \label{eq:elastic-local-residual-derivatives}
+ p_{E,h}\in\mathcal Q_1,
+ \qquad
+ M_{A,h},M_{B,h},\tau_h\in\mathcal Q_1.
+ \label{eq:reacting-finite-element-spaces}
 \end{equation}
-The tangent is solved as a small linear system.  The chain rule then gives
-\begin{align}
- \left.\pder{\bar J}{J}\right|_{p,J\rho_s,\mbf F^p}
- &=-\frac{\bar\rho_{s0}}{\bar\rho_s^2}
- \left.\pder{\bar\rho_s}{J}\right|_{p,J\rho_s,\mbf F^p},
- \label{eq:constrained-mineral-jacobian-tangent}\\
- B&=1-\phi_{s0}
- \left.\pder{\bar J}{J}\right|_{p,J\rho_s,\mbf F^p}.
- \label{eq:general-implicit-biot-coefficient}
-\end{align}
-Substitution of the selected EOS recovers
-\eqref{eq:poroplastic-biot-correction}.  A more general mineral constitutive
-system changes the residuals and their derivatives while retaining this
-construction, provided the local state Jacobian is nonsingular.
-
-The code stores the intrinsic density in reference-normalized form and
-computes the same derivative from
-\(\bar J=\bar\rho_{s0}J\phi_s/(J\rho_s)\).  This representation also
-makes the physical mass identity available as an independent diagnostic.
-Admissibility requires \(J>0\), \(\bar\rho_s>0\), and \(0<\phi_s<1\).
-
-\subsection{Active plastic update and outer differentiation}
-
-For an active increment, the current \(\mbf F^p\) in
-\eqref{eq:general-local-constitutive-system} is supplied by the coupled flow
-and consistency equations
-\eqref{eq:implicit-plastic-flow-increment}--\eqref{eq:discrete-consistency}.
-Each candidate plastic state changes \(J^e\), the mineral state, and its
-fixed-pressure tangent.  The resulting coefficient enters the reconstructed
-stress before yield and flow are reevaluated.  Thus the local solve closes
-the feedback between plastic deformation and pressure coupling.
-
-The MOOSE implementation separates the elastic verification provider,
-the general constrained-tangent material, and the active poroplastic material.
-The elastic provider supplies the state and analytical residual derivatives;
-the general material solves \eqref{eq:implicit-local-state-tangent} with
-AD-valued dense linear algebra.  The poroplastic material uses the same
-two-state elimination inside its local return mapping.  Its seven-equation
-Newton system uses a nested AD seed to differentiate the flow and consistency
-residuals with respect to the local unknowns.  The matrix exponential is
-evaluated by scaling and squaring with a Taylor expansion.
-
-All current-state calculations use outer AD scalars.  The converged plastic
-factor is copied to ordinary storage only for use as previous-step history;
-its current AD value remains in the stress and coefficient.  Differentiating
-the converged discrete update supplies the algorithmic response needed by
-Newton iteration \citep{simotaylor1985,miehe1996}.  MOOSE carries this
-response into the assembled residual Jacobian \citep{lindsayetal2021ad}.
-The derivative of the active update therefore includes the evolution of
-\(\mbf F^p\), although the constitutive derivative defining \(B\) holds
-that current state fixed.
-
-\subsection{Phase balances and finite-element residuals}
-\label{sec:water-storage-and-transport}
-\label{sec:weak-residuals-and-spaces}
-
-The coupled boundary-value verification uses the elastic specialization of
-the preceding constitutive model.  Solid mass evolves as a global balance-law
-field; the local mineral state determines the solid volume fraction.  Water
-storage uses that pore volume and a barotropic EOS,
-\begin{equation}
- \bar\rho_f(p)=\bar\rho_{f0}\exp\left(\frac{p-p_0}{K_f}\right),
- \label{eq:barotropic-water-density}
-\end{equation}
-where \(K_f\) is the constant water bulk modulus and
-\((p_0,\bar\rho_{f0})\) is its reference state.  Let \(\mbf w_f\) be the
-water mass flux relative to the solid.  Its reference flux is
-\(\mbf W_f=J\mbf F^{-1}\mbf w_f\).  The water balance is
-\begin{equation}
- \left.\pder{}{t}\right|_{\mbf X}
- \left[J(1-\phi_s)\bar\rho_f\right]
- +\nabla_{\mbf X}\mathbin{\cdot}\mbf W_f=0.
- \label{eq:reference-water-mass-balance}
-\end{equation}
-For isotropic permeability \(\kappa\), dynamic viscosity \(\mu_f\), and
-zero gravity, Darcy flow pulls back to
-\begin{equation}
- \mbf W_f=-\bar\rho_fJ\mbf F^{-1}
- \frac{\kappa}{\mu_f}\mbf F^{-T}\nabla_{\mbf X}p.
- \label{eq:reference-darcy-flux}
-\end{equation}
-The coefficient appears explicitly in momentum, while the same mineral-volume
-response enters fluid accumulation through \(\phi_s\).
-
-Let \(\Omega_0\) be the solid reference domain, and let \(\mbf w\), \(q\),
-and \(\eta\) be test functions for displacement \(\mbf u=\mbf x-\mbf X\),
-pressure, and solid partial density.  With zero body force and the boundary
-terms omitted, the residuals are
-\begin{align}
- R_u(\mbf w)
- &=\int_{\Omega_0}\nabla_{\mbf X}\mbf w:
- \left(\mbf P^{\prime\prime}-BpJ\mbf F^{-T}\right)\dd V_0,
- \label{eq:momentum-weak-residual}\\
- R_p(q)
- &=\int_{\Omega_0}q\pder{}{t}
- \left[J(1-\phi_s)\bar\rho_f(p)\right]\dd V_0
- -\int_{\Omega_0}\nabla_{\mbf X}q\mathbin{\cdot}\mbf W_f\dd V_0,
- \label{eq:water-pressure-weak-residual}\\
- R_{\rho_s}(\eta)
- &=\int_{\Omega_0}\eta\left(\dot J\rho_s+J\dot\rho_s\right)\dd V_0.
- \label{eq:solid-mass-weak-residual}
-\end{align}
-The overdot follows the solid reference coordinate.  The discrete fields use
-\begin{equation}
- \mbf u_h\in[\mathcal Q_2]^2,
- \qquad p_h\in\mathcal Q_1,
- \qquad \rho_{s,h}\in\mathcal Q_2,
- \label{eq:finite-element-spaces}
-\end{equation}
-where \(\mathcal Q_k\) is the continuous tensor-product polynomial space.
-The pressure is continuous Q1, with no enrichment or stabilization.  The
-solid field is stored as \(\rho_s/\rho_{s0}\) for conditioning.
-
-Backward Euler supplies the rates in the reported calculations.  The kernels
-use the continuous chain-rule expansion of the solid and water accumulation
-rates with MOOSE time-integrator derivatives.  This discretization generally
-differs from a backward difference of the complete accumulation product.
-Referential mass drift is therefore checked independently and under time
-refinement.  A BDF2 regression exercises the same rate implementation.
-
-\subsection{Independent derivative checks}
-\label{sec:nested-automatic-differentiation}
-
-The elastic coefficient is compared with its analytical expression and with
-centered differences of true volume at fixed pressure and referential mass.
-At plastic states, the centered-difference perturbation also fixes the
-current \(\mbf F^p\).  These tests check the derivative that defines \(B\).
-
-A separate PETSc comparison checks the outer AD Jacobian.  The elastic test
-assembles momentum, solid mass, water storage, and Darcy flow.  The active
-plastic test uses algebraic material residuals containing the returned stress
-invariants, plastic distention, and Biot coefficient at nonzero pressure and
-unequal principal stretches.  Its perturbations exercise the active return
-mapping.  These tests establish local and outer derivative consistency within
-their respective scopes; an active coupled poroplastic boundary-value problem
-requires a further verification of plastic contributions to fluid storage.
+The product phase begins with a positive seed, which avoids a singular
+reference-phase gauge and phase-tangent evaluation.  A phase-disappearance
+model requires an explicitly verified active-set or regularization policy; it
+is not hidden in a material tolerance.  Stabilization is not part of the
+initial formulation and may be introduced only after a documented convergence
+analysis.

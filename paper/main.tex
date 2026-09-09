@@ -16,14 +16,15 @@
 \input{paper/defs.tex}
 \graphicspath{{figures/}{../figures/}}
 
-\title{An implicit Biot coefficient for finite-deformation poroplasticity}
+\title{An implicit finite-deformation implementation of a reaction-modified
+Biot coefficient for a two-solid--water mixture}
 \author[1,2,3]{John T. Foster\thanks{Electronic address: \href{mailto:john.foster@utexas.edu}{john.foster@utexas.edu}}}
 \affil[1]{The Hildebrand Department of Petroleum \& Geosystems Engineering, The University of Texas at Austin, Austin, TX 78712, USA}
 \affil[2]{Department of Aerospace Engineering \& Engineering Mechanics, The University of Texas at Austin, Austin, TX 78712, USA}
 \affil[3]{The Oden Institute for Computational Engineering \& Science, The University of Texas at Austin, Austin, TX 78712, USA}
 \date{}
 \hypersetup{
-  pdftitle={An implicit Biot coefficient for finite-deformation poroplasticity},
+  pdftitle={An implicit finite-deformation implementation of a reaction-modified Biot coefficient for a two-solid--water mixture},
   pdfauthor={John T. Foster}
 }
 
@@ -31,42 +32,46 @@
 \maketitle
 
 \begin{abstract}
-Plastic deformation changes the pore volume of a saturated solid and the
-constitutive response through which pore pressure enters stress.  We develop
-an implicit finite-deformation Biot coefficient that follows this evolving
-state.  The coefficient is obtained by differentiating solid mass and the
-mineral equation of state at fixed pressure and current plastic configuration.
-A multiplicative split separates isochoric true-plastic flow from plastic
-distention.  An implicit exponential return mapping updates these mechanisms
-and recomputes the mineral state, coefficient, and driving stress together.
-Automatic differentiation retains their active dependence in the outer
-Newton Jacobian.
+Reaction transfers mass between a reactant solid, a product solid, and water
+while changing the allocation of true solid material within a common porous
+skeleton.  We formulate a finite-deformation \(A+B+w\) mixture in which that
+allocation and the intrinsic volume response of each solid determine a
+reaction-modified nonlinear Biot coefficient.  The primary fields are skeleton
+displacement, equivalent water pressure, the two reference solid masses, and a
+transfer potential.  Phase balances use one mass-conserving reaction
+mechanism.  A transfer-potential gauge recovers phase transfer work, provides
+the generalized dissipative kinetic force, and supplies the conversion
+insertion in Darcy flow and momentum.
 
-Independent checks verify mass conservation, the mineral EOS, energy-derived
-stress, plastic flow, yield consistency, and both constitutive and algorithmic
-derivatives.  Material-point calculations demonstrate a history-dependent
-coefficient on unloading and feedback into plastic flow at nonzero pore
-pressure.  The elastic specialization is coupled to solid and water mass
-conservation and momentum balance and tested against the Mandel solution.
-A finite-deformation continuation resolves the evolving coefficient field.
-The results establish a consistent computational connection between mineral
-compressibility, plastic distention, and pressure coupling, with physical
-validation and active coupled-flow verification remaining subsequent steps.
+For a finite-rate calculation, the coefficient is a frozen-reaction
+fixed-pressure tangent: reacted phase masses and chemical progress are fixed,
+whereas the permitted local mechanical allocation response is equilibrated.
+Per-phase tangents combine into the aggregate coefficient entering the total
+first Piola stress.  We state an automatic-differentiation implementation
+contract and verification ladder from material point through reactive
+boundary-value problems.  The inherited one-solid Mandel and poroplastic
+calculations are retained only as nonreacting regressions.  Pressure-dependent
+Lawal--Kim treatment states are reserved for a provenance-controlled endpoint
+comparison; treatment duration is not used as a measured reaction coordinate.
 \end{abstract}
 
-\noindent\textbf{Keywords:} finite-deformation poromechanics; Biot coefficient;
-poroplasticity; plastic driving stress; automatic differentiation; spatial
-mass balance; Mandel problem
+\noindent\textbf{Keywords:} reacting porous media; finite deformation;
+nonlinear Biot coefficient; distension; transfer potential; automatic
+differentiation; MOOSE
 
 \input{paper/sections/introduction.tex}
-\input{paper/sections/finite_deformation_biot.tex}
+\input{paper/sections/minimal_reacting_mixture.tex}
+\input{paper/sections/transfer_potential_and_kinetics.tex}
+\input{paper/sections/reactive_biot_transform.tex}
+\input{paper/sections/solid_reference_governing_equations.tex}
 \input{paper/sections/implicit_ad_implementation.tex}
-\input{paper/sections/poroplastic_results.tex}
-\input{paper/sections/mandel_verification.tex}
+\input{paper/sections/verification.tex}
+\input{paper/sections/lawal_kim_comparison.tex}
 \input{paper/sections/conclusions.tex}
 
 \appendix
-\input{paper/sections/mandel_analytical_appendix.tex}
+\input{paper/appendices/nonreacting_regression.tex}
+\input{paper/appendices/frozen_reaction_tangent.tex}
 
 \bibliographystyle{plainnat}
 \bibliography{all}

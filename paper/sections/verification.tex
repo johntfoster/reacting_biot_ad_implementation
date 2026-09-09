@@ -1,0 +1,64 @@
+\section{Verification program}
+\label{sec:verification}
+
+The verification program distinguishes constitutive identities, discrete
+residuals, numerical convergence, and physical comparison.  The current
+repository contains a nonreacting one-solid implementation baseline; the
+reacting tests listed below are required before the manuscript reports a
+reacting simulation result.
+
+\subsection{Local material-point checks}
+\label{sec:reacting-material-point-verification}
+
+For prescribed \(J\), \(p_E\), \(M_A\), and \(M_B\), the material-point suite
+will check the phase mass relations
+\eqref{eq:reacting-solid-material-balance}--\eqref{eq:reacting-allocation-mass-identity},
+saturation, positive phase fractions, and the distension rate
+\eqref{eq:reacting-distension-evolution}.  It will verify the transfer-potential
+gauge and transfer-work recovery, the signed source identity
+\eqref{eq:reacting-total-reference-mass}, the resistance condition
+\eqref{eq:conversion-corrected-positive-resistance}, and nonnegative reaction
+dissipation in \eqref{eq:onsager-reaction-kinetics}.
+
+The phase tangent in \eqref{eq:frozen-reaction-phase-biot} will be compared
+with centered differences that hold the same chemical masses, reaction
+progress, pressure, isochoric deformation, and mechanical history fixed.  The
+aggregate coefficient will then be checked independently through
+\eqref{eq:frozen-reaction-aggregate-biot} and the stress identity
+\eqref{eq:reacting-total-first-piola}.  A PETSc finite-difference comparison
+will test the outer AD Jacobian after the full local material update has
+converged.
+
+\subsection{Balance and transport checks}
+\label{sec:reacting-balance-verification}
+
+The first system calculation is a sealed, spatially uniform 0-D reaction
+path.  With \(\operatorname{Div}\mbf W_w=0\), it isolates the three signed
+sources and checks conservation of the total reference mass, phase-mass
+positivity, transfer-potential recovery, and reaction dissipation.  The test
+will include both water-consuming and water-producing admissible cases to
+exercise the resistance margin.
+
+A one-dimensional manufactured-solution problem will then prescribe smooth
+fields for all five primary variables.  Its forcing will keep \(r\), the
+pressure gradient, \(\nabla_{\mbf X}\tau\), and the reaction momentum insertion
+nonzero.  Mesh and time refinement will measure the residual and solution
+errors of each balance.  This problem is the first test that distinguishes the
+reaction-corrected flux from its standard Darcy limit.
+
+\subsection{Finite-deformation limits and boundary-value problems}
+\label{sec:reacting-boundary-value-verification}
+
+The reaction-off limit sets \(r=0\), removes the product phase from the active
+set, and recovers the inherited one-solid nonlinear-Biot path.  The existing
+Mandel pressure and displacement benchmark is retained in an appendix as this
+regression; it does not validate reaction kinetics.  The coupled reacting
+boundary-value cases then use explicitly stated drained and undrained water
+reservoir conditions.  They report phase fractions, phase and aggregate Biot
+coefficients, pressure, source terms, mass residuals, dissipation, and
+mesh/time sensitivity.
+
+The chemically equilibrated coefficient is outside this verification ladder.
+Before it can be introduced, the calculation must specify an open or closed
+water reservoir, conserved inventories, a \(G=0\) constraint, a local
+finite-difference oracle, and a separate acceptance case.

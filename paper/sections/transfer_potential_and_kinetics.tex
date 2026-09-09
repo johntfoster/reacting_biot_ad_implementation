@@ -1,0 +1,97 @@
+\section{Transfer potential and dissipative kinetics}
+\label{sec:transfer-potential-kinetics}
+
+Mass inserted into a phase carries both energy and momentum.  We retain the
+Bedford--Drumheller transfer potential \(\tau\) to represent that transfer
+work.  It is distinct from the equivalent pressure \(p_E\): \(p_E\) is
+conjugate to intrinsic solid volume, whereas \(\tau\) is the kinematic
+potential associated with material insertion.  Its gradient has dimensions of
+velocity.
+
+Let \(\psi_\xi\), \(\widehat\mu_\xi\), and \(\ell_\xi\) denote the specific
+Helmholtz energy, neutral chemical potential, and specific transfer-work
+potential of phase \(\xi\in\{A,B,w\}\), respectively.  We select the product
+solid \(B\) as the transfer reference.  A positive initial product seed keeps
+that reference phase active in the Phase~1 model.  The normalization and
+recovery are
+\begin{align}
+ \frac{D_S\tau}{Dt}
+ &=\frac{1}{2}\mbf v_S\mathbin{\cdot}\mbf v_S,
+ \label{eq:transfer-potential-gauge}\\
+ \ell_\xi
+ &=\widehat\mu_\xi-\psi_\xi
+ +\frac{D_\xi\tau}{Dt}
+ -\frac{1}{2}\mbf v_\xi\mathbin{\cdot}\mbf v_\xi.
+ \label{eq:transfer-work-recovery}
+\end{align}
+The operator \(D_\xi/Dt\) follows phase \(\xi\).  The solids follow the
+skeleton, so \(D_A/Dt=D_B/Dt=D_S/Dt\).  Water velocity is reconstructed from
+its current relative mass flux \(\mbf w_w\) as
+\begin{equation}
+ \mbf v_w=\mbf v_S+\frac{\mbf w_w}{\rho_w},
+ \qquad
+ \rho_w=\phi_w\bar\rho_w.
+ \label{eq:water-velocity-from-relative-flux}
+\end{equation}
+Consequently, the water transfer-work recovery includes its relative motion:
+\begin{equation}
+ \frac{D_w\tau}{Dt}
+ =
+ \frac{D_S\tau}{Dt}
+ +\left(\mbf v_w-\mbf v_S\right)\mathbin{\cdot}\nabla_{\mbf x}\tau.
+ \label{eq:water-transfer-potential-rate}
+\end{equation}
+The initial gauge is \(\tau(\mbf X,0)=0\).  Equations
+\eqref{eq:transfer-potential-gauge}--\eqref{eq:water-transfer-potential-rate}
+are the minimal field/recovery reduction of the generalized transfer-potential
+construction; they replace the older closure that evolved \(\tau\) from one
+reactant free energy.
+
+The conversion force must include transfer work whenever reaction moves net
+mass between phases.  Define the isothermal generalized force by
+\begin{equation}
+ G
+ =-\sum_{\xi\in\{A,B,w\}}\nu_\xi
+ \left(\psi_\xi+\ell_\xi\right).
+ \label{eq:generalized-reaction-force}
+\end{equation}
+The constitutive kinetic law
+\begin{equation}
+ r=K_rG,
+ \qquad
+ K_r\ge0,
+ \qquad
+ rG=K_rG^2\ge0,
+ \label{eq:onsager-reaction-kinetics}
+\end{equation}
+is an uncoupled isothermal Onsager specialization; the constant temperature
+factor in the parent entropy-production convention is absorbed in \(K_r\).
+More general rate laws are
+permitted only if they retain the last inequality.  In particular, a kinetic
+parameter may depend on temperature, phase fraction, interfacial area, or
+state, provided the resulting law remains dissipative.
+
+For comparison, the usual chemical affinity is
+\begin{equation}
+ \mathcal A
+ =-\sum_{\xi\in\{A,B,w\}}\nu_\xi\widehat\mu_\xi.
+ \label{eq:raw-chemical-affinity}
+\end{equation}
+Substitution of \eqref{eq:transfer-work-recovery} into
+\eqref{eq:generalized-reaction-force} gives
+\begin{equation}
+ G
+ =
+ \mathcal A
+ -\sum_{\xi\in\{A,B,w\}}\nu_\xi
+ \left(
+ \frac{D_\xi\tau}{Dt}
+ -\frac{1}{2}\mbf v_\xi\mathbin{\cdot}\mbf v_\xi
+ \right).
+ \label{eq:generalized-affinity-relation}
+\end{equation}
+The second term vanishes for the restricted phasewise-mass-conserving
+equilibrium limit, but it remains active for the pore-filling reaction in
+\eqref{eq:reacting-mass-stoichiometry}.  Therefore \(G=0\), rather than
+\(\mathcal A=0\), is the reversible condition used by the Phase~1 kinetic
+closure.

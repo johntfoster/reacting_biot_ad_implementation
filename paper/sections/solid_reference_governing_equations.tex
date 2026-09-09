@@ -1,0 +1,148 @@
+\section{Solid-reference governing equations}
+\label{sec:solid-reference-governing-equations}
+
+The phase balances in Section~\ref{sec:minimal-reacting-mixture} are solved on
+the skeleton reference domain.  The water relative mass flux is
+\begin{equation}
+ \mbf w_w
+ =
+ \rho_w\left(\mbf v_w-\mbf v_S\right),
+ \qquad
+ \mbf W_w=J\mbf F^{-1}\mbf w_w.
+ \label{eq:reference-water-relative-mass-flux}
+\end{equation}
+Reaction modifies the drag resistance as well as the force driving relative
+water motion.  Define the water phase source
+\begin{equation}
+ q_w=\nu_wr
+ \label{eq:water-conversion-source}
+\end{equation}
+and the conversion-corrected current and reference mobility tensors,
+\begin{align}
+ \widetilde{\bs\lambda}_w
+ &=
+ \left(
+ \phi_w^2\mu_w\bs\kappa_w^{-1}+q_w\mbf I
+ \right)^{-1},
+ \label{eq:conversion-corrected-current-mobility}\\
+ \widetilde{\bs\Lambda}_w
+ &=
+ J\mbf F^{-1}\widetilde{\bs\lambda}_w\mbf F^{-T}.
+ \label{eq:conversion-corrected-reference-mobility}
+\end{align}
+Here \(\mu_w>0\) is water viscosity and \(\bs\kappa_w\) is a symmetric
+positive-definite intrinsic permeability.  Algebraic flux elimination requires
+the first inverse in \eqref{eq:conversion-corrected-current-mobility} to
+exist.  In the isotropic case, the stronger positive-resistance condition is
+\begin{equation}
+ q_w>-\frac{\phi_w^2\mu_w}{\kappa_{w,\max}}.
+ \label{eq:conversion-corrected-positive-resistance}
+\end{equation}
+Water consumption can therefore restrict the admissible time scale and
+reaction rate of the reduced Darcy closure.
+
+For the neutral, isothermal, single-water specialization, the full reference
+relative flux is
+\begin{align}
+ \mbf W_w
+ ={}&
+ \rho_w\widetilde{\bs\Lambda}_w
+ \left[
+ \rho_w\mbf F^T\left(\mbf g-\mbf a_w\right)
+ -\phi_w\nabla_{\mbf X}p_E
+ \right.
+ \notag\\
+ &\left.
+ \qquad
+ +q_w\left(
+ \nabla_{\mbf X}\tau-\mbf F^T\mbf v_S
+ \right)
+ \right].
+ \label{eq:reaction-corrected-reference-darcy-flux}
+\end{align}
+The first term is the body-force/inertia driver, the second is the equivalent
+pressure force, and the last is the conversion insertion.  A pressure-gradient
+Darcy material is recovered only after setting \(r=0\), neglecting inertia,
+and removing the transfer-potential contribution.
+
+The quasi-static mixture momentum balance on the skeleton reference domain is
+\begin{align}
+ \operatorname{Div}_{\mbf X}
+ \left(
+ \mbf P^{\prime\prime}
+ -B^{\mathrm{fr}}p_EJ\mbf F^{-T}
+ \right)
+ &+J\rho\mbf g
+ \notag\\
+ &+J\sum_{\xi\in\{A,B,w\}}\nu_\xi r
+ \left(
+ \mbf F^{-T}\nabla_{\mbf X}\tau-\mbf v_\xi
+ \right)
+ =\mbf0.
+ \label{eq:reaction-momentum-balance}
+\end{align}
+The source term is the reaction momentum insertion.  It must be assembled in
+the momentum residual rather than treated as an auxiliary postprocessing
+quantity.  Since the solids move with \(\mbf v_S\), the mass constraint in
+\eqref{eq:reacting-mass-stoichiometry} gives a useful total-mixture identity,
+\begin{align}
+ &J\sum_{\xi\in\{A,B,w\}}\nu_\xi r
+ \left(
+ \mbf F^{-T}\nabla_{\mbf X}\tau-\mbf v_\xi
+ \right)
+ \notag\\
+ &\qquad
+ =J\nu_wr\left(\mbf v_S-\mbf v_w\right)
+ =-\frac{J\nu_wr}{\rho_w}\mbf w_w.
+ \label{eq:reaction-momentum-insertion-reduction}
+\end{align}
+The gradient of \(\tau\) cancels in the \emph{summed} momentum insertion but
+not in the water phase flux \eqref{eq:reaction-corrected-reference-darcy-flux}.
+Both forms of \eqref{eq:reaction-momentum-insertion-reduction} are retained as
+independent implementation diagnostics.
+
+Let \(\mbf z\), \(q_A\), \(q_B\), \(q_p\), and \(q_\tau\) be test functions for
+displacement, \(M_A\), \(M_B\), \(p_E\), and \(\tau\), respectively.  Omitting
+prescribed boundary terms, the planned weak residuals are
+\begin{align}
+ R_u(\mbf z)
+ ={}&
+ \int_{\Omega_0}\nabla_{\mbf X}\mbf z:
+ \left(
+ \mbf P^{\prime\prime}
+ -B^{\mathrm{fr}}p_EJ\mbf F^{-T}
+ \right)\dd V_0
+ \notag\\
+ &-\int_{\Omega_0}\mbf z\mathbin{\cdot}
+ \left[
+ J\rho\mbf g+
+ J\sum_\xi\nu_\xi r
+ \left(
+ \mbf F^{-T}\nabla_{\mbf X}\tau-\mbf v_\xi
+ \right)
+ \right]\dd V_0,
+ \label{eq:reaction-momentum-weak-residual}\\
+ R_A(q_A)
+ ={}&
+ \int_{\Omega_0}q_A\left(\dot M_A-J\nu_Ar\right)\dd V_0,
+ \label{eq:reactant-mass-weak-residual}\\
+ R_B(q_B)
+ ={}&
+ \int_{\Omega_0}q_B\left(\dot M_B-J\nu_Br\right)\dd V_0,
+ \label{eq:product-mass-weak-residual}\\
+ R_p(q_p)
+ ={}&
+ \int_{\Omega_0}q_p\left(\dot M_w-J\nu_wr\right)\dd V_0
+ -\int_{\Omega_0}\nabla_{\mbf X}q_p\mathbin{\cdot}\mbf W_w\dd V_0,
+ \label{eq:water-mass-weak-residual}\\
+ R_\tau(q_\tau)
+ ={}&
+ \int_{\Omega_0}q_\tau
+ \left(
+ \dot\tau-\frac{1}{2}\mbf v_S\mathbin{\cdot}\mbf v_S
+ \right)\dd V_0.
+ \label{eq:transfer-potential-weak-residual}
+\end{align}
+The last residual implements the selected solid-reference gauge.  The other
+phase transfer-work potentials are recovered in the material system by
+\eqref{eq:transfer-work-recovery}; they are not separate global unknowns.

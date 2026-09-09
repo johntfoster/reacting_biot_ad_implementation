@@ -1,168 +1,438 @@
-schema_version: 1
-scope: single-solid single-water finite-deformation Biot coefficient
+schema_version: 2
+study: reacting nonlinear-Biot A+B+water implementation contract
+source_of_truth:
+  manuscript: paper/main.tex
+  notation: paper/defs.tex
+  theory_contract: THEORY.md
+  code_contract: CODE.md
+scope:
+  phases:
+  - reactant solid A
+  - product solid B
+  - water w
+  thermal_electrical_reduction:
+  - neutral
+  - isothermal
+  - one mobile water phase
+  - no capillarity
+  - no electric or Maxwell terms
+  primary_fields:
+  - displacement u
+  - equivalent water pressure p_E
+  - reference reactant mass M_A
+  - reference product mass M_B
+  - transfer potential tau
+  phase_selection:
+    initial_policy: positive product seed; B remains the transfer reference
+    deferred_policy: phase disappearance requires a separately verified active-set or regularization method
+  coefficient_scope:
+    implemented_first: frozen reaction, mechanically equilibrated local allocation
+    deferred: chemically equilibrated reaction tangent with explicit reservoir and inventory controls
+
+source_authority:
+  mechanism_level:
+    repository: multicomponent_reactive_flow
+    files:
+    - path: sections/material_mass.tex
+      lines: "242-289"
+      role: mass-based stoichiometry and total source closure
+    - path: sections/multicomponent_solids.tex
+      lines: "348-392"
+      role: solid material mass, true mass, allocation, and distension rate
+    - path: sections/multicomponent_solids.tex
+      lines: "2828-2939"
+      role: transfer-potential gauge and transfer-work recovery
+    - path: sections/multicomponent_solids.tex
+      lines: "3031-3061, 3642-3700"
+      role: generalized conversion force and dissipative Onsager kinetics
+    - path: sections/multicomponent_solids.tex
+      lines: "4808-5019"
+      role: phase stress transform, phase coefficient, and aggregate coefficient
+    - path: sections/multicomponent_solids.tex
+      lines: "5197-5235"
+      role: mixture momentum and reaction insertion
+    - path: sections/pulled_back_solid_skeleton.tex
+      lines: "66-160, 318-344"
+      role: conversion-corrected resistance and reference Darcy flux
+    - path: sections/pulled_back_solid_skeleton.tex
+      lines: "374-424, 448-486"
+      role: reference balances and momentum pull-back
+  compatible_recast:
+    repository: reactive_biot_coefficient_theory
+    files:
+    - path: sections/kinematics_mass.tex
+      lines: "47-85"
+      role: compact reacting mass-allocation recast
+    - path: sections/biot_transform.tex
+      lines: "102-273"
+      role: common-skeleton fixed-pressure stress and tangent recast
+  excluded_source:
+    repository: reactive_biot_coefficient_v2
+    reason: unresolved true-solid and stress-transform convention
+
 mappings:
-- id: solid_kinematics
+- id: common_skeleton_kinematics
+  status: baseline_reused_and_reacting_extension_required
   paper_equations:
-  - eq:skeleton-kinematics
+  - eq:reacting-skeleton-kinematics
+  - eq:reacting-distension-split
+  inputs:
+  - displacement u
+  outputs:
+  - F
+  - J
+  - F_inverse
+  - skeleton_velocity
   moose_objects:
   - ADSolidReferenceKinematics
+  planned_extensions:
+  - phase-specific distension and true-solid kinematic outputs
   tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_verification
-- id: solid_spatial_mass_balance
+  - reacting_phase_state_material_point
+  - reaction_off_mandel_regression
+
+- id: reacting_phase_mass_allocation
+  status: planned
   paper_equations:
-  - eq:spatial-solid-mass-balance
-  - eq:reference-solid-mass-balance
-  - eq:solid-mass-weak-residual
-  moose_objects:
-  - ADBinarySolidSpatialMassMaterial
-  - ADReferenceMaterialStorageRateTerm
+  - eq:reacting-solid-reference-masses
+  - eq:reacting-water-reference-storage
+  - eq:reacting-solid-material-balance
+  - eq:reacting-true-solid-mass
+  - eq:reacting-allocation-mass-identity
+  - eq:reacting-distension-evolution
   variables:
-  - Q2 solid partial density stored in reference-normalized form
+  - M_A
+  - M_B
+  derived_outputs:
+  - phi_A
+  - phi_B
+  - phi_w
+  - rhobar_A
+  - rhobar_B
+  - rhobar_w
+  - a_A
+  - a_B
+  - distension_rates
+  - M_w
+  material_contract:
+    planned_name: ADReactingPhaseStateMaterial
+    AD_requirement: return all closures as AD material properties
+    constraints:
+    - positive phase masses and volume fractions
+    - phi_A + phi_B + phi_w = 1
+    - true-solid mass constraints
   tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_bdf2
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: local_mineral_state
+  - reacting_phase_state_material_point
+  - sealed_reaction_0d
+
+- id: reference_phase_balances
+  status: planned
   paper_equations:
-  - eq:general-local-constitutive-system
-  - eq:local-material-mass-constraint
-  - eq:local-mineral-eos-constraint
-  - eq:verification-mineral-factors
-  moose_objects:
-  - ADLocalElasticMineralBiotMaterial
+  - eq:reactant-reference-balance
+  - eq:product-reference-balance
+  - eq:water-reference-balance
+  - eq:reacting-total-reference-mass
+  - eq:reactant-mass-weak-residual
+  - eq:product-mass-weak-residual
+  - eq:water-mass-weak-residual
+  variables:
+  - M_A
+  - M_B
+  - p_E
+  materials:
+  - ADReactingPhaseStateMaterial
+  - ADReactingKineticsMaterial
+  - ADReactionCorrectedDarcyMaterial
+  kernels:
+  - ADReferenceMaterialStorageRateTerm
+  - ADReferenceReactionSourceTerm
+  - ADReferenceComponentFluxTerm
+  expected_residuals:
+  - dM_A/dt - J nu_A r
+  - dM_B/dt - J nu_B r
+  - dM_w/dt + Div W_w - J nu_w r
+  tests:
+  - sealed_reaction_0d
+  - reacting_transport_mms_1d
+  - reacting_outer_ad_jacobian
+
+- id: transfer_potential_gauge
+  status: planned
+  paper_equations:
+  - eq:transfer-potential-gauge
+  - eq:transfer-work-recovery
+  - eq:water-velocity-from-relative-flux
+  - eq:water-transfer-potential-rate
+  - eq:transfer-potential-weak-residual
+  variable: tau
+  material_contract:
+    planned_name: ADTransferPotentialMaterial
+    reference_phase: B
+    outputs:
+    - phase transfer-work potentials
+    - water phase rate of tau
+    - gauge residual diagnostic
+  kernel_contract:
+    planned_name: ADTransferPotentialGauge
+    residual: dt(tau) - 0.5 * v_S dot v_S
+  tests:
+  - transfer_potential_material_point
+  - sealed_reaction_0d
+  - reacting_transport_mms_1d
+
+- id: generalized_reaction_kinetics
+  status: planned
+  paper_equations:
+  - eq:generalized-reaction-force
+  - eq:onsager-reaction-kinetics
+  - eq:raw-chemical-affinity
+  - eq:generalized-affinity-relation
+  material_contract:
+    planned_name: ADReactingKineticsMaterial
+    inputs:
+    - phase Helmholtz energies
+    - neutral chemical potentials
+    - transfer-work potentials
+    - mass stoichiometry
+    - kinetic coefficient
+    outputs:
+    - generalized force G
+    - rate r
+    - sources nu_xi r
+    - rG dissipation diagnostic
+  prohibitions:
+  - do not use raw affinity as the kinetic force when phase transfer work is nonzero
+  - do not identify treatment time with a reaction extent
+  tests:
+  - reaction_force_and_dissipation_material_point
+  - sealed_reaction_0d
+
+- id: frozen_reaction_phase_tangent
+  status: planned
+  paper_equations:
+  - eq:phase-legendre-transform
+  - eq:phase-legendre-volume
+  - eq:frozen-reaction-phase-biot
+  - eq:local-frozen-reaction-system
+  - eq:local-frozen-reaction-linearization
+  - eq:local-frozen-reaction-state-tangent
+  - eq:local-frozen-reaction-volume-tangent
+  - eq:centered-frozen-reaction-volume-tangent
+  - eq:centered-frozen-reaction-phase-biot
+  material_contract:
+    planned_name: ADReactingBiotTangentMaterial
+    controls_held_fixed:
+    - p_E
+    - M_A
+    - M_B
+    - isochoric skeleton deformation
+    - chemical composition and reaction progress
+    - declared chemical and mechanical history
+    response_allowed:
+    - local mechanical allocation and distension equilibrium
+    - intrinsic-volume equation-of-state response
+    outputs:
+    - phase_biot_A
+    - phase_biot_B
+    - local residual vector
+    - local tangent matrix
+  AD_requirement:
+    inner: dense implicit tangent evaluated with AD partial derivatives
+    outer: phase tangents retain dependence on all global primary fields
+  tests:
+  - frozen_phase_tangent_centered_difference
+  - reacting_outer_ad_jacobian
+
+- id: aggregate_biot_and_stress
+  status: planned
+  paper_equations:
+  - eq:phase-fixed-pressure-stress-transform
+  - eq:phase-cauchy-stress-transform
+  - eq:frozen-reaction-aggregate-biot
+  - eq:reacting-total-first-piola
+  materials:
+  - ADReactingBiotTangentMaterial
+  - ADReactingMixtureStressMaterial
   outputs:
-  - elastic intrinsic solid density stored in reference-normalized form
-  - solid volume fraction
-  - material rates
-  - constraint residuals and partial derivatives
-  - closed-form Biot oracle
+  - aggregate_biot_coefficient
+  - double_prime_first_piola
+  - total_first_piola
+  invariants:
+  - aggregate B is volume-fraction weighted across A and B
+  - no individual phase coefficient may replace aggregate B in mixture momentum
   tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: fixed_pressure_biot_tangent
+  - aggregate_biot_rollup_material_point
+  - frozen_phase_tangent_centered_difference
+  - reaction_off_single_solid_limit
+
+- id: reaction_corrected_darcy_flux
+  status: planned
   paper_equations:
-  - eq:finite-deformation-biot-coefficient
-  - eq:implicit-local-state-tangent
-  - eq:constrained-mineral-jacobian-tangent
-  - eq:general-implicit-biot-coefficient
-  - eq:elastic-finite-deformation-biot-coefficient
-  moose_objects:
+  - eq:reference-water-relative-mass-flux
+  - eq:water-conversion-source
+  - eq:conversion-corrected-current-mobility
+  - eq:conversion-corrected-reference-mobility
+  - eq:conversion-corrected-positive-resistance
+  - eq:reaction-corrected-reference-darcy-flux
+  material_contract:
+    planned_name: ADReactionCorrectedDarcyMaterial
+    inputs:
+    - F
+    - p_E
+    - tau
+    - r
+    - phi_w
+    - water density
+    - permeability
+    - viscosity
+    - body force and water acceleration
+    outputs:
+    - reference_water_flux
+    - current_water_relative_flux
+    - conversion_corrected_mobility
+    - positive_resistance_margin
+  baseline_asset:
+    object: ADBiotDarcyReferenceFluxMaterial
+    limitation: pressure-gradient-only nonreacting reduction
+  tests:
+  - reaction_corrected_flux_material_point
+  - reacting_transport_mms_1d
+  - reaction_off_single_solid_limit
+
+- id: reacting_momentum
+  status: planned
+  paper_equations:
+  - eq:reaction-momentum-balance
+  - eq:reaction-momentum-insertion-reduction
+  - eq:reaction-momentum-weak-residual
+  variable: displacement u
+  materials:
+  - ADReactingMixtureStressMaterial
+  - ADReactingKineticsMaterial
+  - ADReactionCorrectedDarcyMaterial
+  kernel_contract:
+    planned_extension: ADReferenceSolidMomentum
+    residual_terms:
+    - Div(P_double_prime - B p_E J F_inverse_transpose)
+    - body force
+    - summed phase reaction-momentum insertion
+  tests:
+  - momentum_insertion_material_point
+  - reacting_transport_mms_1d
+  - reacting_outer_ad_jacobian
+
+- id: nonreacting_regression
+  status: inherited_baseline_must_remain_passing
+  paper_equations:
+  - eq:nonreacting-reference-balances
+  - eq:nonreacting-darcy-limit
+  - eq:nonreacting-single-solid-biot
+  purpose:
+  - retain one-solid fixed-pressure tangent regression
+  - retain Mandel pressure and displacement regression
+  exclusions:
+  - does not verify reaction kinetics
+  - does not verify two-solid aggregate B
+  existing_objects:
+  - ADSolidReferenceKinematics
   - ADConstrainedSkeletonBiotMaterial
-  - ADLocalElasticMineralBiotMaterial
-  production_output: ADConstrainedSkeletonBiotMaterial supplies solid_biot_coefficient from the dense
-    AD-valued implicit tangent
-  verification_oracle: ADLocalElasticMineralBiotMaterial supplies elastic_biot_closed_form under a separate
-    property name
-  tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: stress_and_momentum
-  paper_equations:
-  - eq:total-first-piola-stress
-  - eq:momentum-weak-residual
-  moose_objects:
-  - ADVolumetricBarotropicSkeletonStressMaterial
   - ADReferenceSolidStressMaterial
   - ADReferenceSolidMomentum
-  tests:
-  - mandel_water_q2_q1_smoke
-  - mandel_water_q2_q1_jacobian
-- id: water_mass_balance
-  paper_equations:
-  - eq:reference-water-mass-balance
-  - eq:barotropic-water-density
-  - eq:water-pressure-weak-residual
-  moose_objects:
-  - ADBiotPressureStorageMaterial
-  - ADReferenceMaterialStorageRateTerm
-  time_discretization: AD time kernel using pressure, solid-volume-fraction, and displacement-gradient
-    rates supplied by the selected MOOSE time integrator
-  tests:
-  - mandel_water_q2_q1_bdf2
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: water_darcy_flux
-  paper_equations:
-  - eq:reference-darcy-flux
-  - eq:water-pressure-weak-residual
-  moose_objects:
   - ADBiotDarcyReferenceFluxMaterial
-  - ADReferenceComponentFluxTerm
-  tests:
-  - mandel_water_q2_q1_verification
-  - mandel_water_q2_q1_jacobian
-- id: mandel_discretization
-  paper_equations:
-  - eq:finite-element-spaces
-  - eq:mandel-boundary-conditions
-  variables:
-  - Q2 displacement
-  - continuous Q1 water pressure
-  - Q2 solid partial density
-  pressure_enrichment: false
-  tests:
+  existing_tests:
   - mandel_water_q2_q1_smoke
   - mandel_water_q2_q1_verification
   - mandel_water_q2_q1_jacobian
-- id: prescribed_deformation_helper
-  paper_equations:
-  - eq:skeleton-kinematics
-  moose_objects:
-  - ADConstantDeformationGradientMaterial
-  role: Homogeneous AD axial deformation with optional superposed rotation for constitutive tests
-  tests:
-  - implicit_plastic_active_jacobian
-  - implicit_plastic_consistency
-- id: implicit_poroplastic_state
-  paper_equations:
-  - eq:coupled-skeleton-mineral-energy
-  - eq:local-material-mass-constraint
-  - eq:local-mineral-eos-constraint
-  - eq:implicit-local-state-tangent
-  - eq:poroplastic-biot-correction
-  - eq:mandel-driving-stress
-  - eq:plastic-exponential-update
-  - eq:implicit-plastic-flow-increment
-  - eq:discrete-consistency
-  moose_objects:
-  - ADImplicitPoroplasticBiotMaterial
-  configuration: solid reference; symmetric flow in intermediate configuration
-  inputs:
-  - AD deformation gradient
-  - AD pressure
-  - previous plastic factor
-  outputs:
-  - current AD plastic and elastic factors
-  - mineral density
-  - solid volume fraction
-  - Biot coefficient
-  - single-prime Kirchhoff and total first Piola stresses
-  assumptions:
-  - isotropic energy
-  - constant reference solid mass
-  - smooth Drucker-Prager cone
-  - nonassociated dilation
-  - no hardening or apex branch
-  tests:
-  - implicit_plastic_active_jacobian
-  - implicit_plastic_consistency
-- id: constitutive_verification_residuals
-  paper_equations:
-  - sec:nested-automatic-differentiation
-  moose_objects:
-  - ADMaterialPropertyResidual
-  - ADMaterialScalarL2Error
-  role: algebraic AD material probes and spatial error norms
-  tests:
-  - implicit_plastic_active_jacobian
-  - mandel_water_q2_q1_verification
-legacy_prototypes:
-  objects:
-  - ADTensorialPoroplasticBiotMaterial
-  - ADDruckerPragerPoroplasticBiotMaterial
-  - ADPlasticStateBiotMaterial
-  - ADPoroplasticBiotCoefficientMaterial
-  evidence_status: not used by current manuscript
-  audit: validation/manuscript_constitutive_audit_2026-09-08.md
+
+verification_matrix:
+- id: reacting_phase_state_material_point
+  class: implementation_verification
+  exercises:
+  - common_skeleton_kinematics
+  - reacting_phase_mass_allocation
+  acceptance:
+  - phase allocations, saturation, and true-mass constraints agree with analytic identities
+  - all active phase fractions remain positive
+- id: transfer_potential_material_point
+  class: implementation_verification
+  exercises:
+  - transfer_potential_gauge
+  acceptance:
+  - gauge residual and algebraic transfer-work recovery meet declared tolerance
+- id: reaction_force_and_dissipation_material_point
+  class: implementation_verification
+  exercises:
+  - generalized_reaction_kinetics
+  acceptance:
+  - signed mass sources sum to zero
+  - rG is nonnegative within declared numerical tolerance
+- id: frozen_phase_tangent_centered_difference
+  class: implementation_verification
+  exercises:
+  - frozen_reaction_phase_tangent
+  - aggregate_biot_and_stress
+  acceptance:
+  - each phase tangent agrees with a centered difference at identical frozen controls
+  - aggregate B matches phase rollup
+- id: sealed_reaction_0d
+  class: implementation_verification
+  exercises:
+  - reference_phase_balances
+  - generalized_reaction_kinetics
+  - transfer_potential_gauge
+  acceptance:
+  - total reference mass is conserved
+  - phase sources have correct signed stoichiometry
+  - reaction dissipation is nonnegative
+- id: reaction_corrected_flux_material_point
+  class: implementation_verification
+  exercises:
+  - reaction_corrected_darcy_flux
+  acceptance:
+  - full flux matches direct force evaluation
+  - resistance margin is reported and positive
+- id: momentum_insertion_material_point
+  class: implementation_verification
+  exercises:
+  - reacting_momentum
+  acceptance:
+  - summed phase insertion equals reduced relative-flux form
+- id: reacting_transport_mms_1d
+  class: numerical_convergence
+  exercises:
+  - reference_phase_balances
+  - transfer_potential_gauge
+  - reaction_corrected_darcy_flux
+  - reacting_momentum
+  acceptance:
+  - observed mesh and time refinement are reported for all primary fields
+  - manufactured sources retain nonzero reaction, pressure, tau-gradient, and insertion terms
+- id: reacting_outer_ad_jacobian
+  class: implementation_verification
+  exercises:
+  - frozen_reaction_phase_tangent
+  - reference_phase_balances
+  - reacting_momentum
+  acceptance:
+  - PETSc AD-to-finite-difference Jacobian comparison meets declared tolerance
+- id: reaction_off_single_solid_limit
+  class: regression
+  exercises:
+  - nonreacting_regression
+  acceptance:
+  - inherited one-solid tangent and Mandel checks remain passing
+- id: drained_undrained_reacting_bvp
+  class: coupled_finite_deformation_verification
+  exercises:
+  - all_phase_1_reacting_mappings
+  acceptance:
+  - mass, local constraint, dissipation, mesh, and time diagnostics are reported
+  - drained and undrained water-reservoir controls are explicit
+- id: lawal_kim_endpoint_comparison
+  class: physical_comparison_pending_provenance
+  exercises:
+  - aggregate_biot_and_stress
+  acceptance:
+  - raw data or digitization, checksum, metadata, and uncertainty are curated
+  - treatment age is not represented as measured reaction extent
+  status: blocked_pending_data_provenance

@@ -1,0 +1,28 @@
+\section{Centered-difference oracle for the frozen tangent}
+\label{app:frozen-reaction-tangent}
+
+Let \(h>0\) be a volume perturbation for which both neighboring local states
+remain admissible.  Solve the same local mechanical allocation problem at
+\(J-h\), \(J\), and \(J+h\), holding \(p_E\), \(M_A\), \(M_B\),
+\(\widehat{\mbf F}\), chemical composition/progress, and declared mechanical
+history fixed.  The centered oracle for each intrinsic specific volume is
+\begin{equation}
+ D_{s,h}
+ =
+ \frac{\bar v_s(J+h)-\bar v_s(J-h)}{2h}.
+ \label{eq:centered-frozen-reaction-volume-tangent}
+\end{equation}
+It produces the independently evaluated phase coefficient
+\begin{equation}
+ \bar B_{s,h}^{\mathrm{fr}}
+ =
+ 1-\frac{a_s(J)}{\bar v_{s0}}D_{s,h}.
+ \label{eq:centered-frozen-reaction-phase-biot}
+\end{equation}
+The allocation factor is evaluated at the unperturbed state, consistent with
+the tangent definition in \eqref{eq:frozen-reaction-phase-biot}.  The test
+compares \(\bar B_{s,h}^{\mathrm{fr}}\) with the inner-AD result under
+successive reductions of \(h\), then checks the aggregate identity
+\eqref{eq:frozen-reaction-aggregate-biot}.  A finite-difference procedure that
+allows the reaction rate to change is an oracle for a different, chemically
+relaxed response and is not used here.

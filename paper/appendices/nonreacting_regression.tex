@@ -1,0 +1,33 @@
+\section{Nonreacting one-solid regression}
+\label{app:nonreacting-regression}
+
+The inherited one-solid Mandel and local nonlinear-Biot calculations remain
+useful regression tests.  Set \(r=0\), retain one active solid phase, and
+remove the inactive-product branch from the phase-state system.  The balances
+then give
+\begin{equation}
+ \dot M_A=0,
+ \qquad
+ \dot M_w+\operatorname{Div}_{\mbf X}\mbf W_w=0.
+ \label{eq:nonreacting-reference-balances}
+\end{equation}
+The conversion resistance and transfer-potential force vanish, so
+\begin{equation}
+ \mbf W_w
+ =
+ -\rho_wJ\mbf F^{-1}
+ \frac{\bs\kappa_w}{\mu_w}
+ \mbf F^{-T}\nabla_{\mbf X}p_E
+ \label{eq:nonreacting-darcy-limit}
+\end{equation}
+after inertia and gravity are neglected.  The aggregate coefficient reduces
+to the active-phase contribution,
+\begin{equation}
+ B
+ =
+ 1-\phi_A\left(1-\bar B_A\right).
+ \label{eq:nonreacting-single-solid-biot}
+\end{equation}
+The imported Mandel pressure/displacement comparison exercises this limit.  It
+is retained to protect the reference kinematics and AD stress/storage paths;
+it is not evidence for the reacting closures.

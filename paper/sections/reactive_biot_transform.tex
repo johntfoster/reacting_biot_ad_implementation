@@ -1,0 +1,95 @@
+\section{Reaction-modified nonlinear Biot transform}
+\label{sec:reactive-biot-transform}
+
+The fixed-pressure tangent is evaluated on the common skeleton but separately
+for each solid phase.  Let \(\bar v_s=1/\bar\rho_s\) and
+\(\bar v_{s0}=1/\bar\rho_{s0}\).  At a specified reacted state, the phase
+Legendre transform exchanges intrinsic specific volume for equivalent pore
+pressure,
+\begin{align}
+ \widetilde\psi_s
+ &=\psi_s+p_E\bar v_s,
+ \label{eq:phase-legendre-transform}\\
+ \bar v_s
+ &=\left.\frac{\partial\widetilde\psi_s}{\partial p_E}\right|_
+ {\bar{\mbf F}_s^e,\mbf A_s^e,\mathrm{chem}}.
+ \label{eq:phase-legendre-volume}
+\end{align}
+Here \(\mathrm{chem}\) denotes the chemical composition and reacted mass state
+selected by \eqref{eq:reacting-solid-material-balance}; the elastic
+true-deformation and allocation variables are the local mechanical variables.
+
+To define the first implementation tangent, write
+\(\widehat{\mbf F}=J^{-1/3}\mbf F\) and hold \(\widehat{\mbf F}\) fixed.  The
+frozen-reaction phase coefficient is
+\begin{equation}
+ \bar B_s^{\mathrm{fr}}
+ =
+ 1-\frac{a_s}{\bar v_{s0}}
+ \left.
+ \frac{\partial\bar v_s}{\partial J}
+ \right|_{p_E,M_A,M_B,\widehat{\mbf F},\mathrm{chem},\mathrm{hist}},
+ \qquad
+ s\in\{A,B\}.
+ \label{eq:frozen-reaction-phase-biot}
+\end{equation}
+The label \(\mathrm{hist}\) records any declared mechanical history variables.
+Equation~\eqref{eq:frozen-reaction-phase-biot} fixes chemical state but permits
+the local mechanical allocation and intrinsic-volume constraints to
+equilibrate.  It is therefore neither a constant-distension derivative nor a
+chemical-equilibrium derivative.
+
+The common-skeleton stress transformation follows by differentiating the phase
+Legendre potential along that fixed-pressure path.  For partial first Piola
+stresses per unit skeleton reference area,
+\begin{equation}
+ \mbf P_s'
+ =
+ \mbf P_s^{\prime\prime}
+ +\phi_s\left(1-\bar B_s^{\mathrm{fr}}\right)
+ p_EJ\mbf F^{-T}.
+ \label{eq:phase-fixed-pressure-stress-transform}
+\end{equation}
+The corresponding partial Cauchy stress relation is
+\begin{equation}
+ \bs\sigma_s'
+ =
+ \bs\sigma_s^{\prime\prime}
+ +\phi_s\left(1-\bar B_s^{\mathrm{fr}}\right)p_E\mbf I.
+ \label{eq:phase-cauchy-stress-transform}
+\end{equation}
+Thus \(1-\bar B_s^{\mathrm{fr}}\) is the portion of the common volume change
+carried by the true-solid specific-volume response of phase \(s\).
+
+Summing the phase stress relations gives the aggregate coefficient
+\begin{equation}
+ B^{\mathrm{fr}}
+ =
+ 1-\phi_A\left(1-\bar B_A^{\mathrm{fr}}\right)
+   -\phi_B\left(1-\bar B_B^{\mathrm{fr}}\right).
+ \label{eq:frozen-reaction-aggregate-biot}
+\end{equation}
+With
+\(\mbf P^{\prime\prime}=\mbf P_A^{\prime\prime}+\mbf P_B^{\prime\prime}\),
+the total stress is
+\begin{equation}
+ \mbf P
+ =
+ \mbf P^{\prime\prime}
+ -B^{\mathrm{fr}}p_EJ\mbf F^{-T}.
+ \label{eq:reacting-total-first-piola}
+\end{equation}
+The mixture momentum residual must use \(B^{\mathrm{fr}}\), not either phase
+coefficient.  The volume-fraction weighting in
+\eqref{eq:frozen-reaction-aggregate-biot} is a consequence of summing partial
+stresses measured per unit current mixture volume.
+
+The frozen-reaction controls in
+\eqref{eq:frozen-reaction-phase-biot} are appropriate for finite-rate
+transients: reaction advances between constitutive evaluations, while the
+tangent differentiates the current mechanical response.  A chemically
+equilibrated coefficient would include reaction progress in the local implicit
+state, enforce \(G=0\), and specify whether water is supplied by an open
+reservoir or constrained by a closed inventory.  That coefficient is not
+defined by \eqref{eq:frozen-reaction-phase-biot} and is deferred until its
+control problem has an independent finite-difference oracle.

@@ -1,71 +1,53 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Plastic deformation changes the pore volume of a saturated solid and the
-elastic response of its skeleton.  When the mineral is compressible, it also
-changes how pore pressure contributes to stress.  The Biot coefficient must
-then follow the constitutive state through loading and unloading.  Its value
-enters the stress that drives further plastic flow, so the coefficient and
-plastic state must be evaluated together.  We develop an implicit
-finite-deformation construction of this coupling and verify its constitutive
-and finite-element derivatives.
+Reaction in a water-saturated porous material changes more than the masses of
+its phases.  It changes the allocation of true solid material within the
+common skeleton and may change the intrinsic compressibility of the solids.
+Both effects alter the fraction of pore pressure carried by the skeleton.  The
+quantity multiplying pore pressure in the mixture stress must therefore be
+evaluated at the current reacted state rather than assigned once from an
+initial mineral modulus.
 
-The distinction between mineral volume and mixture volume is central to the
-construction.  Drumheller separates the true deformation of a constituent
-from the distention that describes its occupation of mixture volume
-\citep{drumheller2000}.  Foster and Xu express the finite-deformation Biot
-coefficient through the change of intrinsic solid volume with skeleton volume
-at fixed pore pressure \citep{fosterxu2025}.  Their pressure transformation
-relates the double-prime, fixed-pressure effective stress to the single-prime,
-fixed-density effective stress.  For the constitutive model considered here,
-the latter supplies the work conjugate for plastic deformation.  Consequently,
-evolution of the Biot coefficient affects both the total mixture stress and
-the evaluation of yield and flow.
+The distinction between true material deformation and distension provides the
+required kinematics.  In the reacting-mixture theory of Drumheller, a solid
+phase has a true deformation that changes intrinsic density and a distension
+map that allocates that material within the mixture volume
+\citep{drumheller2000}.  Foster and Xu used the corresponding fixed-pressure
+volume response to derive a nonlinear Biot coefficient for a finite-deformation
+solid--water mixture \citep{fosterxu2025}.  Here we combine those two ideas for
+the smallest reacting system that contains their interaction: a reactant solid
+\(A\), a product solid \(B\), and water \(w\).
 
-The reference coefficient recovers the familiar relation between skeleton and
-mineral bulk moduli \citep{biotwillis1957}.  At a plastically deformed state,
-its value depends on the current elastic response and stored distention.
-Measurements during sandstone compaction provide experimental motivation for
-such state dependence \citep{ingraham2017evolution}.  Those measurements
-identify an elastic unloading coefficient; the effective-stress coefficient
-appropriate to failure is a separate constitutive question.  We therefore
-specify the plastic energy and flow assumptions explicitly and examine their
-consequences without fitting the model to a particular rock.
+The central contribution is an implementation-ready specialization of this
+three-phase problem.  The solid phases share one finite-deformation skeleton,
+but each retains its own true-solid density, distension, and fixed-pressure
+intrinsic-volume tangent.  Reference reactant and product masses evolve under
+a single mass-balanced reaction.  Water conservation closes the pressure
+residual.  A transfer potential fixes the work associated with phase mass
+insertion, and it supplies both the generalized reaction driving force and the
+conversion correction to the Darcy flux.  The phase tangents then combine into
+the aggregate nonlinear Biot coefficient that enters mixture momentum.
 
-The central computational contribution is an implicit mineral-volume tangent
-that remains differentiable through an active plastic update.  Solid mass and
-the mineral EOS define the local intrinsic density and volume fraction.
-Differentiation of these constraints at fixed pressure and current plastic
-state gives the Biot coefficient.  The return mapping updates plastic
-distention, reevaluates the constrained state, and uses the resulting
-coefficient in the driving stress.  The global Newton derivative retains all
-of these current-state dependencies.  Thus the constitutive derivative that
-defines the coefficient and the algorithmic derivative that advances the
-plastic state have distinct, consistent roles.
+The coefficient used in a finite-rate transient calculation must be
+distinguished from a chemically equilibrated response.  We define a
+\emph{frozen-reaction} tangent by holding reacted masses, chemical composition,
+and reaction progress fixed while perturbing the common volume at fixed
+equivalent pressure.  Local mechanical allocation and distension are allowed
+to satisfy their constitutive constraints on that perturbation.  This is the
+tangent supplied to the automatic-differentiation material calculation.  A
+fast-reversible-reaction coefficient requires a separate local system with an
+explicit water-reservoir control and chemical-equilibrium constraint; it is
+not inferred from the frozen-reaction calculation.
 
-This construction connects established developments in constitutive
-linearization and coupled porous-material simulation.  Consistent tangents
-differentiate the discrete material update used by the nonlinear solver
-\citep{simotaylor1985,miehe1996}.  Automatic differentiation supplies coupled
-finite-strain poromechanics Jacobians from residual evaluations
-\citep{sunostien2013}, and MOOSE supports AD-valued local calculations within
-its finite-element assembly \citep{lindsayetal2021ad}.  Large-deformation
-models of gels and porous solids describe the accompanying coupling between
-material deformation and fluid transport \citep{hongetal2008,macminnetal2016},
-while multiscale formulations evolve effective poroelastic properties with
-microstructure \citep{dehghanizilian2021}.  Here the coefficient is calculated
-directly from the constrained mineral state and carried through the local
-plastic solve and outer AD calculation.
-
-We first establish the kinematics and pressure transformation, then specify a
-multiplicative poroplastic model with isochoric true-plastic flow and scalar
-plastic distention.  An implicit exponential return mapping supplies the
-updated state.  Material-point calculations examine history dependence,
-unloading, and feedback at nonzero pressure, with independent checks of mass,
-energy-derived stress, flow, yield, and derivatives.  The elastic specialization
-is then embedded in solid and water mass conservation and momentum balance.
-Spatial pressure and displacement comparisons with the Mandel solution test
-the coupled finite-element formulation \citep{chengdetournay1988}, and a
-finite-deformation continuation resolves the evolving coefficient field.
-This separates the verified active constitutive response from the coupled
-elastic benchmark and from subsequent physical validation.
+The paper is organized as follows.  Section~\ref{sec:minimal-reacting-mixture}
+defines the common-skeleton kinematics, phase masses, and reference balances.
+Section~\ref{sec:transfer-potential-kinetics} fixes the transfer-potential
+gauge and the generalized dissipative kinetic force.  The phase and aggregate
+Biot transformations are derived in
+Section~\ref{sec:reactive-biot-transform}; the solid-reference flux and
+momentum residuals follow in
+Section~\ref{sec:solid-reference-governing-equations}.  We then state the AD
+implementation and verification program, including the retained nonreacting
+Mandel limit.  The final data section defines the permitted scope of a
+Lawal--Kim reaction-state comparison.

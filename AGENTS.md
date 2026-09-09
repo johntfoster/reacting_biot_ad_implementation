@@ -1,224 +1,127 @@
 # AGENTS.md
 
-## Portable agent environment
+## Project identity and scope
 
-- Treat this file as the sole universal entry point for agent work.
-- Resolve every operational path from the repository root. Never record a user
-  home directory, machine-specific checkout, or required sibling-repository
-  path in a tracked file.
-- At the first relevant query, run `tools/agentctl route "<query>"` and use the
-  smallest applicable skill and dependency profile.
-- Keep generated environments, caches, builds, and run output below ignored
-  runtime directories. Commit only source, instructions, tests, reference data,
-  and intentional publication artifacts.
+This repository is the self-contained home of the reacting nonlinear-Biot
+formulation, manuscript, MOOSE application, and verification plan for one
+reactant solid \(A\), one product solid \(B\), and water \(w\).  The two solids
+share a finite-deformation skeleton; water can move relative to it.  The
+repository and application are reacting_biot_ad_implementation and
+ReactingBiotADApp.
+
+The imported single-solid poroplastic, sandstone, and Mandel material is an
+**inherited nonreactive regression baseline**.  Preserve its code, decks,
+curated records, and tests.  Do not present it as the reacting contribution or
+extend it as though it implemented the two-solid model.
+
+This repository owns its tracked source.  It has no cross-repository
+synchronization contract, required sibling checkout, or authoritative external
+MOOSE working tree.  Resolve paths from the repository root and treat source
+theory repositories as read-only evidence.
+
+## Start of work
+
+1. Read VISION.md, TASKS.md, THEORY.md, CODE.md, paper/main.tex,
+   paper/defs.tex, and author_style_profile_2026-07-27.md before modifying the
+   formulation.
+2. Run git status --short before editing and preserve unrelated changes.
+3. Route substantive work with tools/agentctl route "<task>"; canonical skills
+   live in agent_environment/skills/.
+4. Use the source hierarchy below.  Do not edit source repositories or depend
+   on their dirty working trees.
+
+## Theory source hierarchy
+
+1. THEORY.md and the equations rooted at paper/main.tex define this
+   repository's executable specialization.
+2. The companion multicomponent_reactive_flow manuscript controls signed mass
+   production, the transfer-potential gauge, generalized kinetic force,
+   conversion-corrected Darcy flux, momentum insertion, and the phase-to-
+   aggregate Biot reduction.  Cite companion source paths and line ranges,
+   never local checkout paths.
+3. The companion reactive_biot_coefficient_theory manuscript may be used for
+   the compatible common-skeleton fixed-pressure stress/tangent recast.  Do
+   not import reactive_biot_coefficient_v2, whose true-solid and stress
+   conventions are not adopted here.
+4. The imported nonlinear-Biot AD app is the one-solid/nonreacting regression
+   baseline; it is not the mechanism authority for reaction.
+
+## Governing commitments
+
+- The Phase 1 primary fields are \(\mbf u\), \(p_E\), \(M_A\), \(M_B\), and
+  \(\tau\).  Derived closures include water storage, phase fractions,
+  true-solid densities, distensions, phase tangents, aggregate \(B\), reaction
+  rate, flux, and stresses.
+- Use one signed mass-progress mechanism with
+  \(\nu_A+\nu_B+\nu_w=0\).  Every source, flux, and diagnostic must use that
+  same stoichiometric convention.  Total mass is a redundant diagnostic, not
+  a substitute for the three phase balances.
+- Each solid obeys \(\mbf F=\mbf A_s\bar{\mbf F}_s\),
+  \(J=a_s\bar J_s\), \(\bar J_s\bar\rho_s=\bar\rho_{s0}\), and
+  \(a_s\phi_s\bar\rho_{s0}=M_s\).  Distensions and phase fractions are
+  constitutive outputs used by residuals, not AuxVariable-only postprocessing.
+- Choose an always-active solid reference for the transfer-potential gauge.
+  The first executable model takes \(B\) as reference, requires a nonzero
+  product seed, and uses \(D_S\tau/Dt=|\mbf v_S|^2/2\).  Recover other phase
+  transfer work algebraically.  A phase-disappearance active-set formulation is
+  a later extension.
+- Form kinetics from generalized transfer work \(G\), not raw affinity when
+  phase mass transfers, and require \(rG\ge0\).
+- Use the full neutral/isothermal reaction-corrected Darcy force: body/inertia,
+  equivalent-pressure gradient, conversion insertion
+  \(\nu_wr(\nabla_X\tau-\mbf F^T\mbf v_S)\), and conversion-corrected
+  resistance.  A pressure-gradient-only flux is only the \(r=0\) limit.
+- Momentum uses \(\mbf P=\mbf P^{\prime\prime}-Bp_EJ\mbf F^{-T}\) plus the
+  reaction-momentum insertion.  Do not move that force through an auxiliary
+  variable.
+- The first coefficient is a **frozen-reaction** tangent: fix reacted masses,
+  chemical composition/progress, and declared chemical history while allowing
+  permitted local mechanical allocation/distension equilibrium.  A chemically
+  equilibrated coefficient is a separate constrained reservoir problem.
+
+## Manuscript rules
+
+- paper/main.tex is the canonical root and paper/defs.tex holds macros.  Every
+  agent-introduced display is numbered and descriptively labeled.
+- Keep single-prime and double-prime stresses distinct.  Report both
+  \(\bar B_s^{\mathrm{fr}}\) and
+  \(B^{\mathrm{fr}}=1-\sum_{s=A,B}\phi_s(1-\bar B_s^{\mathrm{fr}})\).  Never
+  use one phase coefficient in mixture momentum.
+- Write for continuum-mechanics readers: physical purpose, equation, local
+  definitions, immediate consequence, and limiting interpretation.  Do not
+  discuss drafting history in the manuscript.
+- Lawal--Kim treatment states are pressure-dependent endpoint comparisons.  Do
+  not identify treatment duration with a measured reaction extent or fit a
+  kinetic law from it.
+- After manuscript-source changes, use the latex-workshop-recompile workflow
+  from the repository root.  Generated output remains in paper/build/.
+
+## MOOSE implementation and validation
+
+- Map every new material, kernel, closure, approximation, and test to
+  validation/equation_to_moose_map.yml before code.  Kernels consume AD
+  materials; materials own phase state, thermodynamics, and local tangents.
+- Begin with Q2 displacement and continuous Q1 scalar fields.  Add
+  stabilization only after a documented convergence failure and a theory/map
+  update.
+- Verify in order: material point, sealed 0-D, 1-D MMS, reaction-off Mandel
+  regression, then drained/undrained finite-deformation cases.  Keep
+  implementation verification, numerical convergence, and physical comparison
+  separate.  Do not weaken tests to obtain a pass.
+- Before building or testing, read
+  agent_environment/skills/setup-moose-conda/SKILL.md and run its nonmutating
+  status diagnostic.
 
 ## Commit messages as process logs
 
-- Every commit carries the full development narrative, not just a one-line
-  summary. The one-line header remains a concise summary; the commit body
-  records how the repository moved from the previous commit to this one.
-- Before committing, synthesize **every session chat used to develop the
-  change since the previous commit** (GitHub Copilot, Codex, OpenClaw, or any
-  other agent harness, on any machine). Use commit and message timestamps to
-  select the window, and prefer sessions whose repository path or working
-  directory matches this repository.
-- Use these six body sections, in this order, with substantive content beneath
-  every heading:
-  1. `Summary`
-  2. `What changed & why`
-  3. `Alternatives considered`
-  4. `Dead ends & backtracks`
-  5. `Open questions`
-  6. `Next steps`
-- If a commit window has no recoverable session trace, say so explicitly
-  instead of fabricating a narrative. Use the diff and verification record for
-  the factual change summary, and identify which historical reasoning is
-  unavailable.
-- Sanitize the body. Never include credentials, personal information, or
-  private conversation content. Record decisions and technical reasoning, not
-  a transcript.
-- Draft the body from the session history before writing the header so both
-  describe the same change. The `commit-msg` hook validates structure and
-  nonempty sections; it does not synthesize or invent the history.
-- Install the tracked hooks after every fresh clone or worktree with
-  `tools/agentctl hooks install`.
-
-## Agent skill registration
-
-- The canonical skills live in `agent_environment/skills/<name>/SKILL.md` and
-  are the single source of truth. Each harness discovery directory holds
-  one-way relative symlinks back to that source, so registered skills never
-  drift from the canonical files.
-- `agent_environment/dependencies.json` maps every harness to its discovery
-  directory: copilot -> `.github/skills`, codex -> `.codex/skills`, claude ->
-  `.claude/skills`, opencode -> `.opencode/skills`.
-- Register every canonical skill for a harness before relying on it there, and
-  re-register when switching harnesses (for example between Copilot and Codex)
-  or after a fresh checkout, because symlinks are not preserved by clone or
-  archive. From the repository root:
-
-  ```sh
-  # DIR is the harness discovery directory, for example:
-  #   .github/skills  (Copilot)   .codex/skills  (Codex)
-  DIR=.github/skills
-  mkdir -p "$DIR"
-  for skill in agent_environment/skills/*/; do
-    name="$(basename "$skill")"
-    ln -sfn "../../agent_environment/skills/$name" "$DIR/$name"
-  done
-  ```
-
-- `ln -sfn` is idempotent and keeps the link one-way to the canonical source.
-  Do not copy skill content into a discovery directory and never make a harness
-  directory canonical.
-- After first registration, reload the harness (for Copilot, reload the VS Code
-  window) so discovery observes the links.
-
-## Project scope
-
-- Read `VISION.md` at the start of repository work.
-- This repository owns the nonlinear-Biot manuscript, its figures, references,
-  validation records, manuscript tools, and agent skills.
-- The shared nonlinear-Biot MOOSE files are synchronized with the authoritative
-  general simulator repository. The manuscript and paper-specific workflow are
-  not downstream mirrors.
-- Classify work as manuscript, MOOSE implementation, validation, publication,
-  or cross-track work. State the immediate owner when a request crosses tracks.
-
-## Manuscript source of truth
-
-- Treat `paper/main.tex` as the canonical root and `paper/defs.tex` as its macro
-  file. Interpret `paper/sections/*.tex` only through that root.
-- Read `paper/main.tex` and `paper/defs.tex` before interpreting equations,
-  notation, labels, citations, or section-local prose.
-- Read `author_style_profile_2026-07-27.md` before editing prose, captions,
-  tables, documentation, or workflow instructions.
-- Prefer exact source evidence over memory, PDFs, generated files, or notes.
-  Cite manuscript findings as `file:line`.
-- If the user cites a rendered equation number, resolve it through
-  `paper/build/main.aux`; rebuild first when the auxiliary data are stale.
-- Verify external-paper equation and citation claims against the source PDF.
-  Store PDFs in `references/pdfs/`, notes in `references/notes/`, and generated
-  retrieval state in `.agent-runtime/research/`.
-
-## Manuscript editing rules
-
-- Preserve TeX semantics, macro context, math mode, environment nesting,
-  labels, references, citations, and local definitions.
-- Number and descriptively label every displayed equation introduced by an
-  agent. Keep displays grammatical and punctuated.
-- Use `align` for multi-step equalities. Do not write several equality steps on
-  one numbered line.
-- Do not put multi-line aligned subenvironments inside one visible delimiter.
-  Continue delimiters across `align` rows with matching invisible delimiters.
-- Use automatic delimiter sizing; do not introduce manual `\big`, `\Big`, or
-  related sizing commands.
-- Do not introduce helper variables or shorthand unless the user approves the
-  new notation or it is essential to the requested result.
-- Treat text between `% AGENT-LOCK-BEGIN` and `% AGENT-LOCK-END` as protected
-  unless the user explicitly names it as an edit target.
-- Write for readers versed in continuum mechanics and poromechanics. State the
-  physical purpose, equation, local definitions, consequence, and limiting
-  interpretation in that order when practical.
-- State contributions positively. Remove drafting-history language and
-  rhetorical claims based on what another formulation lacks.
-- Render every bibliography DOI as a clickable link to
-  `https://dx.doi.org/<doi>` in the compiled PDF (see the `\doi` macro in
-  `paper/defs.tex`). Never emit a plain-text, non-hyperlinked DOI.
-- A plotted quantity, figure set, or figure filename is consumed in three
-  places at once: the generating script under `scripts/`, the manuscript
-  figures under `figures/` and `paper/`, and the website under `docs/`.
-  Change all three together in one coordinated edit; never update only the
-  script or only the figure.
-
-## Manuscript build
-
-- After every manuscript-source edit, use the `latex-workshop-recompile` skill
-  and build from the repository root:
-
-  ```sh
-  latexmk -lualatex -interaction=nonstopmode -halt-on-error \
-    -outdir=paper/build paper/main.tex
-  ```
-
-- Inspect warnings and visually inspect affected pages, especially displays
-  near page boundaries.
-- Keep all generated LaTeX output in `paper/build/`. Never commit auxiliary
-  files or generated PDFs from that directory.
-
-## Shared MOOSE source contract
-
-- `moose/sync_manifest.json` lists every MOOSE source, header, Mandel deck,
-  verification driver, and framework patch shared with the authoritative
-  simulator repository. `moose/sync_state.json` records their common hashes.
-- Before editing a shared file, run:
-
-  ```sh
-  tools/sync_biot_moose.py check
-  ```
-
-- Agentic work may edit a shared MOOSE file in this repository. Before
-  reporting the edit complete, run:
-
-  ```sh
-  tools/sync_biot_moose.py push
-  ```
-
-  The push fails if the master copy changed from the recorded base. Resolve
-  that conflict explicitly; never overwrite either side silently.
-- After changing shared files in the master repository, refresh this repository
-  with `tools/sync_biot_moose.py pull`.
-- The local master location is supplied with `--master`, the
-  `BIOT_MOOSE_MASTER_ROOT` environment variable, or the ignored
-  `.agent-runtime/master_repository` pointer written by a successful pull.
-  A public clone remains reproducible without that checkout; synchronization
-  requires access to both repositories.
-- External contributions made without the master checkout remain Biot-side
-  patches until they are imported, tested, and re-exported through the master.
-
-## MOOSE implementation
-
-- Before building or running `moose_app/`, use
-  `agent_environment/skills/setup-moose-conda/SKILL.md`. Run its non-mutating
-  diagnostic before setup, build, or test operations.
-- The formulation uses Q2 displacement, continuous Q1 water pressure, and the
-  solved solid intrinsic-density and volume-fraction states. The Mandel problem
-  has no pressure enrichment, reconstructed EG pressure material, EG facet
-  operator, or pressure stabilization.
-- Solve solid mass conservation and the mineral EOS as residual equations.
-  Compute the fixed-pressure implicit state tangent in
-  `ADConstrainedSkeletonBiotMaterial` while preserving its outer MOOSE AD
-  dependence.
-- Keep kernels as weak-form residual objects that consume AD material
-  properties. Keep constitutive constraints, tensor kinematics, and implicit
-  tangents in materials.
-- Map every MOOSE object and validation test to the equations and assumptions in
-  `validation/equation_to_moose_map.yml` and
-  `validation/theory_traceability.yml`.
-- Never weaken, skip, or redefine a verification test to obtain a pass.
-- Preserve unrelated dirty-worktree changes in both repositories.
-
-## Validation
-
-- Keep implementation verification, analytical Mandel comparison, numerical
-  convergence, finite-deformation discrimination, and physical validation
-  explicitly separated.
-- The required implementation checks are the local implicit-tangent analytical
-  and centered-difference comparisons, the PETSc Jacobian comparison, solid
-  mass and mineral-EOS residuals, and pressure/displacement comparison with the
-  analytical Mandel solution.
-- Water pressure and displacement comparisons are spatial profiles at several
-  times. Biot-coefficient and density contour figures use two-dimensional
-  spatial snapshots.
-- Source inputs, analytical reference data, generated run output, curated
-  results, and publication figures are distinct artifact classes.
-
-## Repository checks
-
-- Check `git status --short` before editing and preserve unrelated work.
-- Use repository-relative paths in instructions, scripts, manifests, and
-  configuration.
-- Run `tools/agentctl check --profile manuscript` for manuscript tooling and
-  `tools/sync_biot_moose.py check` for shared-source integrity.
-- For source edits, run the smallest focused test first, then broader validation
-  in proportion to risk.
+- Every ordinary commit has a concise header and a substantive body synthesized
+  from all development chats used since the preceding commit, across Codex,
+  Copilot, OpenClaw, and machines.  Record decisions and evidence, not raw
+  transcripts, credentials, or personal data.
+- The body headings must be Summary, What changed & why, Alternatives
+  considered, Dead ends & backtracks, Open questions, and Next steps, in that
+  order with nonempty content.  If a chat window is unavailable, state that
+  explicitly and use the diff/verification record.
+- Install tracked hooks in a fresh clone or worktree with tools/agentctl hooks
+  install.  The hooks validate structure; they do not synthesize distributed
+  chat histories.
