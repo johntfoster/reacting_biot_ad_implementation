@@ -14,7 +14,7 @@ The sweep therefore isolates the feedback of the inelastic correction into the
 plastic response at nonzero pore pressure.
 
 Run inside the moose conda environment:
-  agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- \
+  .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- \
       python3 scripts/sweep_poroplastic_b_feedback.py
 """
 

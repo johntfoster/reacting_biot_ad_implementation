@@ -1,5 +1,17 @@
 # AGENTS.md
 
+## Shared workflow dependency
+
+- This paper repository is the primary context. Read
+  `.agent/shared/AGENTS.shared.md`; all model-authority, theory, implementation,
+  and validation rules below override shared workflow defaults.
+- The reusable core is pinned as the `.agent/shared` Git submodule. Route work
+  with `tools/agentctl route "<task>"`; shared skills are canonical under
+  `.agent/shared/skills/`, and project-specific skills belong under
+  `agent_local/skills/`.
+- Do not inspect sibling paper repositories unless John explicitly requests it
+  or `research-dependencies.yml` declares the exact pinned source needed.
+
 ## Project identity and scope
 
 This repository is the self-contained home of the reacting nonlinear-Biot
@@ -25,8 +37,8 @@ theory repositories as read-only evidence.
    paper/defs.tex, and author_style_profile_2026-07-27.md before modifying the
    formulation.
 2. Run git status --short before editing and preserve unrelated changes.
-3. Route substantive work with tools/agentctl route "<task>"; canonical skills
-   live in agent_environment/skills/.
+3. Route substantive work with tools/agentctl route "<task>"; canonical shared
+   skills live in `.agent/shared/skills/`.
 4. Use the source hierarchy below.  Do not edit source repositories or depend
    on their dirty working trees.
 
@@ -112,7 +124,7 @@ theory repositories as read-only evidence.
   implementation verification, numerical convergence, and physical comparison
   separate.  Do not weaken tests to obtain a pass.
 - Before building or testing, read
-  agent_environment/skills/setup-moose-conda/SKILL.md and run its nonmutating
+  `.agent/shared/skills/setup-moose-conda/SKILL.md` and run its nonmutating
   status diagnostic.
 
 ## Commit messages as process logs

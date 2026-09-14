@@ -1,0 +1,18 @@
+version: 1
+primary_context: this_repository
+dependencies:
+  - name: multicomponent-reactive-flow
+    repository: git@github.com:johntfoster/Compositional.git
+    commit: f72c4ca86dfad2e27f65c4a6638ba3f226c8c6f3
+    relationship: governing-theory-source
+    scope: signed production, transfer potential, kinetics, Darcy force, momentum insertion
+  - name: reactive-biot-coefficient-theory
+    repository: git@github.com:johntfoster/reactive_biot_coefficient_theory.git
+    commit: 24811f171b7143f2205e82f5fed74ebf88935dba
+    relationship: compatible-theory-recast
+    scope: common-skeleton fixed-pressure stress and tangent
+  - name: nonlinear-biot-ad
+    repository: git@github.com:johntfoster/nonlinear_biot_ad_implementation.git
+    commit: 189eeba13fa33c3887841e1d13077bd295b80442
+    relationship: imported-nonreactive-regression-baseline
+    scope: Mandel and one-solid AD implementation

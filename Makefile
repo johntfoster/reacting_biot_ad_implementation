@@ -1,7 +1,7 @@
 PYTHON ?= python3
 LATEXMK ?= latexmk
 JOBS ?= 4
-MOOSE_ENV := agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh
+MOOSE_ENV := .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh
 
 .PHONY: build test reacting mandel plastic figures baseline-figures paper provenance validate reproduce
 

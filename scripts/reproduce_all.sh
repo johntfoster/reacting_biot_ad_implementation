@@ -3,7 +3,7 @@
 set -euo pipefail
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "${repo_root}"
-env_script="agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh"
+env_script=".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh"
 "${env_script}" status
 make test
 make reacting
