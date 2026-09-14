@@ -1,0 +1,112 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml validation/reactive_state_biot_report.md'
+  issues = ''
+
+  [reacting_phase_state_identities]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_state_material.py --mode identities'
+    max_time = 900
+    requirement = 'The two-solid reacting phase-state material shall satisfy, at uniform material states spanning virgin-seed, compressed, reacted, and swollen conditions, the mass/allocation identities a_s phi_s rho_s0 = M_s and M_s = J phi_s rho_bar_s, the saturation identity phi_w = 1 - phi_A - phi_B with positive phase fractions and distensions, the water storage M_w = J phi_w rho_w(p_E), the reacted-mass accumulation C_s = M_s - phi_s0 rho_s0, machine-zero local residual diagnostics, and the aggregate rollup B = 1 - sum_s phi_s (1 - Bbar_s).'
+  []
+
+  [reacting_phase_saturation_and_positivity]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_state_material.py --mode saturation'
+    max_time = 600
+    requirement = 'The reacting phase state shall remain admissible (positive reactant and product volume fractions, positive water fraction, admissibility flag equal to one) at near-saturated states with phi_w above zero, and invalid states shall be rejected by the documented phase guards.'
+  []
+
+  [reacting_negative_mass_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'M_A_value=-5'
+    expect_err = 'negative reference mass'
+    max_time = 120
+    requirement = 'A negative reference reactant mass M_A shall be rejected by the phase-state guard with an explicit error rather than producing a nonphysical phase state.'
+  []
+
+  [reacting_phase_disappearance_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'M_B_value=0'
+    expect_err = 'nonpositive'
+    max_time = 120
+    requirement = 'A product phase declared active through its reference volume fraction but carrying zero mass (vanishing phi_B) shall be rejected by the seed/disappearance guard, because phase disappearance requires a separately verified active-set or regularization policy and is not part of the first executable closure.'
+  []
+
+  [reacting_oversaturation_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'M_A_value=2900'
+    expect_err = 'oversaturate'
+    max_time = 120
+    requirement = 'A reacted state whose solid phases would occupy more than the mixture volume (phi_w < 0) shall be rejected by the saturation guard of the packing closure.'
+  []
+
+  [reacting_inactive_phase_mass_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'product_phi0=0 M_B_value=160'
+    expect_err = 'declared inactive'
+    max_time = 120
+    requirement = 'A product phase declared inactive (phi_B0 = 0) that nevertheless carries reference mass shall be rejected by the phase-state guard, since phase appearance is not modeled in the first executable closure.'
+  []
+
+  [reacting_nonadmissible_biot_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'reactant_Ksk=4e9'
+    expect_err = 'outside the admissible range'
+    max_time = 120
+    requirement = 'A constitutive parameter set whose reactant frozen-reaction coefficient Bbar_s = d ln a_s/d ln J falls outside the admissible range [0, 1] (the aggregate remains admissible here) shall be rejected with a hard error by the tangent material phase guard, with guidance on the parameter ratio K_sk,s <= K_s phi_s0 J/(1 - ln J).'
+  []
+
+  [reacting_prior_inadmissible_set_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'reactant_K=2.5e9 reactant_Ksk=1e9 product_K=1.8e10 product_Ksk=8e8'
+    expect_err = 'outside the admissible range'
+    max_time = 120
+    requirement = 'The originally committed nominal parameter set (reactant K_sk,A/(phi_A0 K_A) = 0.8889, product K_sk,B/(phi_B0 K_B) = 0.8889, giving Bbar_A = Bbar_B ~= -0.196 at the compressed state) shall be rejected by the phase Biot admissibility guard: Bbar_s outside [0, 1] means the true-solid specific volume absorbs more than the entire common volumetric perturbation and is not a physical split.'
+  []
+
+  [reacting_aggregate_biot_guard]
+    type = RunException
+    input = reacting_state_material_point.i
+    cli_args = 'reactant_Ksk=2.5e10'
+    expect_err = 'aggregate frozen-reaction Biot coefficient'
+    max_time = 120
+    requirement = 'A constitutive set whose rollup B = 1 - sum_s phi_s (1 - Bbar_s) drops below zero shall be rejected by the aggregate Biot admissibility guard, which is checked before the phase guards so the rollup inconsistency is reported first; the aggregate bound is a corollary of the phase bounds plus phi_w >= 0 and is enforced defensively.'
+  []
+
+  [reacting_phase_tangent_centered_difference]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_state_material.py --mode tangent'
+    max_time = 1800
+    requirement = 'Each frozen-reaction phase coefficient Bbar_s = 1 - a_s dJbar_s/dJ and the aggregate B = 1 - sum_s phi_s (1 - Bbar_s) shall agree with the analytic tangent of the closed-form local solve and with centered differences of independent re-solves at J +/- h under identical frozen controls (p_E, M_A, M_B, isochoric Fhat), with the difference converging at the expected second-order rate as h is reduced.'
+  []
+
+  [reacting_phase_incompressible_limit]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_state_material.py --mode incompressible'
+    max_time = 600
+    requirement = 'As both intrinsic bulk moduli grow toward the incompressible limit, each phase coefficient Bbar_s and the aggregate B shall approach one monotonically with the intrinsic-compressibility scale, recovering the incompressible-skeleton limit B -> 1.'
+  []
+
+  [reacting_single_solid_reaction_off_regression]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_single_solid_regression.py'
+    max_time = 900
+    requirement = 'With the product phase inactive and reactant data matched to the inherited nonreacting elastic mineral path, the reacting aggregate frozen coefficient shall reproduce, at every tested state, the inherited ADConstrainedSkeletonBiotMaterial production coefficient and the elastic closed-form oracle exactly, recovering the pure single-solid reaction-off limit of the two-solid closure.'
+  []
+
+  [reacting_outer_ad_jacobian]
+    type = PetscJacobianTester
+    input = reacting_momentum_jacobian.i
+    run_sim = true
+    ratio_tol = 1e-7
+    difference_tol = 1e-5
+    max_time = 300
+    requirement = 'The solid momentum residual assembled from the aggregate frozen-reaction coefficient (which depends on J, p_E, M_A, and M_B through the inner implicit tangent) shall preserve the outer automatic-differentiation Jacobian with respect to every primary field, comparing to the PETSc finite-difference Jacobian within the declared tolerances.'
+  []
+[]

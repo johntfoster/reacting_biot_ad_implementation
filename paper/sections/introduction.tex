@@ -1,61 +1,51 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Reaction in a water-saturated porous material changes more than the masses of
-its phases.  It changes the allocation of true solid material within the
-common skeleton and may change the intrinsic compressibility of the solids.
-Both effects alter the fraction of pore pressure carried by the skeleton.  The
-quantity multiplying pore pressure in the mixture stress must therefore be
-evaluated at the current reacted state rather than assigned once from an
-initial mineral modulus.
+A reaction that replaces one solid by another changes how pore pressure loads
+a porous skeleton. The amount of each solid changes, and the two solids can
+accommodate a common volume increment differently. The Biot coefficient must
+therefore be calculated from the reacted state together with the deformation
+and pressure controls of the mechanical measurement. This question matters
+when fluid is consumed or produced: reaction changes both the fluid inventory
+and the stress response to the resulting pressure.
 
-The distinction between true material deformation and distension provides the
-required kinematics.  In the reacting-mixture theory of Drumheller, a solid
-phase has a true deformation that changes intrinsic density and a distension
-map that allocates that material within the mixture volume
-\citep{drumheller2000}.  Foster and Xu used the corresponding fixed-pressure
-volume response to derive a nonlinear Biot coefficient for a finite-deformation
-solid--water mixture \citep{fosterxu2025}.  Here we combine those two ideas for
-the smallest reacting system that contains their interaction: a reactant solid
-\(A\), a product solid \(B\), and water \(w\).
+Drumheller's theory of reacting immiscible mixtures separates true-solid
+deformation from distension and includes the energy and momentum carried by
+transferred mass \citep{drumheller2000}. Foster and Xu derive the nonlinear
+Biot coefficient from a fixed-pressure true-solid volume response at finite
+deformation \citep{fosterxu2025}. The companion multicomponent theory gives
+the corresponding phase coefficients and their volume-fraction-weighted
+aggregate for a common solid skeleton \citep{foster2026multicomponent}.
+We use that notation and specialize those equations to reactant solid \(A\),
+product solid \(B\), and a fluid \(f\).
 
-The central contribution is an implementation-ready specialization of this
-three-phase problem.  The solid phases share one finite-deformation skeleton,
-but each retains its own true-solid density, distension, and fixed-pressure
-intrinsic-volume tangent.  Reference reactant and product masses evolve under
-a single mass-balanced reaction.  Water conservation closes the pressure
-residual.  A transfer potential fixes the work associated with phase mass
-insertion, and it supplies both the generalized reaction driving force and the
-conversion correction to the Darcy flux.  The phase tangents then combine into
-the aggregate nonlinear Biot coefficient that enters mixture momentum.
+We develop and verify a constitutive calculation of both phase coefficients
+and the aggregate during reaction. Its central result is the separation of
+two contributions: changes in phase volume fractions and changes in the
+fixed-pressure phase tangents. An explicit common energy determines the true
+volumes, stresses, chemical potentials, and fluid storage. At fixed reacted
+masses, the aggregate coefficient equals both the pore-volume derivative with
+respect to skeleton volume and the negative pressure derivative of mean total
+stress. These identities provide independent verification procedures for the
+coefficient itself.
 
-The specialization selects the two solid allocations from a common packing
-potential at fixed equivalent pressure.  This is an explicit constitutive
-choice for the (A+B+w) model.  It couples the two allocation variables,
-supplies a local curvature test for mechanical stability, and leaves the
-chemical state fixed while the finite-rate tangent is evaluated.
+We first compare controlled reacted states at fixed pressure and volume.
+The computed phase and aggregate curves are checked against independent
+true-volume solves, pressure perturbations of total stress, and an analytic
+uncoupled limit. We then embed the same material in a finite-rate MOOSE
+calculation \citep{lindsayetal2021ad}. Generalized transfer work drives
+reaction, while conversion enters Darcy resistance, relative-flow forcing,
+and mixture momentum. Sealed reaction and a manufactured moving-skeleton
+solution verify phase conservation and numerical convergence. Drained and
+sealed finite-compression cases show how the coefficient evolves when
+pressure and reaction are allowed to interact. The inherited Mandel problem
+provides a separate nonreacting regression.
 
-The coefficient used in a finite-rate transient calculation must be
-distinguished from a chemically equilibrated response.  We define a
-\emph{frozen-reaction} tangent by holding reacted masses, chemical composition,
-and reaction progress fixed while perturbing the common volume at fixed
-equivalent pressure.  Local mechanical allocation and distension are allowed
-to satisfy their constitutive constraints on that perturbation.  This is the
-tangent required of the planned automatic-differentiation material calculation.  A
-fast-reversible-reaction coefficient requires a separate local system with an
-explicit water-reservoir control and chemical-equilibrium constraint; it is
-not inferred from the frozen-reaction calculation.
-
-The paper is organized as follows.  Section~\ref{sec:minimal-reacting-mixture}
-defines the common-skeleton kinematics, phase masses, and reference balances.
-Section~\ref{sec:coupled-allocation-closure} specifies the coupled allocation
-potential and its admissibility conditions.
-Section~\ref{sec:transfer-potential-kinetics} fixes the transfer-potential
-gauge and the generalized dissipative kinetic force.  The phase and aggregate
-Biot transformations are derived in
-Section~\ref{sec:reactive-biot-transform}; the solid-reference flux and
-momentum residuals follow in
-Section~\ref{sec:solid-reference-governing-equations}.  We then state the AD
-implementation and verification program, including the retained nonreacting
-Mandel limit.  The final data section defines the permitted scope of a
-Lawal--Kim reaction-state comparison.
+The first coefficient is measured with reaction frozen during each mechanical
+perturbation, although the reacted state changes between measurements. A
+chemically equilibrated coefficient requires additional reservoir and
+inventory constraints. The Lawal--Kim treatment measurements
+\citep{lawalkim2026} provide pressure-dependent endpoint comparisons and
+motivate matching drained and unjacketed loading controls. The numerical
+parameters used here define verification cases; mineral-specific prediction
+requires a separately constrained constitutive calibration.

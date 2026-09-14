@@ -3,56 +3,56 @@
 
 Mass inserted into a phase carries both energy and momentum.  We retain the
 Bedford--Drumheller transfer potential \(\tau\) to represent that transfer
-work.  It is distinct from the equivalent pressure \(p_E\): \(p_E\) is
-conjugate to intrinsic solid volume, whereas \(\tau\) is the kinematic
+work. The equivalent pressure \(\bar p_E\) controls stationary pore volume,
+whereas \(\tau\) is the kinematic
 potential associated with material insertion.  Its gradient has dimensions of
 velocity.
 
-Let \(\psi_\xi\), \(\widehat\mu_\xi\), and \(\ell_\xi\) denote the specific
+Let \(\psi_\xi\), \(\hat\mu_\xi\), and \(L_\xi\) denote the specific
 Helmholtz energy, neutral chemical potential, and specific transfer-work
-potential of phase \(\xi\in\{A,B,w\}\), respectively.  We select the product
+potential of phase \(\xi\in\{A,B,f\}\), respectively.  We select the product
 solid \(B\) as the transfer reference.  A positive initial product seed keeps
-that reference phase active in the Phase~1 model.  The normalization and
+that reference phase active in the saturated reacting model.  The normalization and
 recovery are
 \begin{align}
- \frac{D_S\tau}{Dt}
- &=\frac{1}{2}\mbf v_S\mathbin{\cdot}\mbf v_S,
+ \frac{D_{\mc S}\tau}{Dt}
+ &=\frac{1}{2}\mbf v_{\mc S}\mathbin{\cdot}\mbf v_{\mc S},
  \label{eq:transfer-potential-gauge}\\
- \ell_\xi
- &=\widehat\mu_\xi-\psi_\xi
+ L_\xi
+ &=\hat\mu_\xi-\psi_\xi
  +\frac{D_\xi\tau}{Dt}
  -\frac{1}{2}\mbf v_\xi\mathbin{\cdot}\mbf v_\xi.
  \label{eq:transfer-work-recovery}
 \end{align}
 The operator \(D_\xi/Dt\) follows phase \(\xi\).  The solids follow the
-skeleton, so \(D_A/Dt=D_B/Dt=D_S/Dt\).  Water velocity is reconstructed from
-its current relative mass flux \(\mbf w_w\) as
+skeleton, so \(D_A/Dt=D_B/Dt=D_{\mc S}/Dt\).  Fluid velocity is reconstructed from
+its current relative mass flux \(\mbf w_f\) as
 \begin{equation}
- \mbf v_w=\mbf v_S+\frac{\mbf w_w}{\rho_w},
+ \mbf v_f=\mbf v_{\mc S}+\frac{\mbf w_f}{\rho_f},
  \qquad
- \rho_w=\phi_w\bar\rho_w.
+ \rho_f=\phi_f\bar\rho_f.
  \label{eq:water-velocity-from-relative-flux}
 \end{equation}
-Consequently, the water transfer-work recovery includes its relative motion:
+Consequently, the fluid transfer-work recovery includes its relative motion:
 \begin{equation}
- \frac{D_w\tau}{Dt}
+ \frac{D_f\tau}{Dt}
  =
- \frac{D_S\tau}{Dt}
- +\left(\mbf v_w-\mbf v_S\right)\mathbin{\cdot}\nabla_{\mbf x}\tau.
+ \frac{D_{\mc S}\tau}{Dt}
+ +\left(\mbf v_f-\mbf v_{\mc S}\right)\mathbin{\cdot}\nabla_{\mbf x}\tau.
  \label{eq:water-transfer-potential-rate}
 \end{equation}
-The initial gauge is \(\tau(\mbf X,0)=0\).  Equations
+The physical boundary-value cases take \(\tau(\mbf X,0)=0\); manufactured
+solutions prescribe a known nonuniform initial gauge. Equations
 \eqref{eq:transfer-potential-gauge}--\eqref{eq:water-transfer-potential-rate}
-are the minimal field/recovery reduction of the generalized transfer-potential
-construction; they replace the older closure that evolved \(\tau\) from one
-reactant free energy.
+are the field/recovery reduction of the generalized transfer-potential
+construction in the companion theory \citep{foster2026multicomponent}.
 
 The conversion force must include transfer work whenever reaction moves net
 mass between phases.  Define the isothermal generalized force by
 \begin{equation}
  G
- =-\sum_{\xi\in\{A,B,w\}}\nu_\xi
- \left(\psi_\xi+\ell_\xi\right).
+ =-\sum_{\xi\in\{A,B,f\}}\nu_\xi
+ \left(\psi_\xi+L_\xi\right).
  \label{eq:generalized-reaction-force}
 \end{equation}
 The constitutive kinetic law
@@ -74,7 +74,7 @@ state, provided the resulting law remains dissipative.
 For comparison, the usual chemical affinity is
 \begin{equation}
  \mathcal A
- =-\sum_{\xi\in\{A,B,w\}}\nu_\xi\widehat\mu_\xi.
+ =-\sum_{\xi\in\{A,B,f\}}\nu_\xi\hat\mu_\xi.
  \label{eq:raw-chemical-affinity}
 \end{equation}
 Substitution of \eqref{eq:transfer-work-recovery} into
@@ -83,15 +83,14 @@ Substitution of \eqref{eq:transfer-work-recovery} into
  G
  =
  \mathcal A
- -\sum_{\xi\in\{A,B,w\}}\nu_\xi
+ -\sum_{\xi\in\{A,B,f\}}\nu_\xi
  \left(
  \frac{D_\xi\tau}{Dt}
  -\frac{1}{2}\mbf v_\xi\mathbin{\cdot}\mbf v_\xi
  \right).
  \label{eq:generalized-affinity-relation}
 \end{equation}
-The second term vanishes for the restricted phasewise-mass-conserving
-equilibrium limit, but it remains active for the pore-filling reaction in
-\eqref{eq:reacting-mass-stoichiometry}.  Therefore \(G=0\), rather than
-\(\mathcal A=0\), is the reversible condition used by the Phase~1 kinetic
-closure.
+The velocity correction vanishes when fluid moves with the skeleton. Relative
+fluid motion generally changes the force. Consequently the reversible
+condition for the stated kinetic law is \(G=0\); raw affinity alone does not
+include the transfer work of moving fluid.

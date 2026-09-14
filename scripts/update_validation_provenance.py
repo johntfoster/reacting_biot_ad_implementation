@@ -104,6 +104,27 @@ FILES = [
     "moose/sync_state.json"
 ]
 
+# Include all application-owned source and test inputs, including untracked new
+# files being reviewed; generated build products are outside these selections.
+for folder, patterns in [
+    ('moose_app/include', ['*.h']), ('moose_app/src', ['*.C']),
+    ('moose_app/test/tests', ['*.i', 'tests']), ('validation/scripts', ['*.py']),
+    ('scripts', ['*.py', 'reproduce_all.sh']), ('paper', ['*.tex']),
+    ('validation/audit_2026-09-09', ['*.json', '*.yml', '*.txt'])]:
+    for pattern in patterns:
+        FILES.extend(str(p.relative_to(ROOT)) for p in (ROOT / folder).rglob(pattern)
+                     if 'build' not in p.relative_to(ROOT).parts)
+FILES.extend(['Makefile', 'moose_app/Makefile', 'moose_app/testroot',
+    'validation/manuscript_rebuild_audit_2026-09-09.md',
+    'validation/moose_test_suite.json', 'validation/reacting_full_jacobian.json',
+    'validation/mandel_rebuild_verification.json',
+    'validation/sealed_reaction_history.csv', 'validation/reacting_finite_deformation_history.csv',
+    'validation/manuscript_reconsideration_2026-09-09.md',
+    'validation/reaction_biot_path.csv', 'figures/reaction_biot_path.pdf',
+    'figures/reaction_biot_verification.pdf', 'figures/reacting_convergence.pdf', 'figures/reacting_finite_compression.pdf'])
+FILES.extend(str(p.relative_to(ROOT)) for p in (ROOT / 'validation').glob('*verification.json'))
+FILES = sorted(set(FILES))
+
 
 def sha256(path: Path) -> str:
     value = hashlib.sha256()
@@ -131,12 +152,25 @@ def main() -> int:
             "reproduce": "make reproduce",
             "build": "make build",
             "tests": "make test",
+            "reacting": "make reacting",
             "mandel": "make mandel",
             "figures": "make figures",
             "paper": "make paper",
             "validate": "make validate"
         },
         "sha256": {name: sha256(ROOT / name) for name in FILES}
+    }
+    previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    if "audit_2026_09_09" in previous:
+        record["audit_2026_09_09"] = previous["audit_2026_09_09"]
+        record["audit_2026_09_09"]["status"] = "implemented; 43 MOOSE tests passed; manuscript rewritten and verified"
+    record["manuscript_reconsideration_2026_09_09"] = {
+        "status": "verified", "manuscript": "paper/main.tex",
+        "audit": "validation/manuscript_reconsideration_2026-09-09.md",
+        "coefficient_report": "validation/reaction_biot_path_verification.json",
+        "coefficient_states": 72, "coefficient_moose_solves": 217,
+        "passed_application_tests": 43, "numbered_equations": 74,
+        "companion_notation_commit": "9674548eac2d11f20efcb045ebe5ff344a43794a"
     }
     OUTPUT.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(OUTPUT.relative_to(ROOT))

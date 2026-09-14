@@ -1,0 +1,269 @@
+{
+  "status": "passed",
+  "cases": {
+    "drained_reaction_off": {
+      "refinements": [
+        {
+          "elements": 16,
+          "dt": 0.02,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.11806020189850996,
+          "physical_boundary_flux_balance_error": 0.004286559523044864,
+          "integrated_physical_boundary_outflow": 0.11029638602473886,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 9.4296366946225e-06,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.38193979810149,
+            "B": 0.73987424375938
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.02,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.11806015575317996,
+          "physical_boundary_flux_balance_error": 0.0021753187304316413,
+          "integrated_physical_boundary_outflow": 0.11416401379820523,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 9.6444296073616e-06,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.38193984424682,
+            "B": 0.73987424884855
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.01,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.11806085043601988,
+          "physical_boundary_flux_balance_error": 0.002175938180128319,
+          "integrated_physical_boundary_outflow": 0.11416325609034696,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 6.4108816881322e-06,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.38193914956398,
+            "B": 0.73987417223471
+          }
+        }
+      ],
+      "spatial_history_difference": {
+        "p_E": 0.00023928352383201235,
+        "M_A": 0.0,
+        "M_B": 0.0,
+        "M_w": 5.403091181999109e-05,
+        "B": 5.620075700041305e-06
+      },
+      "temporal_history_difference": {
+        "p_E": 0.0012582041015450005,
+        "M_A": 0.0,
+        "M_B": 0.0,
+        "M_w": 0.00031310817203999974,
+        "B": 2.925586488999876e-05
+      }
+    },
+    "drained_reacting": {
+      "refinements": [
+        {
+          "elements": 16,
+          "dt": 0.02,
+          "solid_balance_error": 9.070652215448227e-14,
+          "total_mass_change_maximum": 0.09789369610908993,
+          "physical_boundary_flux_balance_error": 0.0038290424215111935,
+          "integrated_physical_boundary_outflow": 0.07479423395518171,
+          "minimum_resistance_ratio": 0.96779033426711,
+          "final": {
+            "p_E": -0.0084487730345845,
+            "M_A": 1.0480010683824,
+            "M_B": 0.36874866452197,
+            "M_w": 0.37815234924027,
+            "B": 0.7289566570266
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.02,
+          "solid_balance_error": 8.994324382505248e-14,
+          "total_mass_change_maximum": 0.09788195290482005,
+          "physical_boundary_flux_balance_error": 0.0019418228985932002,
+          "integrated_physical_boundary_outflow": 0.07744400123328089,
+          "minimum_resistance_ratio": 0.9677715545087,
+          "final": {
+            "p_E": -0.0084732576977695,
+            "M_A": 1.0479986089526,
+            "M_B": 0.36875173880929,
+            "M_w": 0.37814724402794,
+            "B": 0.72895598301127
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.01,
+          "solid_balance_error": 9.064862575847155e-14,
+          "total_mass_change_maximum": 0.09807978599911005,
+          "physical_boundary_flux_balance_error": 0.0019418147779172539,
+          "integrated_physical_boundary_outflow": 0.0774196400501008,
+          "minimum_resistance_ratio": 0.96776988452402,
+          "final": {
+            "p_E": -0.0084752337537421,
+            "M_A": 1.0478958803692,
+            "M_B": 0.36888014953851,
+            "M_w": 0.37814554677915,
+            "B": 0.7289499292931
+          }
+        }
+      ],
+      "spatial_history_difference": {
+        "p_E": 0.00021126862614399833,
+        "M_A": 2.8068193000940767e-06,
+        "M_B": 3.5085241199550588e-06,
+        "M_w": 4.702274518997296e-05,
+        "B": 4.667439459926648e-06
+      },
+      "temporal_history_difference": {
+        "p_E": 0.0013069698488570002,
+        "M_A": 0.00010616888609993325,
+        "M_B": 0.00013271110755999627,
+        "M_w": 0.0002831746848500072,
+        "B": 3.632636257000499e-05
+      }
+    },
+    "sealed_reaction_off": {
+      "refinements": [
+        {
+          "elements": 16,
+          "dt": 0.02,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.0,
+          "physical_boundary_flux_balance_error": 1.1692244385118375e-16,
+          "integrated_physical_boundary_outflow": -2.1922958222096954e-16,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 0.48297430403293,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.5,
+            "B": 0.75107303449235
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.02,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.0,
+          "physical_boundary_flux_balance_error": 2.3401198128616547e-17,
+          "integrated_physical_boundary_outflow": 4.3877246491156024e-17,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 0.48297430403293,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.5,
+            "B": 0.75107303449235
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.01,
+          "solid_balance_error": 0.0,
+          "total_mass_change_maximum": 0.0,
+          "physical_boundary_flux_balance_error": 3.0233046987789674e-17,
+          "integrated_physical_boundary_outflow": 5.668696310210564e-17,
+          "minimum_resistance_ratio": 1.0,
+          "final": {
+            "p_E": 0.48297430403293,
+            "M_A": 1.215,
+            "M_B": 0.16,
+            "M_w": 0.5,
+            "B": 0.75107303449235
+          }
+        }
+      ],
+      "spatial_history_difference": {
+        "p_E": 9.992007221626409e-16,
+        "M_A": 0.0,
+        "M_B": 0.0,
+        "M_w": 0.0,
+        "B": 9.992007221626409e-15
+      },
+      "temporal_history_difference": {
+        "p_E": 9.992007221626409e-15,
+        "M_A": 0.0,
+        "M_B": 0.0,
+        "M_w": 0.0,
+        "B": 0.0
+      }
+    },
+    "sealed_reacting": {
+      "refinements": [
+        {
+          "elements": 16,
+          "dt": 0.02,
+          "solid_balance_error": 8.497976627941384e-14,
+          "total_mass_change_maximum": 5.0182080713057076e-14,
+          "physical_boundary_flux_balance_error": 0.00010000469731265991,
+          "integrated_physical_boundary_outflow": -0.0001537338805789571,
+          "minimum_resistance_ratio": 0.96803284712573,
+          "final": {
+            "p_E": 0.33417107261797,
+            "M_A": 1.0373192466239,
+            "M_B": 0.38210094172016,
+            "M_w": 0.45557981165597,
+            "B": 0.73561135651487
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.02,
+          "solid_balance_error": 9.859430979974881e-14,
+          "total_mass_change_maximum": 5.0182080713057076e-14,
+          "physical_boundary_flux_balance_error": 5.071737401906891e-05,
+          "integrated_physical_boundary_outflow": -7.706435906538251e-05,
+          "minimum_resistance_ratio": 0.96803279170763,
+          "final": {
+            "p_E": 0.33417106278819,
+            "M_A": 1.0373192357843,
+            "M_B": 0.38210095526968,
+            "M_w": 0.45557980894606,
+            "B": 0.73561135563429
+          }
+        },
+        {
+          "elements": 32,
+          "dt": 0.01,
+          "solid_balance_error": 8.930941923501745e-14,
+          "total_mass_change_maximum": 1.7899015603006774e-12,
+          "physical_boundary_flux_balance_error": 5.058178856381908e-05,
+          "integrated_physical_boundary_outflow": -7.681033518475139e-05,
+          "minimum_resistance_ratio": 0.96803257041596,
+          "final": {
+            "p_E": 0.33411398635524,
+            "M_A": 1.0372561313086,
+            "M_B": 0.38217983586431,
+            "M_w": 0.45556403282888,
+            "B": 0.73560624078472
+          }
+        }
+      ],
+      "spatial_history_difference": {
+        "p_E": 1.1519749987254357e-08,
+        "M_A": 1.122299986278108e-08,
+        "M_B": 1.4028819994571506e-08,
+        "M_w": 2.805760013213643e-09,
+        "B": 1.1596900106880526e-09
+      },
+      "temporal_history_difference": {
+        "p_E": 5.7076432949998424e-05,
+        "M_A": 6.310447570001543e-05,
+        "M_B": 7.888059462995978e-05,
+        "M_w": 1.5776117180010818e-05,
+        "B": 5.114849569998192e-06
+      }
+    }
+  }
+}

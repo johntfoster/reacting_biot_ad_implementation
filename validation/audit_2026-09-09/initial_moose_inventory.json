@@ -1,0 +1,274 @@
+{
+  "moose_app/src/base/ReactingBiotADApp.C": {
+    "sha256": "171e1bb224aee72ae919a7d5f87590872e764681dfb51d9c2bdd1a6359b3397a",
+    "lines": 52
+  },
+  "moose_app/src/kernels/ADMaterialPropertyResidual.C": {
+    "sha256": "f579c7d8a0fe3d654366aaff7f347580ee28c6821d2b086f947385f2b1b973b7",
+    "lines": 28
+  },
+  "moose_app/src/kernels/ADReferenceComponentFluxTerm.C": {
+    "sha256": "98d22a1419b61f62bc15226f680ede04b3e4d2cdaefe5c8980f478b444b1b948",
+    "lines": 32
+  },
+  "moose_app/src/kernels/ADReferenceMaterialStorageRateTerm.C": {
+    "sha256": "37949b95362ac61164504f8ee11d4cbd090baaac345a30b9bb01f70b538314a9",
+    "lines": 29
+  },
+  "moose_app/src/kernels/ADReferenceSolidMomentum.C": {
+    "sha256": "a469a325d1e876422846b4b6841778b9016fadd5c8234c2336a9c02b3b0c0301",
+    "lines": 65
+  },
+  "moose_app/src/main.C": {
+    "sha256": "19cd62e70287b09291428a294155500f790972594314ad1ce3db1b2cc9d540a0",
+    "lines": 8
+  },
+  "moose_app/src/materials/ADBinarySolidSpatialMassMaterial.C": {
+    "sha256": "a91cb763ec048927d93f330d12a021c1e0ad5c2451116263b168941609093db7",
+    "lines": 59
+  },
+  "moose_app/src/materials/ADBiotDarcyReferenceFluxMaterial.C": {
+    "sha256": "127f3a46b7f96543c6fd8854c859fd24454a3ed92f0d2ddb856ff14a87bfc98c",
+    "lines": 58
+  },
+  "moose_app/src/materials/ADBiotPressureStorageMaterial.C": {
+    "sha256": "ff889d4b502934a8ea80aabbc973a7b6ee89d869dd7f8db4aea02b25eeb7f12d",
+    "lines": 83
+  },
+  "moose_app/src/materials/ADConstantDeformationGradientMaterial.C": {
+    "sha256": "9db5bbcc94428a2e38c75e3bef8555bc962d489192e1dc3f5d08d8658e7179a8",
+    "lines": 75
+  },
+  "moose_app/src/materials/ADConstrainedSkeletonBiotMaterial.C": {
+    "sha256": "d8342f30188842ecb4aa3dac71d701adce16dc78d4f2d4ee9eabd53459c0aeb5",
+    "lines": 398
+  },
+  "moose_app/src/materials/ADDruckerPragerPoroplasticBiotMaterial.C": {
+    "sha256": "a62f4de8c1563a310ab5318a135dbb7042d8463f5ad23f6d8b16c68e4f57696c",
+    "lines": 314
+  },
+  "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C": {
+    "sha256": "679471151ba7a5e6d554fe674736ed3d9bdc248ea6cf242268a582518c0a012e",
+    "lines": 394
+  },
+  "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C": {
+    "sha256": "7395fcfa194b04447060f4cc0f038b9a5f18c3ace47e8a2169b63a05579e67bb",
+    "lines": 211
+  },
+  "moose_app/src/materials/ADPlasticStateBiotMaterial.C": {
+    "sha256": "92832cc7a4d6798868afffd675e488311d4a1d5962a134b09dbe58f92d204799",
+    "lines": 168
+  },
+  "moose_app/src/materials/ADPoroplasticBiotCoefficientMaterial.C": {
+    "sha256": "f734562502d0a46d395d6a34d2455001d85fe716b078f2ac64a7fe523381543b",
+    "lines": 57
+  },
+  "moose_app/src/materials/ADReactingBiotTangentMaterial.C": {
+    "sha256": "4f01ad1540a07fd06ef0596dd699323d1b9fdf5b5245ff940675172507d6ab08",
+    "lines": 325
+  },
+  "moose_app/src/materials/ADReactingPhaseStateMaterial.C": {
+    "sha256": "93211078a50c4f94a556d2d9c975857144a5c05e95c73a0c33585218f44b95e8",
+    "lines": 406
+  },
+  "moose_app/src/materials/ADReferenceSolidStressMaterial.C": {
+    "sha256": "c0c39cf04372091874baf3c184e24000bb19a2701e58c86d9f27f5b2bc62cee9",
+    "lines": 122
+  },
+  "moose_app/src/materials/ADSolidReferenceKinematics.C": {
+    "sha256": "9e714d7b167412a16811a268703c99e4b4cec7e91fb8bd0d9396c1bf57c81b35",
+    "lines": 87
+  },
+  "moose_app/src/materials/ADTensorialPoroplasticBiotMaterial.C": {
+    "sha256": "b373893cbaa8a887352d9e0865de84511181695771b8c9a6dcbc0069fc1ec9ea",
+    "lines": 278
+  },
+  "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C": {
+    "sha256": "3c8cb46bf09f412a8f8256fdbd914bc26a8273f54368f652c62c589bc5d49bdc",
+    "lines": 104
+  },
+  "moose_app/src/postprocessors/ADMaterialScalarL2Error.C": {
+    "sha256": "4a4960797c2bd209d37bc32ed6a9c8970c6d1c07cb00dad11e58103e5faeba31",
+    "lines": 39
+  },
+  "moose_app/include/base/ReactingBiotADApp.h": {
+    "sha256": "f47a5a2919f7990f890568c7c56852d03494815a227c453a308fb08d2f890375",
+    "lines": 15
+  },
+  "moose_app/include/kernels/ADMaterialPropertyResidual.h": {
+    "sha256": "c086f659c2adcaec938e44a57151aac19e367a00a98aaa2eae53e5f6f3dc82a5",
+    "lines": 18
+  },
+  "moose_app/include/kernels/ADReferenceComponentFluxTerm.h": {
+    "sha256": "0546e5e8ccfd8162352843b6278a6f71b0442baf2362a426308cf6aca18caf38",
+    "lines": 17
+  },
+  "moose_app/include/kernels/ADReferenceMaterialStorageRateTerm.h": {
+    "sha256": "c5cf92ceede8f5fd1d90d86946e9967d7cf074635a40aafdf3fc6adbad342cfa",
+    "lines": 17
+  },
+  "moose_app/include/kernels/ADReferenceSolidMomentum.h": {
+    "sha256": "570e1e74d552bcc8a922629b76111c02248211e44e3e43d3b5c2ab93d2f4a4e2",
+    "lines": 26
+  },
+  "moose_app/include/materials/ADBinarySolidSpatialMassMaterial.h": {
+    "sha256": "b1c38b7707f46120f9e2e7939f360ceaf30a35473d1101cc8ccc163a7e2043d2",
+    "lines": 29
+  },
+  "moose_app/include/materials/ADBiotDarcyReferenceFluxMaterial.h": {
+    "sha256": "822102b9813e3d592b2e98744be9a6fbf4ad7eb3ae6a2473597e1b4c74658caa",
+    "lines": 28
+  },
+  "moose_app/include/materials/ADBiotPressureStorageMaterial.h": {
+    "sha256": "1f72903cd280f542ed35c20daca6647cdebf9ca2d1abe1496ae682b984f04c05",
+    "lines": 36
+  },
+  "moose_app/include/materials/ADConstantDeformationGradientMaterial.h": {
+    "sha256": "eef6d796c8ba8c6908e16e3c7ddf95c2fd2385c5b34caeda8c5900758046cb58",
+    "lines": 38
+  },
+  "moose_app/include/materials/ADConstrainedSkeletonBiotMaterial.h": {
+    "sha256": "ee709a054ae7cb2d50c9ad2b8166bcf769fa331b87907a72a761062a4ca4fab9",
+    "lines": 56
+  },
+  "moose_app/include/materials/ADDruckerPragerPoroplasticBiotMaterial.h": {
+    "sha256": "5bde09f8cdeac12823bf23c90bd71e4ca93722aa103b1a306f86205eceadd007",
+    "lines": 85
+  },
+  "moose_app/include/materials/ADImplicitPoroplasticBiotMaterial.h": {
+    "sha256": "2f09823d056a27dd82b4c9cd458504e09c5aa89a729476fa380cd54f01a43950",
+    "lines": 41
+  },
+  "moose_app/include/materials/ADLocalElasticMineralBiotMaterial.h": {
+    "sha256": "ca2bef50ec0464dd42542f909f8656bb5b7b3403f27628848646cac526942422",
+    "lines": 49
+  },
+  "moose_app/include/materials/ADPlasticStateBiotMaterial.h": {
+    "sha256": "fe30574d86457f973edbdf7086d9c13820b2a523a5c09adda2506310e5eae74f",
+    "lines": 61
+  },
+  "moose_app/include/materials/ADPoroplasticBiotCoefficientMaterial.h": {
+    "sha256": "a63e604e7d58332c4215748e8fec529818030962fcab308f4a7a18ab1509d330",
+    "lines": 35
+  },
+  "moose_app/include/materials/ADReactingBiotTangentMaterial.h": {
+    "sha256": "0453832d06243253d9115df501a878d462acfbf4f025296fc0ac11fb50050c0f",
+    "lines": 71
+  },
+  "moose_app/include/materials/ADReactingPhaseStateMaterial.h": {
+    "sha256": "8f58e25260b8dbe7f650054d237346ba654366fe1eea3b643d6b8f0643cef7fc",
+    "lines": 94
+  },
+  "moose_app/include/materials/ADReferenceSolidStressMaterial.h": {
+    "sha256": "773dc3edecea20cff3020a2aeea92f55d1371d4f7861a13ac951e2dd651a7d4a",
+    "lines": 32
+  },
+  "moose_app/include/materials/ADSolidReferenceKinematics.h": {
+    "sha256": "343d81f2c8479d6abf8a8d131d8b6bf5bccc5d3237961c03bbcd8a3af73d5d12",
+    "lines": 26
+  },
+  "moose_app/include/materials/ADTensorialPoroplasticBiotMaterial.h": {
+    "sha256": "b7c5d480974def77eba9b8e8475f308782f1984a9388cd5f8ec18debea51a7a5",
+    "lines": 83
+  },
+  "moose_app/include/materials/ADVolumetricBarotropicSkeletonStressMaterial.h": {
+    "sha256": "81e73a536bcf34e88b7c028cf993d436d65d559266876e663ac8c7b23fd8e5ed",
+    "lines": 41
+  },
+  "moose_app/include/postprocessors/ADMaterialScalarL2Error.h": {
+    "sha256": "66a08ec210a09d830bc0d45cc86e588704c89cdec20562fb7ffd1dac3c1a4fc4",
+    "lines": 21
+  },
+  "moose_app/test/tests/app_identity/tests": {
+    "sha256": "76a536f1dd6f403d1af065e30904aa2d5b179f51acd1493a52bbcf221f48ef04",
+    "lines": 22
+  },
+  "moose_app/test/tests/implicit_poroplastic/active_jacobian.i": {
+    "sha256": "438792a0c4ccaa42977b9a87a7fa71ecd16cbb56bd524e705efa10f730cf9dae",
+    "lines": 73
+  },
+  "moose_app/test/tests/implicit_poroplastic/material_path.i": {
+    "sha256": "a070317742ab8279d4263801d82ed8b6c5c22a7b95ed53f360a912ad708fd8c4",
+    "lines": 524
+  },
+  "moose_app/test/tests/implicit_poroplastic/tests": {
+    "sha256": "11dacc8bd8b01c888e92144b22da177f86b310874ac449f7671249d5bf3ecaa4",
+    "lines": 19
+  },
+  "moose_app/test/tests/mandel_implicit_biot/implicit_biot_q2_q1_jacobian.i": {
+    "sha256": "1d30520ecb7d69eb870167dc71ff0415f8dacd05f91799a0273726f45017e476",
+    "lines": 200
+  },
+  "moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i": {
+    "sha256": "b377cd06816cc3089c0e2db650bd2b2f6481fdcb7d6e314cb16dcbac833778fa",
+    "lines": 368
+  },
+  "moose_app/test/tests/mandel_implicit_biot/tests": {
+    "sha256": "55ca03e4dd9e3fe160f56b41f9d4c8d4de39c8d688b738a9d188e68522550adf",
+    "lines": 38
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_b_feedback.i": {
+    "sha256": "38771eafe270659f2e594fea118e5a14502c5fe9f3b3520442907cc4c47b234d",
+    "lines": 186
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_compression.i": {
+    "sha256": "287019d9e71a67bec6661eb6f4decb9737c4d52928827080ce2bea76a6f4f614",
+    "lines": 156
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b.i": {
+    "sha256": "520c1e03b740fd048dd0b2225c2dd2efa0dd0862c3ae13870792ea9ca98f7959",
+    "lines": 187
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_20.i": {
+    "sha256": "15bba91c2a799135a67f95b64d2d6891a8e630b1cb8e47889e028ce01f9b4126",
+    "lines": 187
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_30.i": {
+    "sha256": "482aed00fa5ae2c41d1a5fbf5908531a735a07cc6be44f99b5654787267f249c",
+    "lines": 187
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_elastic.i": {
+    "sha256": "8487468160ae5a48c1facbcddb7460a51ccc1ecead8d66ee89b080564f1bc27d",
+    "lines": 188
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_sweep.i": {
+    "sha256": "19ef665f36fab0b45e357a1feea66916f297d4325a2283fd47a6461bb6e8c878",
+    "lines": 192
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_elastic.i": {
+    "sha256": "6a55d279e2014dd1e36ce316674177dde18dc0238f08e28400575d6f28442200",
+    "lines": 156
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_general_path.i": {
+    "sha256": "4a592803808150367f73f532546bfeb6ee87b57dbf8b972e6c41392052838309",
+    "lines": 259
+  },
+  "moose_app/test/tests/poroplastic_biot/poroplastic_unload_tangent.i": {
+    "sha256": "f67318fcee7ebe395ecb87cb74aaa903f0ebbcedb02dcb7d2385f1a7b278c112",
+    "lines": 246
+  },
+  "moose_app/test/tests/poroplastic_biot/tensorial_load_unload.i": {
+    "sha256": "9616a53084c611afc19420dce4f8b58c4efe9c0bac7fbafe613b35a10fbb6af5",
+    "lines": 215
+  },
+  "moose_app/test/tests/poroplastic_biot/tests": {
+    "sha256": "4cea39aabbca130164eba67ac86f839a999922dadb28f8fdb117ca9772b598a5",
+    "lines": 67
+  },
+  "moose_app/test/tests/reacting_phase_state/reacting_momentum_jacobian.i": {
+    "sha256": "38f7b4dd7b50a3d197ac29b65a157fc9957937974a079a990915abbad6ec9162",
+    "lines": 176
+  },
+  "moose_app/test/tests/reacting_phase_state/reacting_state_material_point.i": {
+    "sha256": "fc1c08467974c90592e21a2d362e8cc2592ce012e07a6c6bddcfb4ceb9288cf9",
+    "lines": 313
+  },
+  "moose_app/test/tests/reacting_phase_state/reaction_off_single_solid_regression.i": {
+    "sha256": "2c2b431f3a7437e014e51c0bddba3db99d7c2df6ef6277d52a3df53891383eb8",
+    "lines": 239
+  },
+  "moose_app/test/tests/reacting_phase_state/tests": {
+    "sha256": "df6bb996f89d68f9ce029c48413d020c74b8909176f0faa2646ea376d30154d1",
+    "lines": 112
+  }
+}

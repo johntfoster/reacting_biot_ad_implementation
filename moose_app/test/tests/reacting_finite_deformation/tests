@@ -1,0 +1,10 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+  [drainage_reaction_and_refinement]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_finite_cases.py'
+    max_time = 1800
+    requirement = 'Finite 15-percent compression with and without reaction shall preserve phase balances, remain admissible, distinguish drained and sealed response, and satisfy separate mesh, time, and physical boundary-flux convergence checks.'
+  []
+[]

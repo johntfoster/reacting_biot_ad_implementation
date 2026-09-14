@@ -1,0 +1,26 @@
+{
+  "multicomponent_reactive_flow": {
+    "commit": "9674548eac2d11f20efcb045ebe5ff344a43794a",
+    "snapshot_files": 24
+  },
+  "nonlinear_biot_ad_implementation": {
+    "commit": "d685d143605df759f991f394bb6780798f2e9a49",
+    "snapshot_files": 48
+  },
+  "reactive_biot_coefficient_theory": {
+    "commit": "21e811131430484ce7db8cd518292b9c2854657c",
+    "snapshot_files": 10
+  },
+  "drumheller": {
+    "sha256": "457cddeb945901b3441b64742a25c80452adebb251ecaad6cacdbfd27741d4cc",
+    "text_lines": 1899
+  },
+  "foster-xu": {
+    "sha256": "468fadc1085ceb2d58e0f847810c01613b3f860834c2d2e2a18e5c8598572bc3",
+    "text_lines": 1010
+  },
+  "kim-tchelepi-juanes": {
+    "sha256": "7da5afffa35f0ded057c3d9942988a621f014c7e5db1ac278f7e865d37b6b961",
+    "text_lines": 1566
+  }
+}

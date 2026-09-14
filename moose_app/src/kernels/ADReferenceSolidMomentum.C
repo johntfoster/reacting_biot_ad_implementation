@@ -28,6 +28,8 @@ ADReferenceSolidMomentum::validParams()
       "reference_body_force",
       "0",
       "Reference-volume force component b_0 appearing in Div_X P + b_0 = 0.");
+  params.addParam<MaterialPropertyName>("current_material_force",
+                                        "Optional AD current-volume vector force, including reaction insertion; multiplied by J.");
   return params;
 }
 
@@ -37,6 +39,9 @@ ADReferenceSolidMomentum::ADReferenceSolidMomentum(const InputParameters & param
     _dim(_mesh.dimension()),
     _first_piola_stress(getADMaterialProperty<RankTwoTensor>("first_piola_stress_name")),
     _solid_J(getADMaterialProperty<Real>("solid_jacobian_name")),
+    _current_material_force(isParamValid("current_material_force")
+                               ? &getADMaterialProperty<RealVectorValue>("current_material_force")
+                               : nullptr),
     _reference_body_force(getFunction("reference_body_force"))
 {
   if (_component >= _dim)
@@ -60,6 +65,8 @@ ADReferenceSolidMomentum::computeQpResidual()
   ADReal reference_force = _reference_body_force.value(_t, _q_point[_qp]);
   if (!_current_volume_force.empty())
     reference_force += _solid_J[_qp] * (*_current_volume_force[_component])[_qp];
+  if (_current_material_force)
+    reference_force += _solid_J[_qp] * (*_current_material_force)[_qp](_component);
 
   return residual - _test[_i][_qp] * reference_force;
 }

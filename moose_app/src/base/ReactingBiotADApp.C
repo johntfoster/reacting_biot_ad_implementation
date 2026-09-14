@@ -30,7 +30,7 @@ ReactingBiotADApp::registerAll(Factory & factory,
                                Syntax & syntax)
 {
   SolidMechanicsApp::registerAll(factory, action_factory, syntax);
-  Registry::registerObjectsTo(factory, {"MulticomponentReactiveFlowApp"});
+  Registry::registerObjectsTo(factory, {"ReactingBiotADApp", "MulticomponentReactiveFlowApp"});
 }
 
 void

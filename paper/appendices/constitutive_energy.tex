@@ -1,0 +1,129 @@
+\section{Constitutive energy and its derivatives}
+\label{app:constitutive-energy}
+
+The following specific Helmholtz energies define the mechanical closure in
+Section~\ref{sec:coupled-allocation-closure}. For each solid, assign its
+contact energy and one half of the interaction between the two distensions:
+\begin{align}
+ \psi_s={}&\frac{K_s}{\bar\rho_{s0}}
+ \left[\bar J_s\ln\bar J_s-\bar J_s
+ +\exp\!\left(\frac{K_{\mathrm{sk},s}\ln J}{\phi_{s0}K_sJ}\right)
+ -\frac{K_{\mathrm{sk},s}\ln J}{\phi_{s0}K_sa_s}\right]\notag\\
+ &+\frac{K_{\mathrm{sk},s}}{2M_s}(\ln J)^2
+ +\frac{G_{s0}}{2\phi_{s0}\bar\rho_{s0}}
+                (J^{-2/3}\mbf F:\mbf F-3)+\psi_{s0}\notag\\
+ &+\frac{JhM_t}{4\bar\rho_{s0}\bar\rho_{t0}}
+             \left(\frac1{a_s}-\frac1{a_t}\right)^2,
+ \qquad (s,t)=(A,B),(B,A).
+ \label{eq:explicit-phase-helmholtz-energy}
+\end{align}
+Here \(G_{s0}\geq0\) is the reference shear contribution and \(\psi_{s0}\) is a
+constant specific chemical energy. The energy per unit skeleton reference
+volume is \(\sum_sM_s\psi_s\). Its contact stiffness contributions remain
+fixed while its intrinsic and distortional contributions scale with phase
+mass. The pair contribution couples the two phases. This specified common
+energy extends the phase constitutive choice; the balance laws and transfer
+convention are those of the companion theory. Constituent chemical potentials
+must differentiate the complete mass-weighted sum, including its explicit
+mass dependence. In particular, \(\psi_s\) alone is not the mass derivative
+of that sum.
+
+With \(\bar v_f=1/\bar\rho_f\), the fluid energy is
+\begin{equation}
+ \psi_f=K_f\left[\bar v_f\ln\left(\frac{\bar v_f}{\bar v_{f0}}\right)
+                    -\bar v_f+\bar v_{f0}\right],\qquad
+ \bar p_E=-\frac{\partial\psi_f}{\partial\bar v_f},\qquad
+ \hat\mu_f=\psi_f+\bar p_E\bar v_f.
+ \label{eq:consistent-water-energy}
+\end{equation}
+Eliminating fluid from the Helmholtz energy minus \(\hat\mu_fM_f\) gives
+the stationary mechanical problem
+\begin{equation}
+ \frac{\partial}{\partial\bar J_s}
+ \left[\sum_{t\in\mc S}M_t\psi_t
+       -\bar p_E\left(J-\sum_{t\in\mc S}
+                           \frac{M_t\bar J_t}{\bar\rho_{t0}}\right)\right]=0.
+ \label{eq:coupled-allocation-fixed-pressure-potential}
+\end{equation}
+Pressure, common deformation, and both masses are held fixed in this
+variation. Dividing by \(M_s/\bar\rho_{s0}\) gives
+\eqref{eq:explicit-allocation-residual}. The curvature with respect to
+\((\bar J_A,\bar J_B)\) is
+\begin{equation}
+ \begin{pmatrix}
+ M_AK_A/(\bar\rho_{A0}\bar J_A)&0\\
+ 0&M_BK_B/(\bar\rho_{B0}\bar J_B)
+ \end{pmatrix}
+ +\frac{hM_AM_B}{J\bar\rho_{A0}\bar\rho_{B0}}
+ \begin{pmatrix}1&-1\\-1&1\end{pmatrix}\succ0.
+ \label{eq:coupled-allocation-hessian}
+\end{equation}
+Thus the local mechanical equilibrium is strictly convex for positive
+masses and true volumes. This local property alone does not establish a
+positive macroscopic drained modulus or an admissible fluid fraction.
+
+At the stationary true volumes, the total and double-prime stresses are
+\begin{align}
+ \mbf P&=\left.\frac{D}{D\mbf F}
+  \left[\sum_sM_s\psi_s-\bar p_E\left(J-\sum_sM_s\bar v_s\right)\right]
+                  \right|_{\bar p_E,M_A,M_B},\notag\\
+ \mbf P^{\prime\prime}&=\left.\frac{D}{D\mbf F}
+                      \sum_sM_s\psi_s\right|_{\bar p_E,M_A,M_B}.
+ \label{eq:coupled-allocation-stress-split}
+\end{align}
+The total derivatives follow the fixed-pressure equilibrium. Differentiating
+the pressure term gives the aggregate stress correction in
+\eqref{eq:frozen-reaction-aggregate-biot}. Differentiating the same stationary
+expression in pressure gives \(-J\phi_f\). Equality of its mixed volume
+and pressure derivatives gives \eqref{eq:common-envelope-identities}.
+
+For reproducibility, the mean total stress evaluates to
+\begin{align}
+ \frac13\operatorname{tr}\bs\sigma
+ ={}&\sum_s\frac{K_{\mathrm{sk},s}\ln J}{J}-\bar p_E
+ -\frac{hM_AM_B(\bar J_A-\bar J_B)^2}
+                         {2J^2\bar\rho_{A0}\bar\rho_{B0}}\notag\\
+ &-\sum_s\frac{M_sK_{\mathrm{sk},s}(1-\ln J)}
+                         {\bar\rho_{s0}\phi_{s0}J^2}
+ \left[\bar J_s-\exp\!\left(
+       \frac{K_{\mathrm{sk},s}\ln J}{\phi_{s0}K_sJ}\right)\right].
+ \label{eq:explicit-mean-stress}
+\end{align}
+The distortional stress follows by differentiating the shear term in
+\eqref{eq:explicit-phase-helmholtz-energy}. Near the unloaded state the
+implementation evaluates the bracketed exponential difference with
+\texttt{expm1} to avoid cancellation.
+
+The neutral solid chemical potentials are the mass derivatives
+\begin{equation}
+ \hat\mu_s=
+ \left.\frac{\partial}{\partial M_s}
+ \left[\sum_{t\in\mc S}M_t\psi_t
+                 +\bar p_E\sum_{t\in\mc S}M_t\bar v_t\right]
+ \right|_{\mbf F,\bar p_E,\bar J_A,\bar J_B,M_{t\ne s}}.
+ \label{eq:consistent-phase-chemical-potentials}
+\end{equation}
+They are evaluated at the stationary true volumes. The envelope theorem
+makes these derivatives identical to derivatives after local elimination.
+They include the mass dependence of the pair energy and the mass cancellation
+in the fixed contact energy.
+
+Finally, pressure differentiation of the local equilibrium gives
+\begin{equation}
+ \left(\frac{K_s}{\bar J_s}+\frac{hM_t}{J\bar\rho_{t0}}\right)
+ \frac{\partial\bar J_s}{\partial\bar p_E}
+ -\frac{hM_t}{J\bar\rho_{t0}}\frac{\partial\bar J_t}{\partial\bar p_E}=-1.
+ \label{eq:coupled-allocation-pressure-tangent}
+\end{equation}
+The positive curvature then gives positive fluid-storage compliance,
+\begin{equation}
+ \left.\frac{\partial M_f}{\partial\bar p_E}\right|_{J,M_A,M_B}
+ =\bar\rho_f\left[\frac{J\phi_f}{K_f}
+ -\sum_s\frac{M_s}{\bar\rho_{s0}}
+                 \frac{\partial\bar J_s}{\partial\bar p_E}\right]>0.
+ \label{eq:water-storage-compliance}
+\end{equation}
+All derivatives are evaluated with the same phase masses and equilibrium
+state. The separately selected one-solid verification mode omits every
+absent-phase energy term; the positive-mass reacting model itself does not
+continue through phase disappearance.

@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case": "full",
+      "maximum_scaled_error": 4.551914400963142e-15,
+      "rate": 0.68188364112486,
+      "G": 0.68188364112486,
+      "affinity": 0.704,
+      "resistance_ratio": 0.45449308710011,
+      "dissipation": 0.4649653000337
+    },
+    {
+      "case": "reaction_off",
+      "maximum_scaled_error": 3.3584246494910985e-15,
+      "rate": 0.0,
+      "G": 0.71157024691358,
+      "affinity": 0.704,
+      "resistance_ratio": 1.0,
+      "dissipation": 0.0
+    },
+    {
+      "case": "reverse",
+      "maximum_scaled_error": 4.884981308350689e-15,
+      "rate": -0.4847140948591,
+      "G": -0.4847140948591,
+      "affinity": -0.496,
+      "resistance_ratio": 1.3877712758873,
+      "dissipation": 0.23494775375508
+    },
+    {
+      "case": "strong_feedback",
+      "maximum_scaled_error": 4.780873478148712e-14,
+      "rate": 1.0946481957266,
+      "G": 0.21892963914532,
+      "affinity": 0.704,
+      "resistance_ratio": 0.12428144341873,
+      "dissipation": 0.2396509344815
+    },
+    {
+      "case": "body_inertia_only",
+      "maximum_scaled_error": 4.6351811278100286e-15,
+      "rate": 0.69912827537505,
+      "G": 0.69912827537505,
+      "affinity": 0.704,
+      "resistance_ratio": 0.44069737969996,
+      "dissipation": 0.4887803454289
+    },
+    {
+      "case": "pressure_only_limit",
+      "maximum_scaled_error": 3.344546861683284e-15,
+      "rate": 0.0,
+      "G": 0.70946913580247,
+      "affinity": 0.704,
+      "resistance_ratio": 1.0,
+      "dissipation": 0.0
+    },
+    {
+      "case": "galilean_boost",
+      "maximum_scaled_error": 4.551914400963142e-15,
+      "rate": 0.68188364112486,
+      "G": 0.68188364112486,
+      "affinity": 0.704,
+      "resistance_ratio": 0.45449308710011,
+      "dissipation": 0.4649653000337
+    }
+  ],
+  "status": "passed"
+}

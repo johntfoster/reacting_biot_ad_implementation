@@ -1,0 +1,138 @@
+\section{Reaction-induced changes in the coefficient}
+\label{sec:reaction-biot-results}
+
+The computational examples choose water as the pore fluid, retaining the
+phase subscript \(f\). The dimensional fluid density and bulk modulus are
+given in Table~\ref{tab:reaction-biot-parameters}.
+We first isolate the influence of reaction from changes in pressure and
+common volume. Prescribe a sequence of homogeneous reacted states with
+\begin{equation}
+ \begin{aligned}
+ M_A&=1215\ \mathrm{kg\,m^{-3}}-0.8\mc C_B,\qquad
+ M_B=160\ \mathrm{kg\,m^{-3}}+\mc C_B,\\
+ &\hspace{3em}0\leq\mc C_B\leq800\ \mathrm{kg\,m^{-3}}.
+ \end{aligned}
+ \label{eq:reaction-sweep-masses}
+\end{equation}
+The coefficients have the signed normalization
+\((\nu_A,\nu_B,\nu_f)=(-0.8,1,-0.2)\). Each sequence fixes \(J\),
+\(\bar p_E\), and the isochoric deformation. It represents mechanically
+and hydraulically controlled reacted states. Fluid exchange with a reservoir
+maintains pressure; the fluid mass is obtained from saturation and the
+equation of state. This prescribed sequence does not assert a reaction rate
+or identify elapsed treatment time with \(\mc C_B\).
+
+\begin{table}[tb]
+ \centering
+ \caption{Dimensional constitutive parameters for the controlled reaction
+ sweep and independent coefficient verification. The coupled calculation
+ uses \(h=50\)~GPa; the analytic control sets \(h=0\).}
+ \label{tab:reaction-biot-parameters}
+ \begin{tabular}{@{}ll@{}}
+ \toprule
+ quantity & value\\
+ \midrule
+ \((\bar\rho_{A0},\bar\rho_{B0},\bar\rho_{f0})\)&\((2700,3200,1000)\) kg/m\(^3\)\\
+ \((\phi_{A0},\phi_{B0})\)&\((0.45,0.05)\)\\
+ \((K_A,K_B,K_f)\)&\((10,30,2.2)\) GPa\\
+ \((K_{\mathrm{sk},A},K_{\mathrm{sk},B})\)&\((1.5,0.6)\) GPa\\
+ \((G_{A0},G_{B0})\)&\((1,0.2)\) GPa\\
+ \((\psi_{A0},\psi_{B0})\)&\((1000,0)\) J/kg\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Phase amounts, phase tangents, and their aggregate}
+
+Figure~\ref{fig:reaction-biot-path} follows both solids throughout the
+reaction sweep. The first two panels distinguish replacement of reactant
+volume by product volume from changes in the intrinsic phase coefficients.
+The third panel compares the aggregate at three fixed skeleton volumes. The
+fourth evaluates the two terms in \eqref{eq:reaction-coefficient-decomposition}
+at \(J=1\) and \(\bar p_E=0\). All material constants remain fixed.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{reaction_biot_path.pdf}
+ \caption{Controlled reaction at fixed equivalent pressure \(\bar p_E=0\).
+ (a) Phase fractions and (b) phase coefficients at \(J=1\).
+ (c) Aggregate coefficient at fixed \(J=0.85,1,1.1\).
+ (d) Contributions of changing phase fractions and phase tangents at \(J=1\),
+ using \eqref{eq:reaction-coefficient-decomposition}.
+ Solid curves use \(h=50\)~GPa; dashed curves in (b) and (c) show the
+ uncoupled \(h=0\), \(J=1\) control. Curves come from independent true-volume
+ solves and centered volume perturbations; markers are MOOSE results.}
+ \label{fig:reaction-biot-path}
+\end{figure}
+
+At \(J=1\), reaction changes \((\phi_A,\phi_B)\) from \((0.45,0.05)\)
+to \((0.21296,0.30000)\). The phase coefficients decrease from
+\((\bar B_A^{\mathrm{fr}},\bar B_B^{\mathrm{fr}})=(0.65833,0.62500)\)
+to \((0.63164,0.60829)\). Their aggregate decreases from 0.82750 to
+0.80404, a change of \(-0.02346\). The phase-fraction contribution is
+\(-0.01276\), and the phase-tangent contribution is \(-0.01070\).
+The instantaneous pressure-to-mean-stress response is therefore about
+2.84\% smaller at the final state, with unchanged intrinsic material constants.
+Holding the phase coefficients at their initial values would therefore omit
+approximately 46\% of the calculated decrease for this comparison.
+
+The uncoupled control gives constant phase coefficients
+\((0.66667,0.60000)\), while its aggregate decreases from 0.83000 to
+0.80901 as the phase fractions change. Although the product has the larger
+intrinsic modulus, its contact-to-intrinsic stiffness ratio in
+\eqref{eq:uncoupled-phase-biot-limit} is also larger. Product formation
+therefore does not imply an increase in the aggregate coefficient for these
+material parameters. The sign and magnitude are constitutive predictions,
+not consequences of stoichiometry alone.
+
+Common deformation changes the reaction sensitivity. At fixed \(J=0.85\),
+the coupled aggregate decreases from 0.73987 to 0.70654; at fixed
+\(J=1.1\), it decreases from 0.86724 to 0.84874 over the same mass interval.
+The larger decrease under compression reflects the changed phase tangents
+and phase fractions. These controlled comparisons separate that effect from
+the pressure evolution in the finite-rate boundary-value examples.
+
+\subsection{Independent verification of the plotted coefficients}
+
+Each marker is a complete MOOSE constitutive solve. The independent reference
+solves \eqref{eq:explicit-allocation-residual} in logarithms of the true
+volumes, then differences those volumes at fixed reacted masses using
+Appendix~\ref{app:frozen-reaction-tangent}. This calculation does not use the
+MOOSE tangent. A second check perturbs pressure in MOOSE, holds deformation
+and both masses fixed, and differences total stress. It therefore tests
+\(B^{\mathrm{fr}}\) through the first identity in
+\eqref{eq:common-envelope-identities}, independently of the phase aggregation.
+
+The tests cover nine reacted states at each of
+\((J,\bar p_E)=(0.85,0),(1,0),(1.1,0),(1,20\ \mathrm{MPa})\), for both
+\(h=0\) and \(h=50\)~GPa. The \(h=0\) results are also compared with the
+closed expressions in \eqref{eq:uncoupled-phase-biot-limit}. The phase-energy
+sum is checked against the complete implemented solid energy at every state.
+A separate sequence of volume perturbations at \(\mc C_B=400\)~kg/m\(^3\)
+and \(\bar p_E=20\)~MPa establishes second-order convergence of the frozen
+phase tangents.
+
+Across all 72 states, the largest absolute phase-coefficient discrepancy is
+\(7.46\times10^{-9}\), and the largest aggregate discrepancy from total-stress
+pressure perturbations is \(2.39\times10^{-10}\). The independent pore-volume
+derivative agrees within \(4.12\times10^{-9}\). The uncoupled analytic
+coefficients agree within \(5.2\times10^{-15}\). The scaled difference
+between the mass-weighted phase-energy sum and the complete solid energy is
+below \(5.2\times10^{-14}\).
+Figure~\ref{fig:reaction-biot-verification} shows the separate phase and
+aggregate checks. Reducing \(\epsilon_J\) from \(8\times10^{-4}\) to
+\(10^{-4}\) reduces the maximum phase error from \(3.13\times10^{-7}\) to
+\(4.90\times10^{-9}\), with observed orders 2.0000, 2.0000, and 2.0000.
+These errors are much smaller than the coefficient changes being interpreted.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{reaction_biot_verification.pdf}
+ \caption{Independent verification of the coefficient. (a) Error in the two
+ phase coefficients under decreasing frozen-volume perturbations, with an
+ \(O(\epsilon_J^2)\) reference. (b) Aggregate-coefficient error from centered
+ total-stress pressure perturbations over the reaction sweep at
+ \(\bar p_E=0\), \(h=50\)~GPa. The pressure increment is 20~kPa and all
+ errors are absolute coefficient differences.}
+ \label{fig:reaction-biot-verification}
+\end{figure}

@@ -1,84 +1,258 @@
-\section{Verification program}
+\section{Verification and finite-deformation response}
 \label{sec:verification}
 
-The verification program distinguishes constitutive identities, discrete
-residuals, numerical convergence, and physical comparison.  The current
-repository contains a nonreacting one-solid implementation baseline; the
-reacting tests listed below are required before the manuscript reports a
-reacting simulation result.
+The verification sequence separates the constitutive calculation, discrete
+phase conservation, numerical convergence, and boundary-value response. Each
+constitutive perturbation is a complete MOOSE material re-solve. Independent
+reference calculations use logarithmic allocation variables and bracketed
+reaction-rate solves, so they do not reuse the application's Newton iterations
+or AD derivatives. The inherited nonreacting tests are retained separately.
 
-\subsection{Local material-point checks}
+\subsection{Energy derivatives and rate--flux feedback}
 \label{sec:reacting-material-point-verification}
 
-For prescribed \(J\), \(p_E\), \(M_A\), and \(M_B\), the material-point suite
-will check the phase mass relations
-\eqref{eq:reacting-solid-material-balance}--\eqref{eq:reacting-allocation-mass-identity},
-saturation, positive phase fractions, and the distension rate
-\eqref{eq:reacting-distension-evolution}.  It will verify the transfer-potential
-gauge and transfer-work recovery, the signed source identity
-\eqref{eq:reacting-total-reference-mass}, the resistance condition
-\eqref{eq:conversion-corrected-positive-resistance}, and nonnegative reaction
-dissipation in \eqref{eq:onsager-reaction-kinetics}.
+The constitutive checks use the dimensional parameters in
+Table~\ref{tab:reaction-biot-parameters}. At
+\(\mbf F=\operatorname{diag}(1.02,0.97,1.01)\),
+\(\bar p_E=2\)~MPa, and \((M_A,M_B)=(1215,160)\)~kg/m\(^3\),
+the independent local equilibrium agrees to \(4\times10^{-14}\).
+A finite difference verifies the local energy curvature to
+\(4\times10^{-11}\) relative error.
 
-Before a coupled tangent is accepted, the local suite will evaluate the
-gradient of \eqref{eq:coupled-allocation-fixed-pressure-potential}, recover
-the multiplier result in \eqref{eq:coupled-allocation-multiplier-result}, and
-compare the analytic curvature in \eqref{eq:coupled-allocation-hessian} with
-finite differences of the local residual.  It will reject states with a
-nonpositive curvature, phase fraction, water fraction, or density.  The
-phase and aggregate coefficient bounds are tested as constitutive conditions;
-no test accepts a value obtained by clipping a failed local solution.
+Centered volume perturbations preserve \(J^{-1/3}\mbf F\), pressure,
+and both masses. The maximum phase-coefficient error decreases from
+\(3.06\times10^{-7}\) to \(4.77\times10^{-9}\) as the volume increment
+is reduced from \(8\times10^{-4}\) to \(10^{-4}\), with second-order
+convergence. Independent energy differences verify total and double-prime
+stress, both solid chemical potentials, and the pressure envelope identities.
+The scaled stress and chemical-potential errors are below
+\(2\times10^{-9}\); the pressure derivative of fluid storage agrees to
+\(10^{-9}\) relative error. A superposed rotation verifies tensorial
+objectivity to \(10^{-14}\).
 
-The phase tangent in \eqref{eq:frozen-reaction-phase-biot} will be compared
-with centered differences that hold the same chemical masses, reaction
-progress, pressure, isochoric deformation, and mechanical history fixed.
-The \(O(h^2)\) study includes a nontrivial fixed
-\(\widehat{\mbf F}\), and separately checks
-\eqref{eq:coupled-allocation-state-tangent}.  The aggregate coefficient is
-then checked independently through both
-\eqref{eq:frozen-reaction-aggregate-biot} and the water-volume identity in
-\eqref{eq:coupled-allocation-biot-identities}.  A fixed-pressure stress
-finite difference checks \eqref{eq:coupled-allocation-stress-split}.  A PETSc
-finite-difference comparison will test the outer AD Jacobian after the full
-local material update has converged.
+The tests also retain a positive small
+product seed, approach the positive fluid floor from above, and recover the
+intrinsically incompressible coefficient limit. States with zero active
+product mass or insufficient fluid are rejected. In a separately declared
+one-solid mode, complete storage, mean stress, and distortional stress agree
+with the inherited constitutive reduction.
 
-\subsection{Balance and transport checks}
+The transport material is tested independently using prescribed chemical
+potentials, nonzero pressure and transfer-potential gradients, skeleton
+velocity, gravity, and fluid acceleration. Both signs of reaction are
+included. The reference calculation solves the completed-square form of
+\(G\) by bracketing on the positive-resistance branch. Flux, signed sources,
+transfer work, and momentum insertion agree to \(5\times10^{-14}\) in
+scaled error. A Galilean boost leaves relative velocity and generalized
+reaction force unchanged.
+
+The feedback can be appreciable. In a fixture with \(\mathcal A=0.704\)
+and \(K_r=1\), the simultaneous solve gives \(r=0.681884\), while the
+corrected resistance is 0.454493 times its reaction-off value. Increasing
+\(K_r\) to 5 gives \(r=1.094648\), compared with the raw-affinity rate
+\(K_r\mathcal A=3.52\), and a resistance ratio of 0.124282. These are
+constitutive verification states in consistent numerical units. They
+illustrate why evaluating kinetics before inserting reaction into Darcy's law
+changes the solved constitutive problem.
+
+\subsection{Sealed reaction and temporal conservation}
 \label{sec:reacting-balance-verification}
 
-The first system calculation is a sealed, spatially uniform 0-D reaction
-path.  With \(\operatorname{Div}\mbf W_w=0\), it isolates the three signed
-sources and checks conservation of the total reference mass, phase-mass
-positivity, transfer-potential recovery, and reaction dissipation.  The test
-will include both water-consuming and water-producing admissible cases to
-exercise the resistance margin.
+A homogeneous sealed specimen fixes \(\mbf F=\mbf I\) and starts from
+\(\bar p_E=\tau=0\). The normalized parameters in
+Table~\ref{tab:reacting-test-parameters} give initial masses
+\((M_A,M_B,M_f)=(1.215,0.16,0.5)\). Numerical units are based on a common
+length, time, and density scale; pressure, specific energy, permeability,
+viscosity, and kinetic coefficient use their corresponding derived units.
+These parameters define verification problems, without a mineral-specific
+calibration.
 
-A one-dimensional manufactured-solution problem will then prescribe smooth
-fields for all five primary variables.  Its forcing will keep \(r\), the
-pressure gradient, \(\nabla_{\mbf X}\tau\), and the reaction momentum insertion
-nonzero.  Mesh and time refinement will measure the residual and solution
-errors of each balance.  This problem is the first test that distinguishes the
-reaction-corrected flux from its standard Darcy limit.
+\begin{table}[tb]
+ \centering
+ \caption{Normalized parameters for sealed reaction, manufactured solutions,
+ and finite compression. The reverse sealed test changes only \(\psi_{A0}\) to
+ \(-1\). Reaction-off controls set \(K_r=0\).}
+ \label{tab:reacting-test-parameters}
+ \begin{tabular}{@{}ll@{}}
+  \toprule
+  quantity & value \\
+  \midrule
+  \((\bar\rho_{A0},\bar\rho_{B0},\bar\rho_{f0})\) & \((2.7,3.2,1)\) \\
+  \((\phi_{A0},\phi_{B0})\) & \((0.45,0.05)\) \\
+  \((K_A,K_B,K_f)\) & \((10,30,2.2)\) \\
+  \((K_{\mathrm{sk},A},K_{\mathrm{sk},B},G_{A0},G_{B0},h)\)
+       & \((1.5,0.6,1,0.2,50)\) \\
+  \((\psi_{A0},\psi_{B0},K_r,\mu_f^{\mathrm{visc}})\) & \((1,0,0.2,1)\) \\
+  \((\nu_A,\nu_B,\nu_f)\) & \((-0.8,1,-0.2)\) \\
+  \(\kappa_f\): sealed / manufactured / compression & \(0.01\;/\;0.5\;/\;0.2\) \\
+  \bottomrule
+ \end{tabular}
+\end{table}
 
-\subsection{Finite-deformation limits and boundary-value problems}
+At fixed volume, accumulated product mass is \(\mc C_B=M_B-M_{B0}\).
+The independent homogeneous problem is
+\begin{equation}
+ M_\xi=M_{\xi0}+\nu_\xi\mc C_B,\qquad
+ \dot{\mc C}_B=K_r\mathcal A,\qquad
+ M_f=\left(1-\sum_s\frac{M_s\bar J_s}{\bar\rho_{s0}}\right)
+                 \bar\rho_{f0}\exp(\bar p_E/K_f).
+ \label{eq:sealed-reaction-oracle}
+\end{equation}
+The two true volumes satisfy \eqref{eq:explicit-allocation-residual}.
+There is no relative fluid motion in this test, so \(G=\mathcal A\).
+An adaptive high-order integration solves this constrained reaction path;
+the MOOSE calculation uses backward Euler. At \(t=1\), the reference
+accumulated product mass is 0.1579085715. Time steps 0.1, 0.05, 0.025, and 0.0125 give
+observed orders 1.0006, 1.0003, and 1.0002. Total reference mass differs
+from its initial value by at most \(5.1\times10^{-14}\), and every
+individual discrete phase balance has an error below \(10^{-13}\).
+The finest calculation gives \(\bar p_E=-0.11241\) and
+\(B^{\mathrm{fr}}=0.82003\). Fluid consumption changes pressure even
+though the specimen volume is fixed.
+
+A reverse-reaction calculation to \(t=0.25\) produces fluid and retains
+positive product mass. Its phase increments are checked against the same
+signed mechanism and an independent constrained solution. Reaction
+dissipation remains nonnegative in both directions. The fluid-floor and
+phase-disappearance tests establish rejection of inadmissible states; they
+do not introduce a reaction limiter or an unsaturated continuation.
+
+\subsection{Manufactured fields and the complete Jacobian}
+\label{sec:reacting-mms-verification}
+
+The one-dimensional manufactured solution keeps every primary field active
+on \(0\leq X\leq1\):
+\begin{equation}
+ \begin{aligned}
+  u&=0.04t+0.03\sin(\pi X), &\bar p_E&=0.03+0.01\cos(\pi X),\\
+  M_A&=1.215+0.02\sin(\pi X), &M_B&=0.16+0.01\cos(\pi X),\\
+  \tau&=0.02\sin(\pi X)+0.0008t.
+ \end{aligned}
+ \label{eq:reacting-manufactured-fields}
+\end{equation}
+The deformation and chemical profiles translate at constant skeleton
+velocity. Their exact material derivatives vanish; the derivatives of \(u\)
+and \(\tau\) are represented exactly by backward Euler. This construction
+isolates spatial error while retaining reaction, pressure and transfer
+potential gradients, and momentum insertion.
+
+An independent constitutive solve supplies \(P\), \(W_f\), and \(r\)
+on a spectral grid. Differentiating these profiles gives the manufactured
+forces for all phase balances and momentum; the gauge needs no additional
+source. Increasing spectral order changes the forcing by less than
+\(7.6\times10^{-12}\). Interpolating its dense function tables introduces
+an error below \(6.6\times10^{-9}\), smaller than the reported solution
+errors. The displacement and pressure take exact boundary values; the solid
+masses and gauge evolve through their local balance equations.
+
+Figure~\ref{fig:reacting-convergence} and Table~\ref{tab:reacting-mms-errors} report \(L^2(\Omega_0)\) errors at
+\(t=0.2\), with \(\Delta t=0.02\). The scalar fields approach second
+order. Although displacement is quadratic, its coupled error approaches
+second order because the scalar fields are linear. No stabilization is used.
+The separate sealed calculation establishes first-order time convergence.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{reacting_convergence.pdf}
+ \caption{Independent convergence checks: (a) manufactured-solution field
+ errors under mesh refinement, and (b) sealed accumulated-product-mass error under
+ time refinement. The reference lines indicate second-order spatial and
+ first-order temporal convergence.}
+ \label{fig:reacting-convergence}
+\end{figure}
+
+\begin{table}[tb]
+ \centering
+ \caption{Manufactured-solution errors with Q2 displacement and continuous
+ Q1 scalar fields. The final row gives orders between 32 and 64 elements.}
+ \label{tab:reacting-mms-errors}
+ \small
+ \begin{tabular}{@{}r r r r r r@{}}
+  \toprule
+  elements & \(u\) & \(\bar p_E\) & \(M_A\) & \(M_B\) & \(\tau\) \\
+  \midrule
+  8  & \(8.94\,10^{-6}\) & \(9.88\,10^{-5}\) & \(1.99\,10^{-4}\) & \(1.00\,10^{-4}\) & \(1.99\,10^{-4}\) \\
+  16 & \(1.70\,10^{-6}\) & \(2.48\,10^{-5}\) & \(4.98\,10^{-5}\) & \(2.51\,10^{-5}\) & \(4.98\,10^{-5}\) \\
+  32 & \(3.83\,10^{-7}\) & \(6.19\,10^{-6}\) & \(1.24\,10^{-5}\) & \(6.29\,10^{-6}\) & \(1.25\,10^{-5}\) \\
+  64 & \(9.29\,10^{-8}\) & \(1.55\,10^{-6}\) & \(3.11\,10^{-6}\) & \(1.57\,10^{-6}\) & \(3.11\,10^{-6}\) \\
+  order & 2.042 & 2.000 & 2.000 & 2.000 & 2.000 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+The full transient AD Jacobian is compared with PETSc finite differences at
+three Newton states. Relative matrix errors are below \(3\times10^{-8}\)
+and absolute matrix-norm differences are below \(2.3\times10^{-5}\),
+against limits of \(10^{-7}\) and \(10^{-4}\), respectively. The
+perturbation scale is \(10^{-9}\). A separate dimensional constitutive
+Jacobian test checks momentum, stored fluid, and both solid chemical
+potentials with an absolute limit of \(10^{-6}\). These checks test the
+outer derivatives through both local implicit solves.
+
+\subsection{Drained and sealed finite compression}
 \label{sec:reacting-boundary-value-verification}
 
-The reaction-off limit sets \(r=0\), removes the product phase from the active
-set, and recovers the inherited one-solid nonlinear-Biot path.  The existing
-Mandel pressure and displacement benchmark is retained in an appendix as this
-regression; it does not validate reaction kinetics.  The coupled reacting
-boundary-value cases then use explicitly stated drained and undrained water
-reservoir conditions.  They report phase fractions, phase and aggregate Biot
-coefficients, pressure, source terms, mass residuals, dissipation, and
-mesh/time sensitivity.
+The finite-deformation calculation compresses a unit reference column by
+15\% over \(0\leq t\leq0.5\) and holds the imposed displacement until
+\(t=1.5\). One end is fixed and the other follows the prescribed linear
+ramp. The lateral stretches are unity. Drained ends maintain \(\bar p_E=0\);
+sealed ends prescribe zero relative fluid flux. The initial state is the
+homogeneous state in Table~\ref{tab:reacting-test-parameters}, with
+\(\tau=0\), and body acceleration is zero. Each hydraulic condition is
+run with reaction active and with \(K_r=0\).
 
-The local test matrix includes both the positive-product-seed state and a
-declared phase-boundary transition to the one-solid reduction.  It also
-includes a water-floor case.  The latter must either activate an admissible
-reaction limiter or demonstrate a transition to a separately specified
-unsaturated closure; it cannot continue the saturated Darcy law at zero water
-fraction.
+Figure~\ref{fig:reacting-finite-compression} shows the histories, and
+Table~\ref{tab:reacting-compression-results} gives reference-volume averages
+at the end of the hold. In the sealed specimen, reaction reduces pressure
+from 0.48297 to 0.33411. Fluid consumption and the changed allocation both
+contribute to this response. In the drained specimen, the reaction-off
+pressure approaches zero, while ongoing reaction maintains a small pressure
+deficit. The two hydraulic conditions therefore produce different phase
+masses as well as different pressure histories.
 
-The chemically equilibrated coefficient is outside this verification ladder.
-Before it can be introduced, the calculation must specify an open or closed
-water reservoir, conserved inventories, a \(G=0\) constraint, a local
-finite-difference oracle, and a separate acceptance case.
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{reacting_finite_compression.pdf}
+ \caption{Finite compression with drained or sealed fluid boundaries and
+ reaction active or off. The shaded interval is the displacement ramp to
+ 15\% compression; the remaining interval holds displacement fixed. Curves
+ show reference-volume means on 32 elements with \(\Delta t=0.01\).
+ Reaction changes fluid inventory and allocation throughout the hold.}
+ \label{fig:reacting-finite-compression}
+\end{figure}
+
+\begin{table}[tb]
+ \centering
+ \caption{Finite compression at \(t=1.5\), using 32 elements and
+ \(\Delta t=0.01\). All entries are reference-volume averages in the
+ normalized units of Table~\ref{tab:reacting-test-parameters}.}
+ \label{tab:reacting-compression-results}
+ \begin{tabular}{@{}l r r r r r@{}}
+  \toprule
+  case & \(\bar p_E\) & \(M_A\) & \(M_B\) & \(M_f\) & \(B^{\mathrm{fr}}\) \\
+  \midrule
+  drained, reaction off & 0.00001 & 1.21500 & 0.16000 & 0.38194 & 0.73987 \\
+  drained, reacting     & -0.00848 & 1.04790 & 0.36888 & 0.37815 & 0.72895 \\
+  sealed, reaction off  & 0.48297 & 1.21500 & 0.16000 & 0.50000 & 0.75107 \\
+  sealed, reacting      & 0.33411 & 1.03726 & 0.38218 & 0.45556 & 0.73561 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+Each case is run on 16 and 32 elements at \(\Delta t=0.02\), followed
+by 32 elements at \(\Delta t=0.01\). Across pressure, the three masses,
+and aggregate coefficient, the largest mesh change in the mean histories is
+\(2.4\times10^{-4}\); the largest time-step change is
+\(1.4\times10^{-3}\). Solid phase-balance errors remain below
+\(10^{-13}\), and sealed total mass is conserved to \(1.8\times10^{-12}\).
+All accepted states retain positive fluid fraction, positive corrected
+resistance, and nonnegative reaction dissipation.
+
+For the drained problem, integrating the boundary Darcy gradient gives a
+physical flux estimate rather than the exact finite-element Dirichlet
+reaction. Its accumulated mass discrepancy, normalized by initial total
+mass, decreases from 0.00429 to 0.00218 without reaction and from 0.00383 to
+0.00194 with reaction when the mesh is doubled. This first-order boundary
+flux convergence is reported separately from the exact discrete sealed-mass
+identity. The finite compression cases establish a resolved model response;
+they are not a calibration of the experimental specimens considered next.

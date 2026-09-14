@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "file": "paper/main.tex",
+      "displays": 0,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/defs.tex",
+      "displays": 0,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/introduction.tex",
+      "displays": 0,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/minimal_reacting_mixture.tex",
+      "displays": 8,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/reactive_biot_transform.tex",
+      "displays": 5,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/coupled_allocation_closure.tex",
+      "displays": 7,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/reaction_biot_results.tex",
+      "displays": 1,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/transfer_potential_and_kinetics.tex",
+      "displays": 7,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/solid_reference_governing_equations.tex",
+      "displays": 8,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/implicit_ad_implementation.tex",
+      "displays": 3,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/verification.tex",
+      "displays": 2,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/lawal_kim_comparison.tex",
+      "displays": 2,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/sections/conclusions.tex",
+      "displays": 0,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/appendices/constitutive_energy.tex",
+      "displays": 9,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/appendices/weak_forms.tex",
+      "displays": 1,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/appendices/phase_pressure_work.tex",
+      "displays": 5,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/appendices/nonreacting_regression.tex",
+      "displays": 3,
+      "equivalent_after_phase_rename": true
+    },
+    {
+      "file": "paper/appendices/frozen_reaction_tangent.tex",
+      "displays": 2,
+      "equivalent_after_phase_rename": true
+    }
+  ]
+}

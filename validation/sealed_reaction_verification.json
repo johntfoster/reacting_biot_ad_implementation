@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "oracle_final_progress": 0.15790857147210455,
+  "refinements": [
+    {
+      "dt": 0.1,
+      "progress_error": 0.00021150440099454437,
+      "total_mass_error": 5.0182080713057076e-14,
+      "phase_balance_error": 9.604643469440788e-14,
+      "independent_state_error": 6.813993813636898e-15,
+      "final_pressure": -0.11227111847658,
+      "final_B": 0.8200362890833
+    },
+    {
+      "dt": 0.05,
+      "progress_error": 0.00010570498685452678,
+      "total_mass_error": 3.9968028886505635e-14,
+      "phase_balance_error": 7.283496722410021e-14,
+      "independent_state_error": 7.0915495697931874e-15,
+      "final_pressure": -0.11235022063223,
+      "final_B": 0.82003152858747
+    },
+    {
+      "dt": 0.025,
+      "progress_error": 5.2840576564572306e-05,
+      "total_mass_error": 5.0182080713057076e-14,
+      "phase_balance_error": 9.237879558532391e-14,
+      "independent_state_error": 5.703770789011742e-15,
+      "final_pressure": -0.11238974726937,
+      "final_B": 0.82002915004631
+    },
+    {
+      "dt": 0.0125,
+      "progress_error": 2.6417294864578e-05,
+      "total_mass_error": 5.0182080713057076e-14,
+      "phase_balance_error": 9.360047459328058e-14,
+      "independent_state_error": 8.978928711655954e-15,
+      "final_pressure": -0.11240950440282,
+      "final_B": 0.82002796120685
+    }
+  ],
+  "observed_time_orders": [
+    1.0006442428392814,
+    1.0003253268881596,
+    1.0001634665565788
+  ],
+  "reverse_water_producing": {
+    "phase_balance_error": 9.04426273456993e-14,
+    "total_mass_error": 5.0182080713057076e-14,
+    "independent_state_error": 5.492134524942571e-15,
+    "progress_error": 6.048256656329687e-06,
+    "final_pressure": 0.026656381530272,
+    "final_product_mass": 0.12012845888602,
+    "final_water_mass": 0.5079743082228,
+    "final_B": 0.82951029165916
+  }
+}

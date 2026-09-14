@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "states": [
+    {
+      "J": 1.0,
+      "p_E_Pa": 0.0,
+      "M_A": 1215.0,
+      "M_B": 160.0,
+      "confining_pressure_Pa": -0.0,
+      "drained_modulus_Pa": 2102500000.35445,
+      "unjacketed_modulus_Pa": 12188405797.046604,
+      "measured_alpha": 0.8274999999701429,
+      "B": 0.8275,
+      "coefficient_error": 2.985711677894187e-11
+    },
+    {
+      "J": 0.94,
+      "p_E_Pa": 2000000.0,
+      "M_A": 1119.0,
+      "M_B": 280.0,
+      "confining_pressure_Pa": 140112915.9303,
+      "drained_modulus_Pa": 2377100194.3604646,
+      "unjacketed_modulus_Pa": 11435828256.419693,
+      "measured_alpha": 0.7921357210811522,
+      "B": 0.79213572123339,
+      "coefficient_error": 1.5223788896179258e-10
+    },
+    {
+      "J": 1.06,
+      "p_E_Pa": 10000000.0,
+      "M_A": 1175.0,
+      "M_B": 210.0,
+      "confining_pressure_Pa": -107069193.57876,
+      "drained_modulus_Pa": 1863437238.5397253,
+      "unjacketed_modulus_Pa": 12526488568.08423,
+      "measured_alpha": 0.8512402555263965,
+      "B": 0.85124025535039,
+      "coefficient_error": 1.7600643165138763e-10
+    }
+  ],
+  "moose_runs": 42
+}

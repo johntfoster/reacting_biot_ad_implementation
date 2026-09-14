@@ -7,7 +7,8 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+import re
+import yaml
 import sys
 
 
@@ -77,15 +78,68 @@ def audit_q2_q1_scope() -> None:
     require("type = ADBiotDarcyReferenceFluxMaterial" in deck, "Mandel deck lacks reduced Biot Darcy flux")
 
 
-def audit_sync() -> None:
-    result = subprocess.run(
-        [str(ROOT / "tools/sync_biot_moose.py"), "check"],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-        check=False
-    )
-    require(result.returncode == 0, result.stderr.strip() or result.stdout.strip())
+def audit_reacting_equation_map() -> None:
+    root = (ROOT / 'paper/main.tex').read_text()
+    sources = [ROOT / 'paper/main.tex'] + [ROOT / name for name in re.findall(r'\\input\{([^}]+)\}', root)]
+    content = '\n'.join(path.read_text() for path in sources)
+    labels = re.findall(r'\\label\{([^}]+)\}', content)
+    require(not re.search(r'_(?:w\b|\{w(?:0|,|\}))|\\\{A,B,w\\\}|\\\{w\\\}', content),
+            'obsolete water-phase subscript in active manuscript')
+    for name in ['main.tex', 'sections/introduction.tex', 'sections/minimal_reacting_mixture.tex',
+                 'sections/reactive_biot_transform.tex', 'sections/coupled_allocation_closure.tex']:
+        prose = re.sub(r'\\(?:label|eqref|ref)\{[^}]+\}', '', (ROOT/'paper'/name).read_text())
+        require(not re.search(r'\bwater\b', prose, re.I), 'water introduced before computational results: ' + name)
+    for pattern in [r'\\ell_', r'\\mathsf K', r'\\mathcal (?:E|H|G)',
+                    r'(?<![A-Za-z])(?:z_[sAB]|m_[sAB]|x_s|q_s|q_w)\b',
+                    r'(?<!\\bar )p_E']:
+        require(not re.search(pattern, content), 'manuscript notation departure: ' + pattern)
+    for symbol in [r'\bar p_E', r'L_\xi', r'\mu_f^{\mathrm{visc}}', r'\mbf v_{\mc S}']:
+        require(symbol in content, 'missing companion notation: ' + symbol)
+    require(len(labels) == len(set(labels)), 'duplicate active manuscript label')
+    refs = re.findall(r'\\(?:eqref|ref|cref|Cref)\{([^}]+)\}', content)
+    require(set(refs).issubset(labels), 'unresolved source references: ' + str(set(refs)-set(labels)))
+    require(not re.search(r'\\begin\{(?:equation|align|gather)\*\}|\\\[|\$\$', content),
+            'unnumbered active manuscript display')
+    for display in re.finditer(r'\\begin\{(equation|align|gather)\}(.*?)\\end\{\1\}', content, re.S):
+        require('\\label{eq:' in display.group(2), 'unlabeled active equation')
+    record = yaml.safe_load((ROOT / 'validation/equation_to_moose_map.yml').read_text())
+    suite = json.loads((ROOT / 'validation/moose_test_suite.json').read_text())
+    executed = {test['name'].removeprefix('test:') for test in suite['tests']}
+    mapped = set()
+    for entry in record['mappings']:
+        equations = set(entry.get('paper_equations', []))
+        require(equations.issubset(labels), f"stale equation map: {entry['id']}: {equations-set(labels)}")
+        require(entry['status'] == 'implemented_verified', f"unimplemented production mapping: {entry['id']}")
+        require(set(entry['tests']).issubset(executed), f"mapped test was not executed: {entry['id']}")
+        mapped.update(equations)
+    require({label for label in labels if label.startswith('eq:')}.issubset(mapped),
+            'active equation missing from implementation/analytical-verification map')
+    runtime = (ROOT / '.agent-runtime/moose').resolve()
+    require(runtime.is_relative_to(ROOT), 'framework checkout is outside this repository')
+    require(not (runtime / '.git/objects/info/alternates').exists(), 'framework depends on another Git object store')
+    for name in ['Makefile', 'scripts/reproduce_all.sh']:
+        require('sync_biot_moose' not in (ROOT / name).read_text(), 'active reproduction depends on legacy cross-repository synchronization')
+
+
+def audit_reacting_results() -> None:
+    for name in ['coupled_constitutive', 'reacting_transport', 'sealed_reaction',
+                 'reacting_mms', 'reacting_finite_deformation', 'virtual_moduli', 'reaction_biot_path']:
+        record = json.loads((ROOT / f'validation/{name}_verification.json').read_text())
+        require(record['status'] == 'passed', f'failed reacting report: {name}')
+    suite = json.loads((ROOT / 'validation/moose_test_suite.json').read_text())
+    require(suite['passed'] == 43 and suite['failed'] == suite['skipped'] == 0,
+            'full MOOSE suite is incomplete or failed')
+    for name, expected in suite['source_sha256'].items():
+        require(sha256(ROOT / name) == expected, f'source changed since full MOOSE suite: {name}')
+    jac = json.loads((ROOT / 'validation/reacting_full_jacobian.json').read_text())
+    require(jac['status'] == 'passed' and len(jac['jacobian_relative_absolute_errors']) >= 3,
+            'missing full transient Jacobian comparisons')
+    require(all(a <= 1e-7 and b <= 1e-4 for a,b in jac['jacobian_relative_absolute_errors']),
+            'reacting Jacobian exceeds acceptance limits')
+    mandel = json.loads((ROOT / 'validation/mandel_rebuild_verification.json').read_text())
+    require(mandel['accepted'] and all(mandel['gates'].values()), 'current inherited Mandel regression failed')
+    with (ROOT / 'data/lawal_kim/lawal_kim_endpoint_curated.csv').open() as stream:
+        require(len(list(csv.DictReader(stream))) == 47, 'Lawal-Kim curation count drift')
 
 
 def audit_curated_data() -> None:
@@ -192,12 +246,17 @@ def audit_manuscript() -> None:
         "figures/mandel_pressure_profiles.pgf",
         "figures/mandel_displacements.pgf",
         "figures/mandel_finite_deformation.pgf",
-        "figures/mandel_normalized_biot_contours.pgf"
+        "figures/mandel_normalized_biot_contours.pgf",
+        "figures/reacting_convergence.pdf",
+        "figures/reaction_biot_path.pdf",
+        "figures/reaction_biot_verification.pdf",
+        "figures/reacting_finite_compression.pdf"
     ]
     for name in required:
         require((ROOT / name).is_file(), f"missing manuscript resource: {name}")
     log = (ROOT / "paper/build/main.log").read_text(encoding="utf-8", errors="ignore")
     require("Undefined control sequence" not in log, "LaTeX undefined control sequence")
+    require("Overfull" not in log, "LaTeX overfull content")
     require("There were undefined references" not in log, "LaTeX undefined references")
     require("Citation" not in log or "undefined" not in log.lower(), "LaTeX undefined citation")
     require((ROOT / "moose_app/reacting_biot_ad-opt").is_file(), "standalone MOOSE executable is missing")
@@ -207,7 +266,8 @@ def main() -> int:
     audits = (
         audit_portability,
         audit_q2_q1_scope,
-        audit_sync,
+        audit_reacting_equation_map,
+        audit_reacting_results,
         audit_curated_data,
         audit_finite_deformation_results,
         audit_implicit_poroplastic_results,

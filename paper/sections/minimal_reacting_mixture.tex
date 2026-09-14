@@ -1,9 +1,9 @@
-\section{Minimal reacting mixture}
+\section{Common-skeleton kinematics and phase mass}
 \label{sec:minimal-reacting-mixture}
 
 We consider the phase sets
-\(\mathcal S=\{A,B\}\) and \(\mathcal F=\{w\}\).  The solids share a skeleton
-motion, whereas water can move relative to it.  Let \(\mbf X\) be a skeleton
+\(\mathcal S=\{A,B\}\) and \(\mathcal F=\{f\}\).  The solids share a skeleton
+motion, whereas the fluid can move relative to it.  Let \(\mbf X\) be a skeleton
 reference coordinate, \(\mbf x=\bs\chi(\mbf X,t)\) its current position, and
 \(\mbf u=\mbf x-\mbf X\) its displacement.  The associated kinematics are
 \begin{equation}
@@ -11,7 +11,7 @@ reference coordinate, \(\mbf x=\bs\chi(\mbf X,t)\) its current position, and
  \qquad
  J=\det\mbf F>0,
  \qquad
- \mbf v_S=\left.\frac{\partial\bs\chi}{\partial t}\right|_{\mbf X}.
+ \mbf v_{\mc S}=\left.\frac{\partial\bs\chi}{\partial t}\right|_{\mbf X}.
  \label{eq:reacting-skeleton-kinematics}
 \end{equation}
 
@@ -32,77 +32,75 @@ Here \(\bar{\mbf F}_s\) changes the intrinsic solid volume, whereas
 The same \(\mbf F\) therefore permits different solid phase allocations.
 
 Let \(\phi_\xi\) and \(\bar\rho_\xi\) be the phase volume fraction and
-intrinsic density.  The solid reference masses and water reference storage are
+intrinsic density.  The solid reference masses and fluid reference storage are
 \begin{align}
  M_s&=J\phi_s\bar\rho_s,
  &&s\in\mathcal S,
  \label{eq:reacting-solid-reference-masses}\\
- M_w&=J\phi_w\bar\rho_w(p_E),
+ M_f&=J\phi_f\bar\rho_f(\bar p_E),
  \qquad
- \phi_w=1-\phi_A-\phi_B.
+ \phi_f=1-\phi_A-\phi_B.
  \label{eq:reacting-water-reference-storage}
 \end{align}
-The pressure \(p_E\) is compression positive.  In this neutral, single-water,
-no-capillarity specialization it equals the intrinsic water pressure.  The
-barotropic water equation of state \(\bar\rho_w(p_E)\) is a constitutive
+The equivalent pressure \(\bar p_E\) retains the notation of the companion
+theory and is compression positive.  In this neutral, single-fluid,
+no-capillarity specialization it equals the intrinsic fluid pressure.  The
+barotropic fluid equation of state \(\bar\rho_f(\bar p_E)\) is a constitutive
 choice; it is not an additional global field.
 
 The material mass convention assigns chemical production to the phase
 allocation while a true-solid parcel remains locally mass preserving:
 \begin{align}
- M_s&=\phi_{s0}\bar\rho_{s0}+C_s,
+ M_s&=\phi_{s0}\bar\rho_{s0}+\mc C_s,
  \label{eq:reacting-solid-material-balance}\\
  \bar J_s\bar\rho_s&=\bar\rho_{s0},
  \label{eq:reacting-true-solid-mass}\\
- a_s\phi_s\bar\rho_{s0}&=\phi_{s0}\bar\rho_{s0}+C_s.
+ a_s\phi_s\bar\rho_{s0}&=\phi_{s0}\bar\rho_{s0}+\mc C_s.
  \label{eq:reacting-allocation-mass-identity}
 \end{align}
-Equation~\eqref{eq:reacting-allocation-mass-identity} is the key separation:
+Here \(\mc C_s\) is the accumulated signed mass production per reference volume,
+and the subscript \(0\) denotes the reference state.
+Equation~\eqref{eq:reacting-allocation-mass-identity} separates the two effects:
 reaction changes \(a_s\phi_s\), whereas
 \eqref{eq:reacting-true-solid-mass} describes a true material parcel.  Taking
 the skeleton-following derivative of
 \eqref{eq:reacting-distension-split} and
 \eqref{eq:reacting-true-solid-mass} gives
 \begin{equation}
- \frac{D_Sa_s/Dt}{a_s}
+ \frac{D_{\mc S}a_s/Dt}{a_s}
  =
- \nabla_{\mbf x}\mathbin{\cdot}\mbf v_S
- +\frac{D_S\bar\rho_s/Dt}{\bar\rho_s}.
+ \nabla_{\mbf x}\mathbin{\cdot}\mbf v_{\mc S}
+ +\frac{D_{\mc S}\bar\rho_s/Dt}{\bar\rho_s}.
  \label{eq:reacting-distension-evolution}
 \end{equation}
-This rate is a constitutive output required by the storage and tangent
-calculations, not an auxiliary visualization quantity.
+Thus intrinsic-density change and common volume change jointly determine
+distension. The implementation evaluates phase fractions and distensions in
+the constitutive solve, and computes stored fluid mass directly from that
+state.
 
-Let \(r\) be one reaction progress rate per current mixture volume and time,
+Let \(r\) be one signed mass-progress rate per current mixture volume and time,
 with signed mass stoichiometric coefficients
-\(\nu_A,\nu_B,\nu_w\).  We use the product-mass normalization
+\(\nu_A,\nu_B,\nu_f\).  We use the product-mass normalization
 \begin{equation}
- \nu_A=-\zeta_A,
- \qquad
- \nu_B=1,
- \qquad
- \nu_w=-\zeta_w,
- \qquad
- \zeta_A+\zeta_w=1,
- \qquad
- \zeta_A,\zeta_w>0.
+ \nu_B=1,\qquad \nu_A<0,\qquad \nu_f<0,\qquad
+ \nu_A+\nu_B+\nu_f=0.
  \label{eq:reacting-mass-stoichiometry}
 \end{equation}
-Thus positive \(r\) consumes \(A\) and water and forms \(B\).  The source
+Thus positive \(r\) consumes \(A\) and fluid and forms \(B\).  The source
 balances on the skeleton reference domain are
 \begin{align}
  \dot M_A&=J\nu_A r,
  \label{eq:reactant-reference-balance}\\
  \dot M_B&=J\nu_B r,
  \label{eq:product-reference-balance}\\
- \dot M_w+\operatorname{Div}_{\mbf X}\mbf W_w&=J\nu_w r.
+ \dot M_f+\operatorname{Div}_{\mbf X}\mbf W_f&=J\nu_f r.
  \label{eq:water-reference-balance}
 \end{align}
 The overdot in these equations holds \(\mbf X\) fixed.  Summing the three
 balances and using \eqref{eq:reacting-mass-stoichiometry} gives
 \begin{equation}
- \dot M_A+\dot M_B+\dot M_w+
- \operatorname{Div}_{\mbf X}\mbf W_w=0.
+ \dot M_A+\dot M_B+\dot M_f+
+ \operatorname{Div}_{\mbf X}\mbf W_f=0.
  \label{eq:reacting-total-reference-mass}
 \end{equation}
 Equation~\eqref{eq:reacting-total-reference-mass} is a diagnostic only: the

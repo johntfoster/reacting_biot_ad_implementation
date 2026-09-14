@@ -1,0 +1,16 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+  [all_fields_spatial_convergence]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_mms.py'
+    max_time = 1200
+    requirement = 'Q2 displacement and Q1 pressure, phase masses, and transfer potential shall converge for independently manufactured full reaction, Darcy, momentum and gauge balances without added stabilization.'
+  []
+  [full_reacting_jacobian]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_mms.py --jacobian'
+    max_time = 300
+    requirement = 'The transient reacting Jacobian shall include allocation, chemical work, simultaneous rate-flux feedback, stored mass, transfer gauge and reaction momentum derivatives at every tested Newton iteration.'
+  []
+[]

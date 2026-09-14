@@ -1,0 +1,17 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+  [product_reference_guard]
+    type = RunException
+    input = material_point.i
+    cli_args = 'product_fraction=0'
+    expect_err = 'reacting kinetics requires a positive product reference phase'
+    requirement = 'Active reaction shall require the declared product reference even if a constitutive fixture or the one-solid verification mode omits that phase.'
+  []
+  [rate_flux_feedback]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reacting_transport.py'
+    max_time = 180
+    requirement = 'Generalized work and corrected Darcy velocity shall solve the same constitutive problem, including body and inertia forces, conversion resistance, momentum insertion, signed source closure, dissipation, reverse reaction, and Galilean invariance.'
+  []
+[]

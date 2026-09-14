@@ -1,11 +1,41 @@
-# Reacting nonlinear-Biot A+B+water implementation paper
+# Reacting nonlinear-Biot A+B+fluid implementation paper
 
 > **Current scope.** The active formulation is the reacting common-skeleton
-> \(A+B+w\) specialization rooted at paper/main.tex, THEORY.md, CODE.md, and
+> \(A+B+f\) specialization rooted at paper/main.tex, THEORY.md, CODE.md, and
 > validation/equation_to_moose_map.yml.  The inherited one-solid, poroplastic,
 > and Mandel material described below is retained solely as a nonreacting
 > regression baseline.  It does not implement the coupled allocation closure,
 > reaction kinetics, or reacting flux and momentum terms.
+
+## Reacting contribution
+
+The five primary fields are Q2 displacement and continuous Q1 equivalent
+pressure, reactant mass, product mass, and transfer potential. A common energy
+selects the coupled solid allocations and supplies stress, fluid storage,
+chemical potentials, and frozen-reaction phase and aggregate Biot coefficients.
+A simultaneous local solve couples generalized reaction kinetics to the full
+isotropic conversion-corrected Darcy flux and reaction momentum insertion.
+
+The controlled reaction sweep reports both phase coefficients and their
+aggregate at fixed volume and pressure. Independent true-volume and
+total-stress perturbations verify 72 reacted states.
+
+The implemented model is verified by independent energy derivatives, sealed
+forward and reverse reaction, manufactured spatial convergence, the complete
+AD Jacobian, and drained/sealed 15% compression. Virtual drained and unjacketed
+loading tests verify the modulus-ratio observable used to interpret the curated
+Lawal–Kim treatment endpoints. These data are not used to infer a kinetic law.
+
+The canonical manuscript is [paper/main.tex](paper/main.tex); the compiled
+artifact is `paper/build/main.pdf`. [CODE.md](CODE.md) describes object ownership,
+and [the equation map](validation/equation_to_moose_map.yml) links the manuscript
+to implementation and verification. The [rebuild audit](validation/manuscript_rebuild_audit_2026-09-09.md)
+records equation decisions, source snapshots, and numerical evidence. The
+[manuscript reconsideration](validation/manuscript_reconsideration_2026-09-09.md)
+records the notation corrections and direct coefficient verification.
+[Reaction curves](figures/reaction_biot_path.pdf) and
+[coefficient verification](figures/reaction_biot_verification.pdf) reproduce
+the central manuscript results from the [state table](validation/reaction_biot_path.csv).
 
 ## Inherited nonreacting baseline archive
 
@@ -45,7 +75,7 @@ the archive; their physical limitations are recorded in
 
 - `paper/` — canonical LaTeX manuscript rooted at `paper/main.tex`
 - `moose_app/` — standalone minimal MOOSE application and focused tests
-- `moose/` — shared-source manifest and synchronization state
+- `moose/` — historical import/synchronization records, retained as evidence
 - `validation/` — analytical comparisons, curated data, and traceability
 - `scripts/` — figure, extraction, provenance, and repository-validation tools
 - `agent_environment/` — portable manuscript, research, and MOOSE skills
@@ -63,19 +93,10 @@ The repository can be used as a complete manuscript workspace without another
 checkout. `AGENTS.md` identifies `paper/main.tex` as the source of truth and
 defines the manuscript build, citation, equation, and MOOSE workflows.
 
-Shared MOOSE files are synchronized with the authoritative general simulator
-repository. A successful pull records its local location in the ignored
-`.agent-runtime/master_repository` file:
-
-```sh
-tools/sync_biot_moose.py check
-tools/sync_biot_moose.py pull --master PATH_TO_MASTER
-tools/sync_biot_moose.py push
-```
-
-An agent may edit shared MOOSE files here. `push` copies those edits to the
-master only when its files still match the recorded base; divergent edits fail
-without overwriting either repository.
+This repository owns all tracked application source. Companion manuscripts
+and the inherited nonlinear-Biot repository are read-only theory and regression
+evidence. The old synchronization tool and records are historical assets; the
+active build, tests, and validation have no sibling-checkout dependency.
 
 ## Reproduce
 
@@ -93,15 +114,16 @@ Provision missing dependencies only when authorized:
 agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh setup
 ```
 
-Build, run the Mandel and Q1 Jacobian tests, regenerate figures and manuscript,
+Build, run the reacting and inherited regression suites, regenerate figures and manuscript,
 and validate the package with:
 
 ```sh
 make reproduce
 ```
 
-Useful focused targets are `make build`, `make test`, `make mandel`, `make
-figures`, `make paper`, `make validate`, and `make sync-check`.
+Useful focused targets are `make build`, `make test`, `make reacting`, `make mandel`,
+`make figures`, `make paper`, and `make validate`. The optional `make plastic`
+and `make baseline-figures` targets regenerate inherited archive artifacts.
 
 The numerical results constitute implementation verification, analytical
 benchmark comparison, and synthetic finite-deformation discrimination. They do

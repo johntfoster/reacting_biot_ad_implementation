@@ -1,0 +1,47 @@
+\section{Phase pressure work and the stress transformation}
+\label{app:phase-pressure-work}
+
+The specific fixed-pressure transform uses the companion notation
+\begin{equation}
+ \widetilde\psi_s=\psi_s+\bar p_E\bar v_s.
+ \label{eq:phase-legendre-transform}
+\end{equation}
+All derivatives below follow the common mechanical equilibrium at fixed
+reacted masses and pressure. Define the common-reference phase stresses by
+\begin{equation}
+ \mbf P_s'=M_s\left.\frac{D\widetilde\psi_s}{D\mbf F}\right|_{\bar p_E,M_A,M_B},
+ \qquad
+ \mbf P_s^{\prime\prime}=M_s\left.\frac{D\psi_s}{D\mbf F}\right|_{\bar p_E,M_A,M_B}.
+ \label{eq:phase-common-reference-stresses}
+\end{equation}
+Since the equilibrated true volume depends on deformation through \(J\),
+the difference is
+\begin{equation}
+ \mbf P_s'=\mbf P_s^{\prime\prime}
+       +\phi_s(1-\bar B_s^{\mathrm{fr}})\bar p_EJ\mbf F^{-T}.
+ \label{eq:phase-fixed-pressure-stress-transform}
+\end{equation}
+Pushing forward gives the partial Cauchy-stress relation
+\begin{equation}
+ \bs\sigma_s'=\bs\sigma_s^{\prime\prime}
+       +\phi_s(1-\bar B_s^{\mathrm{fr}})\bar p_E\mbf I,
+ \qquad
+ \bs\sigma_s^{(\cdot)}=J^{-1}\mbf P_s^{(\cdot)}\mbf F^T.
+ \label{eq:phase-cauchy-stress-transform}
+\end{equation}
+This is the common-skeleton phase-to-aggregate transformation
+\citep{foster2026multicomponent}. With
+\(\mbf P^{\prime\prime}=\sum_s\mbf P_s^{\prime\prime}\), the total stress is
+\begin{equation}
+ \mbf P=\sum_s\mbf P_s'-\bar p_EJ\mbf F^{-T}
+       =\mbf P^{\prime\prime}-B^{\mathrm{fr}}\bar p_EJ\mbf F^{-T}.
+ \label{eq:reacting-total-first-piola}
+\end{equation}
+The phase-energy partition in Appendix~\ref{app:constitutive-energy} includes
+the shared contact interaction. Its sum, and therefore the total and
+aggregate double-prime stresses, are determined by the stated common energy.
+An individual phase transform need not have pressure derivative \(\bar v_s\)
+when its energy depends on the other phase's local state. Pressure-volume
+conjugacy belongs to the complete stationary expression in
+\eqref{eq:coupled-allocation-fixed-pressure-potential}. This distinction is
+necessary when differentiating the coupled model.

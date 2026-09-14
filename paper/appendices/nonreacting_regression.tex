@@ -8,16 +8,16 @@ then give
 \begin{equation}
  \dot M_A=0,
  \qquad
- \dot M_w+\operatorname{Div}_{\mbf X}\mbf W_w=0.
+ \dot M_f+\operatorname{Div}_{\mbf X}\mbf W_f=0.
  \label{eq:nonreacting-reference-balances}
 \end{equation}
 The conversion resistance and transfer-potential force vanish, so
 \begin{equation}
- \mbf W_w
+ \mbf W_f
  =
- -\rho_wJ\mbf F^{-1}
- \frac{\bs\kappa_w}{\mu_w}
- \mbf F^{-T}\nabla_{\mbf X}p_E
+ -\bar\rho_fJ\mbf F^{-1}
+ \frac{\bs\kappa_f}{\mu_f^{\mathrm{visc}}}
+ \mbf F^{-T}\nabla_{\mbf X}\bar p_E
  \label{eq:nonreacting-darcy-limit}
 \end{equation}
 after inertia and gravity are neglected.  The aggregate coefficient reduces
@@ -31,3 +31,22 @@ to the active-phase contribution,
 The imported Mandel pressure/displacement comparison exercises this limit.  It
 is retained to protect the reference kinematics and AD stress/storage paths;
 it is not evidence for the reacting closures.
+
+The plane-strain Mandel calculation uses a quarter-domain of
+\(1\times0.1\)~m, a 0.1~MPa compressive load, initial solid fraction 0.9,
+skeleton bulk and shear moduli of 1 and 0.75~GPa, intrinsic solid modulus
+2.5~GPa, and fluid modulus 8~GPa. The permeability is
+\(1.5\times10^{-12}\)~m\(^2\), viscosity is
+\(10^{-3}\)~Pa\,s, and reference fluid density is 1000~kg/m\(^3\).
+The corresponding reference Biot coefficient is 0.6. The inherited formulation
+retains its Q2 solid partial-density field in addition to Q2 displacement and
+Q1 pressure.
+
+On 20\(\times\)2 and 40\(\times\)4 meshes, with time steps 0.004,
+0.002, and 0.001~s, the complete benchmark to 0.702~s passes the retained
+acceptance conditions. The maximum pressure error normalized by the analytical
+pressure scale is 0.02822, below its 0.04 limit. Maximum relative lateral
+displacement error is 0.004590, below 0.008. The analytical root-truncation
+error is \(1.51\times10^{-5}\) on the pressure scale. Separate mesh and
+time comparisons, local mass and EOS constraints, and the transient AD
+Jacobian are retained in the verification record.

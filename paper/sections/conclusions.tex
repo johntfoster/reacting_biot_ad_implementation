@@ -1,30 +1,37 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-We specified an implementation-ready finite-deformation specialization for a
-reactant solid, a product solid, and water.  The common skeleton kinematics
-separate true-solid deformation from phase allocation.  A coupled packing
-potential selects the two allocations at fixed pressure, while reacting mass
-balances change the reference masses and the true-solid mass convention
-supplies intrinsic density and distension evolution.
+We formulated and implemented the phase and aggregate nonlinear Biot
+coefficients for two reacting solids sharing a finite-deformation skeleton
+with mobile fluid. A fixed-pressure mechanical perturbation at each reacted
+state determines both phase tangents. Their aggregate equals the derivative
+of pore volume with respect to skeleton volume and the negative pressure
+derivative of mean total stress. These identities make the coefficient a
+constitutive output shared by mass and momentum.
 
-The transfer potential provides a consistent gauge for phase transfer work.
-It yields a generalized reaction force with a nonnegative dissipation
-condition, appears in the reaction-corrected Darcy flux, and carries the
-momentum of inserted mass.  The fixed-pressure phase tangents combine into an
-aggregate nonlinear Biot coefficient, which supplies the pressure contribution
-to the total first Piola stress.
+The controlled reaction sweep separates changes in phase amounts from changes
+in phase tangents. At fixed \(J=1\) and \(\bar p_E=0\), the example aggregate
+decreases from 0.82750 to 0.80404. Changing phase fractions contributes
+\(-0.01276\), while changing phase tangents contributes \(-0.01070\).
+The latter contribution accounts for approximately 46\% of the decrease under
+the stated comparison. Compression increases the magnitude of the reaction
+sensitivity for the selected parameters. Independent true-volume
+perturbations verify both phase coefficients, and total-stress pressure
+perturbations verify the aggregate over 72 reacted states. The uncoupled
+analytic limit isolates the contribution from changing phase amounts.
 
-The first numerical coefficient is explicitly frozen with respect to reaction
-and mechanically equilibrated with respect to the permitted local allocation
-response.  This distinction fixes the controls of the planned local AD tangent
-and its centered-difference oracle.  The implementation contract and
-verification ladder retain the one-solid Mandel calculation as a nonreacting
-regression, then require material-point, sealed 0-D, manufactured-solution,
-and finite-deformation reacting tests before physical claims are made.
+The finite-rate implementation uses generalized transfer work and retains
+conversion in Darcy resistance, relative-flow forcing, and momentum.
+Stored-mass backward Euler preserves sealed total mass to solver tolerance.
+Manufactured solutions verify spatial convergence and the global Jacobian;
+the inherited Mandel problem supplies a separate nonreacting regression.
+Drained and sealed compression show how reaction changes pressure and the
+coefficient under different hydraulic controls.
 
-The next implementation step is the coupled allocation, phase-state, tangent,
-and fixed-pressure stress material layer.  A future chemical-equilibrium
-tangent requires a separately posed water-reservoir and inventory problem.
-The Lawal--Kim endpoint data become a physical comparison only after their
-provenance, uncertainty, and independent state constraints are curated.
+Matched drained and unjacketed increments provide the modulus ratio associated
+with the frozen coefficient. The Lawal--Kim observations supply
+pressure-dependent treatment endpoints for that comparison. Their treatment
+durations do not determine reference phase masses or a kinetic law.
+Mineral-specific prediction requires additional state and constitutive data.
+Phase disappearance, unsaturated conditions, and chemically equilibrated
+mechanical measurements require separate extensions and verification.

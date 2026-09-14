@@ -1,0 +1,423 @@
+{
+  "status": "passed",
+  "passed": 43,
+  "failed": 0,
+  "skipped": 0,
+  "started": "2026-09-09 16:00:42",
+  "completed": "2026-09-09 16:07:43",
+  "executable": "moose_app/reacting_biot_ad-opt",
+  "executable_sha256": "403e92e7ee35659e64e2063e7489bc4577cd4bfc01dbc9658164aaa03243718f",
+  "framework_commit": "abafb58b67a6037c6723ffeb19647c84484466da",
+  "tests": [
+    {
+      "name": "test:app_identity.nonreactive_elastic_baseline_snapshot",
+      "status": "OK",
+      "type": "CSVDiff",
+      "command": "moose_app/reacting_biot_ad-opt -i ../poroplastic_biot/poroplastic_delta_b_elastic.i Outputs/file_base=baseline_elastic_out --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4951887130737305
+    },
+    {
+      "name": "test:app_identity.reacting_biot_app_identity",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_app_identity.py",
+      "seconds": 1.3798508644104004
+    },
+    {
+      "name": "test:coupled_constitutive.constitutive_jacobian",
+      "status": "OK",
+      "type": "PetscJacobianTester",
+      "command": "moose_app/reacting_biot_ad-opt -i constitutive_jacobian.i Outputs/exodus=false -snes_test_err 1e-9 --allow-test-objects -snes_test_jacobian -snes_force_iteration -snes_type ksponly -ksp_type preonly -pc_type none -snes_convergence_test skip --required-capabilities=method=opt --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4449028968811035
+    },
+    {
+      "name": "test:coupled_constitutive.energy_state_tangents",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_coupled_constitutive.py",
+      "seconds": 43.56887888908386
+    },
+    {
+      "name": "test:coupled_constitutive.product_seed_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i material_point.i mb_value=0 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4287943840026855
+    },
+    {
+      "name": "test:coupled_constitutive.reaction_path_phase_and_aggregate_biot",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reaction_biot_path.py",
+      "seconds": 312.97692823410034
+    },
+    {
+      "name": "test:coupled_constitutive.virtual_drained_unjacketed_moduli",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_virtual_moduli.py",
+      "seconds": 60.14719867706299
+    },
+    {
+      "name": "test:coupled_constitutive.water_floor_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i material_point.i ma_value=2900 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.470998764038086
+    },
+    {
+      "name": "test:implicit_poroplastic.implicit_plastic_active_jacobian",
+      "status": "OK",
+      "type": "PetscJacobianTester",
+      "command": "moose_app/reacting_biot_ad-opt -i active_jacobian.i Outputs/exodus=false --allow-test-objects -snes_test_jacobian -snes_force_iteration --required-capabilities=method=opt --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4366357326507568
+    },
+    {
+      "name": "test:implicit_poroplastic.implicit_plastic_consistency",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_implicit_poroplastic.py --quick",
+      "seconds": 6.699999094009399
+    },
+    {
+      "name": "test:mandel_implicit_biot.mandel_water_q2_q1_bdf2",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i mandel_water_q2_q1.i Executioner/scheme=bdf2 Executioner/end_time=0.014 Outputs/file_base=mandel_water_q2_q1_bdf2 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.6427016258239746
+    },
+    {
+      "name": "test:mandel_implicit_biot.mandel_water_q2_q1_jacobian",
+      "status": "OK",
+      "type": "PetscJacobianTester",
+      "command": "moose_app/reacting_biot_ad-opt -i implicit_biot_q2_q1_jacobian.i Outputs/exodus=false --allow-test-objects -snes_test_jacobian -snes_force_iteration --required-capabilities=method=opt --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4152946472167969
+    },
+    {
+      "name": "test:mandel_implicit_biot.mandel_water_q2_q1_smoke",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i mandel_water_q2_q1.i Executioner/end_time=0.014 Outputs/file_base=mandel_water_q2_q1_smoke --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.703505039215088
+    },
+    {
+      "name": "test:mandel_implicit_biot.mandel_water_q2_q1_verification",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_mandel_implicit_biot.py --quick",
+      "seconds": 8.263628721237183
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_b_feedback",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_b_feedback.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4605560302734375
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_delta_b",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_delta_b.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4448003768920898
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_delta_b_20",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_delta_b_20.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4622344970703125
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_delta_b_30",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_delta_b_30.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4891247749328613
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_delta_b_elastic",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_delta_b_elastic.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.475827932357788
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_delta_b_sweep",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_delta_b_sweep.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.5231406688690186
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_general_path",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_general_path.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4253754615783691
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_tensorial_load_unload",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i tensorial_load_unload.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.5159904956817627
+    },
+    {
+      "name": "test:poroplastic_biot.poroplastic_unload_tangent",
+      "status": "OK",
+      "type": "RunApp",
+      "command": "moose_app/reacting_biot_ad-opt -i poroplastic_unload_tangent.i --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4393346309661865
+    },
+    {
+      "name": "test:reacting_finite_deformation.drainage_reaction_and_refinement",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_finite_cases.py",
+      "seconds": 30.432751417160034
+    },
+    {
+      "name": "test:reacting_mms.all_fields_spatial_convergence",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_mms.py",
+      "seconds": 6.9250500202178955
+    },
+    {
+      "name": "test:reacting_mms.full_reacting_jacobian",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_mms.py --jacobian",
+      "seconds": 1.787198781967163
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_aggregate_biot_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i reactant_Ksk=2.5e10 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4140899181365967
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_inactive_phase_mass_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i product_phi0=0 M_B_value=160 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4236035346984863
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_negative_mass_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i M_A_value=-5 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4055798053741455
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_nonadmissible_biot_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i reactant_Ksk=4e9 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4193661212921143
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_outer_ad_jacobian",
+      "status": "OK",
+      "type": "PetscJacobianTester",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_momentum_jacobian.i Outputs/exodus=false --allow-test-objects -snes_test_jacobian -snes_force_iteration --required-capabilities=method=opt --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4086241722106934
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_oversaturation_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i M_A_value=2900 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.434866189956665
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_phase_disappearance_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i M_B_value=0 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.438690423965454
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_phase_incompressible_limit",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_state_material.py --mode incompressible",
+      "seconds": 4.338447093963623
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_phase_saturation_and_positivity",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_state_material.py --mode saturation",
+      "seconds": 2.885017156600952
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_phase_state_identities",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_state_material.py --mode identities",
+      "seconds": 5.760150909423828
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_phase_tangent_centered_difference",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_state_material.py --mode tangent",
+      "seconds": 43.26476740837097
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_prior_inadmissible_set_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i reacting_state_material_point.i reactant_K=2.5e9 reactant_Ksk=1e9 product_K=1.8e10 product_Ksk=8e8 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4236693382263184
+    },
+    {
+      "name": "test:reacting_phase_state.reacting_single_solid_reaction_off_regression",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_single_solid_regression.py",
+      "seconds": 8.725974321365356
+    },
+    {
+      "name": "test:reacting_transport.product_reference_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i material_point.i product_fraction=0 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.4446732997894287
+    },
+    {
+      "name": "test:reacting_transport.rate_flux_feedback",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_reacting_transport.py",
+      "seconds": 9.993332147598267
+    },
+    {
+      "name": "test:sealed_reaction.phase_conservation_and_time_convergence",
+      "status": "OK",
+      "type": "RunCommand",
+      "command": "python3 ../../../../validation/scripts/check_sealed_reaction.py",
+      "seconds": 7.665257692337036
+    },
+    {
+      "name": "test:sealed_reaction.time_scheme_guard",
+      "status": "OK",
+      "type": "RunException",
+      "command": "moose_app/reacting_biot_ad-opt -i sealed.i Executioner/scheme=bdf2 --allow-test-objects --disable-perf-graph-live --color off --compute-device=cpu",
+      "seconds": 1.411940574645996
+    }
+  ],
+  "source_sha256": {
+    "moose_app/include/base/ReactingBiotADApp.h": "f47a5a2919f7990f890568c7c56852d03494815a227c453a308fb08d2f890375",
+    "moose_app/include/kernels/ADMaterialPropertyResidual.h": "c086f659c2adcaec938e44a57151aac19e367a00a98aaa2eae53e5f6f3dc82a5",
+    "moose_app/include/kernels/ADReactingStoredMassTimeDerivative.h": "8d9c3dc2beda0cf93f5a16a3fc786536d64b677b5f538fa76ed9971d57c3711b",
+    "moose_app/include/kernels/ADReferenceComponentFluxTerm.h": "0546e5e8ccfd8162352843b6278a6f71b0442baf2362a426308cf6aca18caf38",
+    "moose_app/include/kernels/ADReferenceMaterialStorageRateTerm.h": "c5cf92ceede8f5fd1d90d86946e9967d7cf074635a40aafdf3fc6adbad342cfa",
+    "moose_app/include/kernels/ADReferenceSolidMomentum.h": "86c3474bfbaaac88cb94003e01baebedae450a4360fcff3bec086898a426b68a",
+    "moose_app/include/materials/ADBinarySolidSpatialMassMaterial.h": "b1c38b7707f46120f9e2e7939f360ceaf30a35473d1101cc8ccc163a7e2043d2",
+    "moose_app/include/materials/ADBiotDarcyReferenceFluxMaterial.h": "822102b9813e3d592b2e98744be9a6fbf4ad7eb3ae6a2473597e1b4c74658caa",
+    "moose_app/include/materials/ADBiotPressureStorageMaterial.h": "1f72903cd280f542ed35c20daca6647cdebf9ca2d1abe1496ae682b984f04c05",
+    "moose_app/include/materials/ADConstantDeformationGradientMaterial.h": "eef6d796c8ba8c6908e16e3c7ddf95c2fd2385c5b34caeda8c5900758046cb58",
+    "moose_app/include/materials/ADConstrainedSkeletonBiotMaterial.h": "ee709a054ae7cb2d50c9ad2b8166bcf769fa331b87907a72a761062a4ca4fab9",
+    "moose_app/include/materials/ADDruckerPragerPoroplasticBiotMaterial.h": "5bde09f8cdeac12823bf23c90bd71e4ca93722aa103b1a306f86205eceadd007",
+    "moose_app/include/materials/ADImplicitPoroplasticBiotMaterial.h": "2f09823d056a27dd82b4c9cd458504e09c5aa89a729476fa380cd54f01a43950",
+    "moose_app/include/materials/ADLocalElasticMineralBiotMaterial.h": "ca2bef50ec0464dd42542f909f8656bb5b7b3403f27628848646cac526942422",
+    "moose_app/include/materials/ADPlasticStateBiotMaterial.h": "fe30574d86457f973edbdf7086d9c13820b2a523a5c09adda2506310e5eae74f",
+    "moose_app/include/materials/ADPoroplasticBiotCoefficientMaterial.h": "a63e604e7d58332c4215748e8fec529818030962fcab308f4a7a18ab1509d330",
+    "moose_app/include/materials/ADReactingBiotTangentMaterial.h": "0453832d06243253d9115df501a878d462acfbf4f025296fc0ac11fb50050c0f",
+    "moose_app/include/materials/ADReactingCoupledConstitutiveMaterial.h": "d56544dbd4f8748685f02eb435ad32dbbc7f2810a6217cba147e6f8b112cab05",
+    "moose_app/include/materials/ADReactingPhaseStateMaterial.h": "8f58e25260b8dbe7f650054d237346ba654366fe1eea3b643d6b8f0643cef7fc",
+    "moose_app/include/materials/ADReactingReferenceKinematics.h": "d3c36cece662397bf9e6d5c5fee680a7d140ceca0189f5ec0ea3f010210940cd",
+    "moose_app/include/materials/ADReactingTransportMaterial.h": "7ced83b8a70bd83f6042752b37b8707fbcc65d6d549195e56d13e0db4c6a1216",
+    "moose_app/include/materials/ADReferenceSolidStressMaterial.h": "773dc3edecea20cff3020a2aeea92f55d1371d4f7861a13ac951e2dd651a7d4a",
+    "moose_app/include/materials/ADSolidReferenceKinematics.h": "343d81f2c8479d6abf8a8d131d8b6bf5bccc5d3237961c03bbcd8a3af73d5d12",
+    "moose_app/include/materials/ADTensorialPoroplasticBiotMaterial.h": "b7c5d480974def77eba9b8e8475f308782f1984a9388cd5f8ec18debea51a7a5",
+    "moose_app/include/materials/ADVolumetricBarotropicSkeletonStressMaterial.h": "81e73a536bcf34e88b7c028cf993d436d65d559266876e663ac8c7b23fd8e5ed",
+    "moose_app/include/postprocessors/ADMaterialScalarL2Error.h": "66a08ec210a09d830bc0d45cc86e588704c89cdec20562fb7ffd1dac3c1a4fc4",
+    "moose_app/src/base/ReactingBiotADApp.C": "c302954e44102846c35fcaf98195003c87846445d130743cb3fceb2ec6292590",
+    "moose_app/src/kernels/ADMaterialPropertyResidual.C": "f579c7d8a0fe3d654366aaff7f347580ee28c6821d2b086f947385f2b1b973b7",
+    "moose_app/src/kernels/ADReactingStoredMassTimeDerivative.C": "7be659a92e380c1e1c52973e61ceaa99a7994fab0a860800a09e37de5efd90e1",
+    "moose_app/src/kernels/ADReferenceComponentFluxTerm.C": "98d22a1419b61f62bc15226f680ede04b3e4d2cdaefe5c8980f478b444b1b948",
+    "moose_app/src/kernels/ADReferenceMaterialStorageRateTerm.C": "37949b95362ac61164504f8ee11d4cbd090baaac345a30b9bb01f70b538314a9",
+    "moose_app/src/kernels/ADReferenceSolidMomentum.C": "5638c184647e3363f5e5a1df0cf75a9309e19ab7a297bf83f6a7413bdc659a4d",
+    "moose_app/src/main.C": "19cd62e70287b09291428a294155500f790972594314ad1ce3db1b2cc9d540a0",
+    "moose_app/src/materials/ADBinarySolidSpatialMassMaterial.C": "a91cb763ec048927d93f330d12a021c1e0ad5c2451116263b168941609093db7",
+    "moose_app/src/materials/ADBiotDarcyReferenceFluxMaterial.C": "127f3a46b7f96543c6fd8854c859fd24454a3ed92f0d2ddb856ff14a87bfc98c",
+    "moose_app/src/materials/ADBiotPressureStorageMaterial.C": "ff889d4b502934a8ea80aabbc973a7b6ee89d869dd7f8db4aea02b25eeb7f12d",
+    "moose_app/src/materials/ADConstantDeformationGradientMaterial.C": "9db5bbcc94428a2e38c75e3bef8555bc962d489192e1dc3f5d08d8658e7179a8",
+    "moose_app/src/materials/ADConstrainedSkeletonBiotMaterial.C": "d8342f30188842ecb4aa3dac71d701adce16dc78d4f2d4ee9eabd53459c0aeb5",
+    "moose_app/src/materials/ADDruckerPragerPoroplasticBiotMaterial.C": "a62f4de8c1563a310ab5318a135dbb7042d8463f5ad23f6d8b16c68e4f57696c",
+    "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C": "679471151ba7a5e6d554fe674736ed3d9bdc248ea6cf242268a582518c0a012e",
+    "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C": "7395fcfa194b04447060f4cc0f038b9a5f18c3ace47e8a2169b63a05579e67bb",
+    "moose_app/src/materials/ADPlasticStateBiotMaterial.C": "92832cc7a4d6798868afffd675e488311d4a1d5962a134b09dbe58f92d204799",
+    "moose_app/src/materials/ADPoroplasticBiotCoefficientMaterial.C": "f734562502d0a46d395d6a34d2455001d85fe716b078f2ac64a7fe523381543b",
+    "moose_app/src/materials/ADReactingBiotTangentMaterial.C": "4f01ad1540a07fd06ef0596dd699323d1b9fdf5b5245ff940675172507d6ab08",
+    "moose_app/src/materials/ADReactingCoupledConstitutiveMaterial.C": "bfd9ee292cfe41291a9615a3ab82348f02c86dffccb1588d0952f4b5b3eea2e3",
+    "moose_app/src/materials/ADReactingPhaseStateMaterial.C": "93211078a50c4f94a556d2d9c975857144a5c05e95c73a0c33585218f44b95e8",
+    "moose_app/src/materials/ADReactingReferenceKinematics.C": "b489e0c3ca8a7de2c525e0041c1ff94de77e3ba91b76b8c992d9696279a86832",
+    "moose_app/src/materials/ADReactingTransportMaterial.C": "a176d7a1cc09baaf363dc104cd89806737b8f0ca1daa14315814ca25fe09ff4a",
+    "moose_app/src/materials/ADReferenceSolidStressMaterial.C": "c0c39cf04372091874baf3c184e24000bb19a2701e58c86d9f27f5b2bc62cee9",
+    "moose_app/src/materials/ADSolidReferenceKinematics.C": "9e714d7b167412a16811a268703c99e4b4cec7e91fb8bd0d9396c1bf57c81b35",
+    "moose_app/src/materials/ADTensorialPoroplasticBiotMaterial.C": "b373893cbaa8a887352d9e0865de84511181695771b8c9a6dcbc0069fc1ec9ea",
+    "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C": "3c8cb46bf09f412a8f8256fdbd914bc26a8273f54368f652c62c589bc5d49bdc",
+    "moose_app/src/postprocessors/ADMaterialScalarL2Error.C": "4a4960797c2bd209d37bc32ed6a9c8970c6d1c07cb00dad11e58103e5faeba31",
+    "moose_app/test/tests/app_identity/tests": "76a536f1dd6f403d1af065e30904aa2d5b179f51acd1493a52bbcf221f48ef04",
+    "moose_app/test/tests/coupled_constitutive/constitutive_jacobian.i": "67beee06d933053bbb67c02a66017588ab540c91eb311065c3b3ed462bb3a8e7",
+    "moose_app/test/tests/coupled_constitutive/material_point.i": "265b9dc013fac1805d94b61eecfd4a6aa4ce8cc76478182119cc932d188ed589",
+    "moose_app/test/tests/coupled_constitutive/tests": "17779355a39b2ae6b34f6cd647c71698a874f89488f290cd2aa0aec92d4c77a1",
+    "moose_app/test/tests/implicit_poroplastic/active_jacobian.i": "438792a0c4ccaa42977b9a87a7fa71ecd16cbb56bd524e705efa10f730cf9dae",
+    "moose_app/test/tests/implicit_poroplastic/material_path.i": "a070317742ab8279d4263801d82ed8b6c5c22a7b95ed53f360a912ad708fd8c4",
+    "moose_app/test/tests/implicit_poroplastic/tests": "11dacc8bd8b01c888e92144b22da177f86b310874ac449f7671249d5bf3ecaa4",
+    "moose_app/test/tests/mandel_implicit_biot/implicit_biot_q2_q1_jacobian.i": "1d30520ecb7d69eb870167dc71ff0415f8dacd05f91799a0273726f45017e476",
+    "moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i": "b377cd06816cc3089c0e2db650bd2b2f6481fdcb7d6e314cb16dcbac833778fa",
+    "moose_app/test/tests/mandel_implicit_biot/tests": "55ca03e4dd9e3fe160f56b41f9d4c8d4de39c8d688b738a9d188e68522550adf",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_b_feedback.i": "38771eafe270659f2e594fea118e5a14502c5fe9f3b3520442907cc4c47b234d",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_compression.i": "287019d9e71a67bec6661eb6f4decb9737c4d52928827080ce2bea76a6f4f614",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b.i": "520c1e03b740fd048dd0b2225c2dd2efa0dd0862c3ae13870792ea9ca98f7959",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_20.i": "15bba91c2a799135a67f95b64d2d6891a8e630b1cb8e47889e028ce01f9b4126",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_30.i": "482aed00fa5ae2c41d1a5fbf5908531a735a07cc6be44f99b5654787267f249c",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_elastic.i": "8487468160ae5a48c1facbcddb7460a51ccc1ecead8d66ee89b080564f1bc27d",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_sweep.i": "19ef665f36fab0b45e357a1feea66916f297d4325a2283fd47a6461bb6e8c878",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_elastic.i": "6a55d279e2014dd1e36ce316674177dde18dc0238f08e28400575d6f28442200",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_general_path.i": "4a592803808150367f73f532546bfeb6ee87b57dbf8b972e6c41392052838309",
+    "moose_app/test/tests/poroplastic_biot/poroplastic_unload_tangent.i": "f67318fcee7ebe395ecb87cb74aaa903f0ebbcedb02dcb7d2385f1a7b278c112",
+    "moose_app/test/tests/poroplastic_biot/tensorial_load_unload.i": "9616a53084c611afc19420dce4f8b58c4efe9c0bac7fbafe613b35a10fbb6af5",
+    "moose_app/test/tests/poroplastic_biot/tests": "4cea39aabbca130164eba67ac86f839a999922dadb28f8fdb117ca9772b598a5",
+    "moose_app/test/tests/reacting_finite_deformation/compression.i": "c58db676bc967b75ad0d6ceeb05f82562b120a0f9c65186ade8ab4e9151c59d1",
+    "moose_app/test/tests/reacting_finite_deformation/tests": "ffd390fb1a0dcab9c9be82ab33b779da653db0f39b691b38a9fc95512691d043",
+    "moose_app/test/tests/reacting_mms/manufactured.i": "7c71f60677a6ca7040280365fda467fac6d56ef4d6ad42b38ffb6bc7814b9c5f",
+    "moose_app/test/tests/reacting_mms/tests": "3d88466359e8773e1557838377bda85d34c42b2962a4e20b702d5bf13dd91b64",
+    "moose_app/test/tests/reacting_phase_state/reacting_momentum_jacobian.i": "38f7b4dd7b50a3d197ac29b65a157fc9957937974a079a990915abbad6ec9162",
+    "moose_app/test/tests/reacting_phase_state/reacting_state_material_point.i": "fc1c08467974c90592e21a2d362e8cc2592ce012e07a6c6bddcfb4ceb9288cf9",
+    "moose_app/test/tests/reacting_phase_state/reaction_off_single_solid_regression.i": "2c2b431f3a7437e014e51c0bddba3db99d7c2df6ef6277d52a3df53891383eb8",
+    "moose_app/test/tests/reacting_phase_state/tests": "df6bb996f89d68f9ce029c48413d020c74b8909176f0faa2646ea376d30154d1",
+    "moose_app/test/tests/reacting_transport/material_point.i": "63794ec6cf8e2bc041f0a63d41d34de261142c6c5c6e72a037b17a74252957aa",
+    "moose_app/test/tests/reacting_transport/tests": "9dac70cea5a78c5d5c740826c23a35b976f661d8a73869511dffb2ce65622279",
+    "moose_app/test/tests/sealed_reaction/sealed.i": "6a4f105e20df71da46d6e6023823dfdf2a00630361a26976fefed512b282689c",
+    "moose_app/test/tests/sealed_reaction/tests": "a4edffaedc5591faad888e511666d83661acb9a710b56cfc10d42060ac26f62e",
+    "validation/scripts/check_app_identity.py": "b0464b3eb959b7097e4d77576e92fa400d6057263a674c00f9d5dd2be5c99c41",
+    "validation/scripts/check_coupled_constitutive.py": "34586e7a56418969cdf23e5ac96757e9dd9cadce2131171bf66f44005d5a8a5c",
+    "validation/scripts/check_implicit_poroplastic.py": "df89d81d0c30733fdebe0e282c53bebdd19fc97a0abf6ed9e4c3dd22e94f75b6",
+    "validation/scripts/check_mandel_implicit_biot.py": "aac201c9a04838a3e283eec22fb732789a4f527351614487984fc501fa34c532",
+    "validation/scripts/check_poroplastic_b_feedback.py": "4f65549c1741ee7e8d789efee158ce7f90e9499dc63229561aa874e7d286ae34",
+    "validation/scripts/check_poroplastic_general_path.py": "add338cc3c2f5fb47281d2b7134852261c146e573fc6f973790371ad0b90d274",
+    "validation/scripts/check_poroplastic_load_unload.py": "416850da49a42e5b22ca2116fed14c972bf921f6342c265d1935dec80b661928",
+    "validation/scripts/check_reacting_finite_cases.py": "7b62054e4f93c73ae0e130baa266af1e278b26766c4f3e96af18f47f16e29f76",
+    "validation/scripts/check_reacting_mms.py": "6f94627e2684f8fa764ec0c9ef8abf710ee0d3c913c7904ab61a348d2482c901",
+    "validation/scripts/check_reacting_single_solid_regression.py": "86b0cb98da950f054c9a65e929873bd50dcdcc548b2d6e9bffe4878ff4c6c29f",
+    "validation/scripts/check_reacting_state_material.py": "2b895f7035c7e8d4e2b92814f7262fb0c284ed1fe86f64926a9f74179bea9aa7",
+    "validation/scripts/check_reacting_transport.py": "15bcf782e56e5601c014faf58a71246fd92092afd51bd70e69526c0dccf352e6",
+    "validation/scripts/check_reaction_biot_path.py": "dde356437a01d33a4def044e4ef6eb7c7cf03760eb357637be6d68fc001c646e",
+    "validation/scripts/check_sealed_reaction.py": "e99d8eaa689dbb7f941368d4f3c2b565ab4ecbdffe3cdec6679d7ace386ef08f",
+    "validation/scripts/check_tensorial_load_unload.py": "cef76af2a52d667948bb1721e9c3a8a8d66ab9a91803469ad072d3a4173708b3",
+    "validation/scripts/check_virtual_moduli.py": "e165eb762c5153cf50817d61028bf8f368d35390ad26a351e269e81db1533f1c",
+    "validation/scripts/curate_lawal_kim_data.py": "62f1d9645ca5a7d917dc5eedc0f1da73bd9a6e0839bb30ccad97a3f19b089f4e",
+    "validation/scripts/curate_poroplastic_delta_b.py": "755e2e1b6116ff9784cfdc9e7fadc0f49c0d00a4adcee3d35a5581a78cafac58",
+    "validation/scripts/plot_lawal_kim_biot.py": "1efde97077ebc7d669c6e3eca073134fa09a3b85f500b2ee523c64c1a4fa5e56",
+    "validation/scripts/reacting_verification_oracle.py": "b4ea7abdcdef2c592f6bdc6e2e1ff5b1f2e67718158947dd90b14daf1e99d900"
+  }
+}

@@ -1,0 +1,45 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+  [reaction_path_phase_and_aggregate_biot]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_reaction_biot_path.py'
+    max_time = 900
+    requirement = 'At stoichiometric reacted states, both phase Biot coefficients shall agree with independent frozen true-volume perturbations, the aggregate shall agree with total-stress pressure perturbations, the uncoupled analytic limit shall be recovered, and mass-weighted phase energies shall equal the complete solid energy.'
+  []
+  [virtual_drained_unjacketed_moduli]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_virtual_moduli.py'
+    max_time = 600
+    requirement = 'Matched frozen-state drained and unjacketed loading paths shall produce positive moduli and an apparent modulus-ratio coefficient equal to the constitutive aggregate Biot coefficient.'
+  []
+  [constitutive_jacobian]
+    type = PetscJacobianTester
+    input = constitutive_jacobian.i
+    run_sim = false
+    cli_args = '-snes_test_err 1e-9'
+    ratio_tol = 1e-7
+    difference_tol = 1e-6
+    requirement = 'Coupled allocation elimination shall retain all outer AD derivatives in momentum, water storage and both solid chemical potentials with Q2 displacement and Q1 scalar fields.'
+  []
+  [energy_state_tangents]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_coupled_constitutive.py'
+    max_time = 600
+    requirement = 'The coupled energy shall recover both stress definitions, water storage and pressure reciprocity, constrained chemical potentials, second-order frozen tangent differences, objectivity, and the full one-solid constitutive reduction.'
+  []
+  [product_seed_guard]
+    type = RunException
+    input = material_point.i
+    cli_args = 'mb_value=0'
+    expect_err = 'requires positive active phase mass'
+    requirement = 'The seeded reacting model shall reject product disappearance rather than silently change its transfer reference.'
+  []
+  [water_floor_guard]
+    type = RunException
+    input = material_point.i
+    cli_args = 'ma_value=2900'
+    expect_err = 'saturated water fraction outside declared interior domain'
+    requirement = 'The constitutive solve shall reject saturated states outside the declared water domain without clipping allocation or Biot coefficients.'
+  []
+[]

@@ -1,0 +1,17 @@
+[Tests]
+  design = 'validation/equation_to_moose_map.yml'
+  issues = ''
+  [phase_conservation_and_time_convergence]
+    type = RunCommand
+    command = 'python3 ../../../../validation/scripts/check_sealed_reaction.py'
+    max_time = 600
+    requirement = 'Sealed reaction shall conserve all three discrete phase balances and total reference mass, initialize water storage correctly, remain dissipative, and converge at first order to an independent homogeneous constrained-reaction solution.'
+  []
+  [time_scheme_guard]
+    type = RunException
+    input = sealed.i
+    cli_args = 'Executioner/scheme=bdf2'
+    expect_err = 'requires implicit-euler'
+    requirement = 'The conservative stored-mass kernel shall reject an inconsistent phase time integrator rather than silently mix discrete schemes.'
+  []
+[]

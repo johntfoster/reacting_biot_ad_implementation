@@ -1,33 +1,41 @@
 PYTHON ?= python3
 LATEXMK ?= latexmk
+JOBS ?= 4
 MOOSE_ENV := agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh
 
-.PHONY: sync-check sync-pull sync-push build test mandel plastic figures paper provenance validate reproduce
-
-sync-check:
-	tools/sync_biot_moose.py check
-
-sync-pull:
-	tools/sync_biot_moose.py pull
-
-sync-push:
-	tools/sync_biot_moose.py push
+.PHONY: build test reacting mandel plastic figures baseline-figures paper provenance validate reproduce
 
 build:
-	$(MOOSE_ENV) run -- $(MAKE) -C moose_app -j1
+	$(MOOSE_ENV) run -- $(MAKE) -C moose_app -j$(JOBS)
 	$(MOOSE_ENV) run -- $(MAKE) -C moose_app app_alias -j1
 
 test: build
 	cd moose_app && ../$(MOOSE_ENV) run -- $(PYTHON) \
-		../.agent-runtime/moose/python/run_tests --no-color -j1
+		../.agent-runtime/moose/python/run_tests --no-color -j$(JOBS)
+	$(PYTHON) scripts/record_moose_test_suite.py
 
-mandel: test
-	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_mandel_implicit_biot.py
+reacting: build
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_reaction_biot_path.py --report validation/reaction_biot_path_verification.json --csv validation/reaction_biot_path.csv
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_coupled_constitutive.py --report validation/coupled_constitutive_verification.json
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_reacting_transport.py --report validation/reacting_transport_verification.json
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_sealed_reaction.py --report validation/sealed_reaction_verification.json --csv validation/sealed_reaction_history.csv
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_reacting_mms.py --report validation/reacting_mms_verification.json
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_reacting_mms.py --jacobian --report validation/reacting_full_jacobian.json
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_reacting_finite_cases.py --report validation/reacting_finite_deformation_verification.json --csv validation/reacting_finite_deformation_history.csv
+	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_virtual_moduli.py --report validation/virtual_moduli_verification.json
 
-plastic:
+mandel: build
+	$(MOOSE_ENV) run -- $(PYTHON) scripts/reproduce_mandel.py
+
+# Optional regeneration of the preserved inherited constitutive archive.
+plastic: build
 	$(MOOSE_ENV) run -- $(PYTHON) validation/scripts/check_implicit_poroplastic.py --curate
 
 figures:
+	MPLCONFIGDIR=.agent-runtime/matplotlib $(MOOSE_ENV) run -- $(PYTHON) scripts/plot_reacting_results.py
+	MPLCONFIGDIR=.agent-runtime/matplotlib $(MOOSE_ENV) run -- $(PYTHON) validation/scripts/plot_lawal_kim_biot.py
+
+baseline-figures:
 	MPLCONFIGDIR=.agent-runtime/matplotlib $(MOOSE_ENV) run -- $(PYTHON) scripts/plot_mandel_extended_results.py
 	MPLCONFIGDIR=.agent-runtime/matplotlib $(MOOSE_ENV) run -- $(PYTHON) scripts/plot_implicit_poroplastic.py
 
@@ -39,6 +47,7 @@ provenance:
 	$(PYTHON) scripts/update_validation_provenance.py
 
 validate:
-	$(PYTHON) scripts/validate_repository.py
+	$(MOOSE_ENV) run -- $(PYTHON) scripts/validate_repository.py
 
-reproduce: sync-check test mandel plastic figures paper provenance validate
+reproduce:
+	bash scripts/reproduce_all.sh

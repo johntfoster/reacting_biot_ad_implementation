@@ -16,15 +16,15 @@
 \input{paper/defs.tex}
 \graphicspath{{figures/}{../figures/}}
 
-\title{An implicit finite-deformation implementation of a reaction-modified
-Biot coefficient for a two-solid--water mixture}
+\title{Reaction-induced changes in the nonlinear Biot coefficient:
+a finite-deformation formulation and MOOSE verification}
 \author[1,2,3]{John T. Foster\thanks{Electronic address: \href{mailto:john.foster@utexas.edu}{john.foster@utexas.edu}}}
 \affil[1]{The Hildebrand Department of Petroleum \& Geosystems Engineering, The University of Texas at Austin, Austin, TX 78712, USA}
 \affil[2]{Department of Aerospace Engineering \& Engineering Mechanics, The University of Texas at Austin, Austin, TX 78712, USA}
 \affil[3]{The Oden Institute for Computational Engineering \& Science, The University of Texas at Austin, Austin, TX 78712, USA}
 \date{}
 \hypersetup{
-  pdftitle={An implicit finite-deformation implementation of a reaction-modified Biot coefficient for a two-solid--water mixture},
+  pdftitle={Reaction-induced changes in the nonlinear Biot coefficient: a finite-deformation formulation and MOOSE verification},
   pdfauthor={John T. Foster}
 }
 
@@ -32,28 +32,29 @@ Biot coefficient for a two-solid--water mixture}
 \maketitle
 
 \begin{abstract}
-Reaction transfers mass between a reactant solid, a product solid, and water
-while changing the allocation of true solid material within a common porous
-skeleton.  We formulate a finite-deformation \(A+B+w\) mixture in which that
-allocation is selected by a coupled fixed-pressure packing potential, and the
-intrinsic volume response of each solid determines a reaction-modified
-nonlinear Biot coefficient.  The primary fields are skeleton
-displacement, equivalent water pressure, the two reference solid masses, and a
-transfer potential.  Phase balances use one mass-conserving reaction
-mechanism.  A transfer-potential gauge recovers phase transfer work, provides
-the generalized dissipative kinetic force, and supplies the conversion
-insertion in Darcy flow and momentum.
+We calculate how a reaction between two solids and a fluid changes the nonlinear
+Biot coefficient at finite deformation. The solids share a skeleton, while
+their true volumes and distensions follow a common constitutive equilibrium.
+At each reacted state, a fixed-pressure perturbation gives a coefficient for
+each solid and their volume-fraction-weighted aggregate. An exact difference
+identity separates changes in phase amounts from changes in phase tangents.
+In a controlled example, the aggregate decreases from 0.82750 to 0.80404
+at fixed pressure and skeleton volume; changes in phase tangents account for
+approximately 46\% of that decrease. An uncoupled analytic limit isolates
+the phase-amount effect. Independent true-volume perturbations
+verify the phase coefficients; pressure perturbations of total stress verify
+the aggregate. The same aggregate also determines the deformation derivative
+of fluid storage.
 
-For a finite-rate calculation, the coefficient is a frozen-reaction
-fixed-pressure tangent: reacted phase masses and chemical progress are fixed,
-whereas the permitted local mechanical allocation response is equilibrated.
-Per-phase tangents combine into the aggregate coefficient entering the total
-first Piola stress.  We state an automatic-differentiation implementation
-contract and verification ladder from material point through reactive
-boundary-value problems.  The inherited one-solid Mandel and poroplastic
-calculations are retained only as nonreacting regressions.  Pressure-dependent
-Lawal--Kim treatment states are reserved for a provenance-controlled endpoint
-comparison; treatment duration is not used as a measured reaction coordinate.
+The MOOSE implementation retains signed phase mass production, generalized
+transfer work, and conversion corrections to Darcy flux and mixture momentum.
+Sealed reaction verifies discrete mass conservation and first-order time
+convergence. Manufactured fields verify second-order spatial convergence and
+the complete implicit Jacobian. Drained and sealed finite compression then
+show the coefficient change produced by reaction under different hydraulic
+controls. Matched drained and unjacketed moduli connect the frozen coefficient
+to measured treatment endpoints without identifying treatment duration with
+reaction extent.
 \end{abstract}
 
 \noindent\textbf{Keywords:} reacting porous media; finite deformation;
@@ -62,9 +63,10 @@ differentiation; MOOSE
 
 \input{paper/sections/introduction.tex}
 \input{paper/sections/minimal_reacting_mixture.tex}
-\input{paper/sections/coupled_allocation_closure.tex}
-\input{paper/sections/transfer_potential_and_kinetics.tex}
 \input{paper/sections/reactive_biot_transform.tex}
+\input{paper/sections/coupled_allocation_closure.tex}
+\input{paper/sections/reaction_biot_results.tex}
+\input{paper/sections/transfer_potential_and_kinetics.tex}
 \input{paper/sections/solid_reference_governing_equations.tex}
 \input{paper/sections/implicit_ad_implementation.tex}
 \input{paper/sections/verification.tex}
@@ -72,6 +74,9 @@ differentiation; MOOSE
 \input{paper/sections/conclusions.tex}
 
 \appendix
+\input{paper/appendices/constitutive_energy.tex}
+\input{paper/appendices/weak_forms.tex}
+\input{paper/appendices/phase_pressure_work.tex}
 \input{paper/appendices/nonreacting_regression.tex}
 \input{paper/appendices/frozen_reaction_tangent.tex}
 

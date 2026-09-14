@@ -1,46 +1,66 @@
-\section{Reaction-state data comparison}
+\section{Connecting the coefficient to treatment-endpoint measurements}
 \label{sec:lawal-kim-comparison}
 
-Lawal and Kim \citep{lawalkim2026} measured the pressure-dependent drained
-bulk modulus \(K\) and unjacketed bulk modulus \(K_s'\) of an olivine-rich
-dunite after dry heat treatment (HT14) and after 14-day (SP14) and 30-day
-(SP30) serpentinization treatments.  Their Figure~3 reports the apparent
-poroelastic coefficient \(\alpha=1-K/K_s'\).  We curate the released
-workbook and Figure~3 image from the companion public record
-\citep{lawalkim2026dataset} rather than digitizing the plotted curves.  The
-resulting pressure paths are shown in Figure~\ref{fig:lawal-kim-biot}.
+A measured modulus ratio can test the aggregate coefficient if the pressure
+and chemical controls match its definition. Let \(P_c=-\operatorname{tr}\bs\sigma/3\) be
+hydrostatic confining pressure, positive in compression. At a fixed reacted
+state, a drained increment holds \(\bar p_E\) constant, while an unjacketed
+increment applies \(\dd P_c=\dd \bar p_E\). Define the corresponding tangent
+moduli by
+\begin{equation}
+ K_d=-J\left.\frac{\dd P_c}{\dd J}\right|_{\bar p_E,M_A,M_B},
+ \qquad
+ K_s'=-J\left.\frac{\dd P_c}{\dd J}\right|_{\dd P_c=\dd \bar p_E,M_A,M_B}.
+ \label{eq:drained-unjacketed-tangent-moduli}
+\end{equation}
+The notation \(K_s'\) denotes the specimen's unjacketed modulus and is
+distinct from either intrinsic phase modulus \(K_A\) or \(K_B\).
+Using \eqref{eq:common-envelope-identities} gives
+\begin{equation}
+ \dd P_c=-\frac{K_d}{J}\dd J+B^{\mathrm{fr}}\dd \bar p_E,
+ \qquad
+ K_s'=\frac{K_d}{1-B^{\mathrm{fr}}},
+ \qquad
+ 1-\frac{K_d}{K_s'}=B^{\mathrm{fr}}.
+ \label{eq:apparent-biot-loading-controls}
+\end{equation}
+The finite unjacketed modulus assumes \(B^{\mathrm{fr}}<1\). These
+relations compare incremental moduli at the same hydrostatic state, with
+reaction frozen and allocation equilibrated.
 
-The worksheet uses internal labels instead of the paper labels.  The mapping
-in Table~\ref{tab:lawal-kim-mapping} follows the distinct high-pressure
-plateaus in the published \(K\) curves: 48.5~GPa for HT14, 35.2~GPa for
-SP14, and 23.4~GPa for SP30.  The workbook calls its constant coefficient
-denominator \texttt{Km}; the corresponding Figure~3 panel labels it
-\(K_s'\).  The curated \(\alpha\) values reproduce the exact workbook
-formula using that denominator.
+Independent MOOSE loading perturbations check this observable relation.
+At three prescribed \((J,\bar p_E,M_A,M_B)\) states, the calculation first
+measures \(K_d\) by a centered volume perturbation at fixed pressure.
+A separate root solve then imposes equal increments in confining and fluid
+pressure to obtain \(K_s'\). The resulting modulus-ratio coefficients are
+0.827500, 0.792136, and 0.851240; each agrees with the directly evaluated
+\(B^{\mathrm{fr}}\) to within \(1.8\times10^{-10}\).
+Both measured moduli are positive. This verifies the loading controls used
+to connect the constitutive coefficient to an experiment.
 
-The data establish pressure-dependent endpoint curves, not a continuous
-reaction trajectory.  Treatment duration is therefore not used as a measured
-reaction extent, and these records do not identify a kinetic rate, a
-stoichiometric coefficient, or a phase-specific tangent \(\bar B_s\).  The
-experimentally reconstructed \(\alpha\) is also not automatically identical
-to the aggregate frozen-reaction coefficient in
-Equation~\eqref{eq:frozen-reaction-aggregate-biot}; the two quantities require matched
-pressure, drainage, chemical-state, and constitutive controls before a
-quantitative comparison is made.
+Lawal and Kim \citep{lawalkim2026} measured pressure-dependent drained and
+unjacketed moduli of olivine-rich dunite after dry heat treatment (HT14) and
+after 14-day (SP14) and 30-day (SP30) serpentinization treatments. Their
+Figure~3 reports the apparent coefficient \(\alpha=1-K/K_s'\), where
+\(K\) is their drained modulus. The horizontal coordinate is confining
+pressure, rather than the equivalent fluid pressure \(\bar p_E\). Thus a model
+comparison must impose the measured confining-pressure path while maintaining
+the appropriate drainage condition.
 
-The public workbook provides no pointwise uncertainty or replicate field.
-Consequently, the curated archive preserves blank uncertainty cells rather
-than imposing a digitization uncertainty on source data.  Its provenance
-manifest records source URLs, licenses, original filenames, checksums, and the
-one incomplete SP30 coordinate.  Once the reacting boundary-value problems
-are verified, one model state may be posed for each of these measured endpoint
-pressure paths.  An endpoint fit will constrain the coupled-allocation
-curvature and coefficient bounds, and use independent porosity, mineral
-fraction, and elastic-modulus information where available.  The three curves
-do not identify a phase coefficient, a kinetic parameter, or a continuous
-reaction coordinate; uncalibrated parameters remain stated separately.
+We curate the released workbook and Figure~3 image from the public record
+\citep{lawalkim2026dataset}. The archive contains 47 modulus observations,
+of which 46 have a pressure coordinate. Figure~\ref{fig:lawal-kim-biot}
+reproduces the workbook coefficient formulas. The worksheet labels are
+mapped to the paper labels using the distinct high-pressure drained-modulus
+plateaus: 48.5~GPa for HT14, 35.2~GPa for SP14, and 23.4~GPa for SP30.
+The workbook calls its constant coefficient denominator \texttt{Km}; the
+corresponding Figure~3 panel calls it \(K_s'\).
+Table~\ref{tab:lawal-kim-mapping} preserves the differences between the
+workbook, figure annotations, and article narrative. No pointwise uncertainty
+or replicate field is supplied in the released coefficient workbook, so the
+curated uncertainty cells remain blank.
 
-\begin{figure}[!b]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.78\linewidth]{lawal_kim_biot_endpoints.pdf}
   \caption{Apparent coefficient \(\alpha=1-K/K_s'\) reconstructed from the
@@ -52,7 +72,31 @@ reaction coordinate; uncalibrated parameters remain stated separately.
   \label{fig:lawal-kim-biot}
 \end{figure}
 
-\begin{table}[!b]
+These observations establish pressure-dependent endpoint curves. The article
+also reports mineral fractions and a porosity increase from approximately
+0.2\% for HT14 to 0.5\% for SP30, which provide independent constraints on
+possible material states. The mineral assemblage contains several phases;
+its reduction to one effective reactant and one effective product requires
+an explicit homogenization assumption. Treatment duration alone does not
+supply the reference masses \(M_A,M_B\) of the tested specimens or a
+measured reaction extent.
+
+Equation~\eqref{eq:apparent-biot-loading-controls} specifies what an endpoint
+comparison can identify. Matched instantaneous moduli constrain the aggregate
+frozen coefficient and the common allocation curvature. A constant
+unjacketed modulus fitted over a finite pressure interval, or a drained
+unloading slope with additional mechanical history, requires those same
+controls to be reproduced before it is equated with a local model tangent.
+The three endpoint curves do not separately identify phase coefficients,
+packing parameters, and kinetic coefficients. We therefore report the data
+and the verified observable relation without fitting a reaction trajectory.
+The numerical examples in Section~\ref{sec:verification} establish the
+implementation and its mechanical consequences; quantitative prediction of
+these specimens requires a separately constrained material calibration.
+
+
+
+\begin{table}[!htbp]
   \centering
   \small
   \caption{Paper-to-workbook mapping and the unjacketed-modulus values that

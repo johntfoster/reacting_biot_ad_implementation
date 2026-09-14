@@ -1,0 +1,43 @@
+ D .githooks/commit-msg
+ D .githooks/pre-commit
+ D .githooks/prepare-commit-msg
+ D .github/agents/check_qwen_routing.py
+ D .github/agents/qwen-orchestrator.agent.md
+ D .github/agents/qwen-routing.yml
+ D .gitignore
+ D .latexmkrc
+ D moose_app/.gitignore
+A  moose_app/include/materials/ADReactingBiotTangentMaterial.h
+A  moose_app/include/materials/ADReactingPhaseStateMaterial.h
+A  moose_app/src/materials/ADReactingBiotTangentMaterial.C
+A  moose_app/src/materials/ADReactingPhaseStateMaterial.C
+A  moose_app/test/tests/reacting_phase_state/reacting_momentum_jacobian.i
+A  moose_app/test/tests/reacting_phase_state/reacting_state_material_point.i
+A  moose_app/test/tests/reacting_phase_state/reaction_off_single_solid_regression.i
+A  moose_app/test/tests/reacting_phase_state/tests
+UU validation/equation_to_moose_map.yml
+UU validation/provenance.yml
+A  validation/reactive_state_biot_report.md
+A  validation/scripts/check_reacting_single_solid_regression.py
+A  validation/scripts/check_reacting_state_material.py
+?? moose_app/build/
+?? moose_app/lib/
+?? moose_app/nonlinear_biot_ad-opt
+?? moose_app/reacting_biot_ad-opt
+?? moose_app/reacting_biot_ad.yaml
+?? moose_app/src/main.x86_64-conda-linux-gnu.opt.lo
+?? moose_app/src/main.x86_64-conda-linux-gnu.opt.lo.d
+?? moose_app/test/lib/
+?? moose_app/test/tests/app_identity/baseline_elastic_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_b_feedback_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_20_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_30_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_elastic_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_delta_b_sweep_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_general_path_out.csv
+?? moose_app/test/tests/poroplastic_biot/poroplastic_unload_tangent_out.csv
+?? moose_app/test/tests/poroplastic_biot/tensorial_load_unload_out.csv
+?? paper/build/
+?? tools/__pycache__/
+?? tools/tests/__pycache__/

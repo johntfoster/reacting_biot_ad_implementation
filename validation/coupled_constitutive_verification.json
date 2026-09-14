@@ -1,0 +1,70 @@
+{
+  "parameter_units": "SI",
+  "checks": {
+    "independent_allocation": 3.551560842757132e-14,
+    "hessian_difference": 3.529169068472936e-11,
+    "frozen_tangent_final_error": 4.768020422929453e-09,
+    "pressure_energy": 2.171251235423135e-11,
+    "pressure_sigma_mean": 1.717931206088937e-14,
+    "pressure_M_w": 9.455070698632002e-10,
+    "chemical_A": 1.0742103219655225e-09,
+    "chemical_B": 1.9057896510468754e-09,
+    "first_piola_00": 1.694873347878456e-09,
+    "double_prime_first_piola_00": 1.7336142063140868e-09,
+    "first_piola_11": 1.8307635188102723e-09,
+    "double_prime_first_piola_11": 1.8317407369613648e-09,
+    "first_piola_22": 1.5399760752916336e-09,
+    "double_prime_first_piola_22": 1.5715532377362252e-09,
+    "objectivity_first_piola": 7.787695263968448e-15,
+    "objectivity_double_prime_first_piola": 7.228923676517587e-15,
+    "single_solid_maximum_error": 2.5551880743107296e-14,
+    "positive_seed_fraction": 3.125e-12,
+    "near_floor_water_fraction": 1.9999999864573e-08,
+    "incompressible_coefficient_error": 4.005652499694534e-07
+  },
+  "finite_difference_volume": [
+    {
+      "h": 0.0008,
+      "phase_B_error": 3.0571410647439734e-07
+    },
+    {
+      "h": 0.0004,
+      "phase_B_error": 7.643227517561968e-08
+    },
+    {
+      "h": 0.0002,
+      "phase_B_error": 1.9088579605863742e-08
+    },
+    {
+      "h": 0.0001,
+      "phase_B_error": 4.768020422929453e-09
+    }
+  ],
+  "material_states": [
+    {
+      "J": 0.999294,
+      "B": 0.82720743792498,
+      "Bbar_A": 0.65785266455362,
+      "Bbar_B": 0.62446346041622,
+      "phi_w": 0.49985710179973,
+      "M_w": 499.95850388483,
+      "sigma_mean": -3140324.619183
+    },
+    {
+      "J": 0.999294,
+      "B": 0.82276373809476,
+      "Bbar_A": 0.65247493900962,
+      "Bbar_B": 0.6210973496086,
+      "phi_w": 0.49790723239409,
+      "M_w": 498.00823892449,
+      "sigma_mean": -3132349.480824
+    }
+  ],
+  "moose_runs": 30,
+  "status": "passed",
+  "source_sha256": {
+    "moose_app/test/tests/coupled_constitutive/material_point.i": "265b9dc013fac1805d94b61eecfd4a6aa4ce8cc76478182119cc932d188ed589",
+    "validation/scripts/check_coupled_constitutive.py": "34586e7a56418969cdf23e5ac96757e9dd9cadce2131171bf66f44005d5a8a5c",
+    "moose_app/src/materials/ADReactingCoupledConstitutiveMaterial.C": "bfd9ee292cfe41291a9615a3ab82348f02c86dffccb1588d0952f4b5b3eea2e3"
+  }
+}

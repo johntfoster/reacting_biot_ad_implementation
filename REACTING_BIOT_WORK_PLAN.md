@@ -2,8 +2,8 @@
 
 The project proceeds as an implementation paper, with theory and verification
 advancing together.  The common-skeleton kinematics and phase-to-aggregate
-Biot identity are source-derived.  The coupled \(z_s\) packing potential in
-T2a--T2k is an explicit new constitutive specialization for this repository.
+Biot identity are source-derived.  The common two-solid energy in the constitutive appendix is an explicit
+new specialization for this repository.
 
 | Gate | Deliverable | Evidence required before proceeding |
 |---|---|---|
@@ -13,6 +13,40 @@ T2a--T2k is an explicit new constitutive specialization for this repository.
 | G3 | Transfer potential, kinetics, reference balances, corrected flux, and momentum insertion | Full-Helmholtz chemical-potential audit, sealed 0-D conservation/dissipation, and 1-D manufactured-solution convergence |
 | G4 | Drained/undrained finite-deformation response | Reaction-off limit, mesh/time sensitivity, mass, admissibility, and residual diagnostics |
 | G5 | Lawal--Kim endpoint comparison | Provenanced data, explicit uncertainty, admissible endpoint calibration, independent state constraints, and no treatment-age-as-extent claim |
+
+## Manuscript reconsideration
+
+The active manuscript uses the companion pressure, transfer-work, production,
+and skeleton-motion notation. Its constitutive equations use true-solid
+volumes and distensions directly. Section 5 gives controlled reaction curves
+for both phase coefficients and the aggregate, verified across 72 states by
+independent true-volume and stress-pressure perturbations. The phase-energy
+diagnostics now include every term in their specified mass-weighted sum.
+See `validation/manuscript_reconsideration_2026-09-09.md` for the correction
+and evidence. The original gate interfaces below are planning history, not an
+additional notation contract.
+
+## Execution record, 9 September 2026
+
+G0–G4 are implemented and verified. The common constitutive and transport
+materials, direct stored-mass kernel, and all 43 MOOSE tests pass. Production
+allocation solves positive `z_A,z_B` directly with a safeguarded Newton method;
+the independent reference calculation uses logarithmic variables. No separate
+chemical history is present in this constant-property specialization.
+The active equation map and CODE.md give the implemented object ownership.
+
+G5 is completed as a curated endpoint and observable-control comparison.
+Independent drained and unjacketed MOOSE loading tests verify the coefficient
+ratio. The released curves do not identify all phase/packing parameters or a
+kinetic law, so the revised paper makes no mineral-specific calibration claim.
+The original calibration proposal below remains a future study requiring
+additional specimen-state constraints. Phase disappearance and dry-state
+continuation are also separate extensions; the present model rejects those
+boundaries and verifies the one-solid limit as a separately declared mode.
+
+The original gate design below is retained as planning history. Current
+implementation and measured acceptance are recorded in
+`validation/manuscript_rebuild_audit_2026-09-09.md` and the production equation map.
 
 ## Gate interfaces
 

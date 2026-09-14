@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "forcing_spectral_error": 7.55551177178404e-12,
+  "forcing_table_error": 6.582389300291425e-09,
+  "refinements": [],
+  "jacobian_relative_absolute_errors": [
+    [
+      2.91064e-08,
+      2.20255e-05
+    ],
+    [
+      2.90393e-08,
+      2.2002e-05
+    ],
+    [
+      2.92727e-08,
+      2.21792e-05
+    ]
+  ]
+}

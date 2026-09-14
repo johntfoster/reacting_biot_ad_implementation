@@ -1,126 +1,83 @@
-\section{Implicit AD implementation}
+\section{Conservative implicit discretization}
 \label{sec:implicit-ad-implementation}
 
-The planned numerical implementation contains two derivative levels.  The
-inner derivative defines the frozen-reaction Biot coefficient at fixed
-pressure and reacted state.  The outer derivative is the MOOSE
-automatic-differentiation Jacobian of the coupled residuals.  These
-derivatives have different control sets and remain distinct.
-
-\subsection{Coupled local frozen-reaction tangent}
-\label{sec:local-frozen-reaction-tangent}
-
-At each quadrature point, the planned allocation material solves for
-\(\mbf y=(u_A^z,u_B^z)\), where \(u_s^z=\ln z_s\).  The logarithmic
-parameterization preserves \(z_s>0\) in the interior active set.  Its local
-residual is the coupled stationarity condition
-\begin{equation}
- \mbf{\mathcal R}\left(
- \mbf y;J,p_E,M_A,M_B,\eta,\widehat{\mbf F},\mbf h
- \right)
- =
- \mbf R\left(e^{u_A^z},e^{u_B^z};J,p_E,M_A,M_B,\eta,
- \widehat{\mbf F},\mbf h\right)=\mbf0,
- \label{eq:planned-coupled-local-system}
-\end{equation}
-where the components \(R_s\) are defined by
-\eqref{eq:coupled-allocation-residual}.  Reaction progress is a fixed
-argument of this system, not a local unknown.  The material will expose the
-converged allocation state, the multiplier result, and the local curvature
-before any tangent is formed.
-
-At fixed \(p_E\), \(M_A\), \(M_B\), \(\eta\),
-\(\widehat{\mbf F}\), and \(\mbf h\), implicit differentiation gives
-\begin{align}
- \frac{\partial\mbf{\mathcal R}}{\partial\mbf y}\mbf y_J
- +\frac{\partial\mbf{\mathcal R}}{\partial J}
- &=\mbf0,
- \label{eq:planned-coupled-local-linearization}\\
- \mbf z_{,J}
- &=\operatorname{diag}(\mbf z)\mbf y_J
- =-\mathsf K^{-1}\mbf b.
- \label{eq:planned-coupled-local-state-tangent}
-\end{align}
-The final equality recovers the physical-variable form in
-\eqref{eq:coupled-allocation-state-tangent}.  The partial derivatives in
-\eqref{eq:planned-coupled-local-linearization} are evaluated by an inner AD
-calculation.  The phase coefficients, aggregate coefficient, and stress
-remain AD-valued material properties of the outer solve.
-
-\subsection{Object contract}
-\label{sec:reacting-object-contract}
-
-The following are planned objects rather than claims that the corresponding
-reacting code has been completed.
-\begin{table}[ht]
- \centering
- \caption{Coupled-allocation implementation contract.}
- \label{tab:reacting-object-contract}
- \begin{tabular}{p{0.31\linewidth}p{0.27\linewidth}p{0.31\linewidth}}
- \toprule
- Object family & Governing equations & Required outputs or residual \\
- \midrule
- Coupled allocation-packing material &
- \eqref{eq:coupled-allocation-fixed-pressure-potential}--
- \eqref{eq:coupled-allocation-volume-loading} &
- \(z_s\), multiplier, residual, curvature, active-set, and water-floor
- diagnostics \\
- Coupled phase-state material &
- \eqref{eq:reacting-allocation-mass-identity}--
- \eqref{eq:coupled-allocation-state} &
- Phase fractions, true densities, distensions, water storage, and constraints \\
- Coupled Biot-tangent material &
- \eqref{eq:coupled-allocation-state-tangent}--
- \eqref{eq:coupled-allocation-biot-identities} &
- Phase tangents, aggregate coefficient, and independent water-volume
- diagnostic \\
- Fixed-pressure stress material &
- \eqref{eq:coupled-allocation-stress-split} &
- Common double-prime stress, packing contribution, and total stress \\
- Transfer/kinetics material &
- \eqref{eq:transfer-potential-gauge}--\eqref{eq:onsager-reaction-kinetics} &
- Transfer-work recovery, \(G\), \(r\), source rates, and dissipation \\
- Darcy material &
- \eqref{eq:conversion-corrected-current-mobility}--
- \eqref{eq:reaction-corrected-reference-darcy-flux} &
- Reference water flux and resistance margin \\
- Balance and momentum kernels &
- \eqref{eq:reaction-momentum-weak-residual}--
- \eqref{eq:transfer-potential-weak-residual} &
- Coupled AD residuals \\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The planned MOOSE names are
-ADCoupledAllocationPackingMaterial,
-ADReactingCoupledPhaseStateMaterial,
-ADReactingCoupledBiotTangentMaterial, and
-ADReactingFixedPressureStressMaterial.  Existing reference kinematics,
-generic material-storage, component-flux, and momentum kernels are reused only
-where their equation-map entries remain valid.  The pressure-gradient-only
-Darcy material and single-solid mass material are limiting-regression assets;
-they do not implement the coupled allocation potential, the reacting flux, or
-the two-solid storage system.  MOOSE AD provides the outer coupled derivative
-once each material property preserves its dependence on the primary fields
-\citep{lindsayetal2021ad}.
-
-\subsection{Discretization and branch policy}
-\label{sec:reacting-discretization}
-
-The initial discretization is
+The global unknowns are displacement, equivalent pressure, the two solid
+reference masses, and the transfer potential. We use continuous finite
+element spaces
 \begin{equation}
  \mbf u_h\in[\mathcal Q_2]^d,
- \qquad
- p_{E,h}\in\mathcal Q_1,
- \qquad
- M_{A,h},M_{B,h},\tau_h\in\mathcal Q_1.
+ \qquad \bar p_{E,h},M_{A,h},M_{B,h},\tau_h\in\mathcal Q_1.
  \label{eq:reacting-finite-element-spaces}
 \end{equation}
-The product phase begins with a positive seed, which keeps the product
-transfer reference and the two-variable allocation system active.  A phase
-disappearance model requires the explicit active-set transition in
-Section~\ref{sec:coupled-allocation-admissibility}; it is not hidden in a
-material tolerance.  The saturated pressure residual is similarly active only
-above the declared water floor.  Stabilization is not part of the initial
-formulation and may be introduced only after a documented convergence analysis.
+All reported calculations use these spaces without stabilization. The phase
+state and distensions are quadrature-point constitutive outputs used by the
+balance residuals.
+
+\subsection{Local elimination and the global Jacobian}
+\label{sec:local-frozen-reaction-tangent}
+
+At each quadrature point, a two-variable Newton solve enforces
+\eqref{eq:explicit-allocation-residual}. Internally, the code uses reciprocal
+distensions to keep the local curvature symmetric; these are an algebraic
+change of coordinates from the true-volume equations given here. A line
+search preserves positive distensions and decreases the scaled residual.
+The frozen tangent solves \eqref{eq:coupled-allocation-state-tangent} with
+pressure and reacted masses fixed.
+
+The global Newton method has different controls: every material output must
+be differentiated with respect to all five primary fields. The local solve
+retains AD values throughout its iterations and performs a final Newton
+correction after convergence. Its derivative then satisfies the differentiated
+local equilibrium even when the initial guess is already an exact solution.
+The transport solve applies the same procedure to \(r-K_rG=0\), using
+\eqref{eq:monotone-rate-flux-residual}. This supplies the complete implicit
+rate derivative rather than holding relative flux fixed during differentiation.
+MOOSE propagates these derivatives into the assembled residual Jacobian
+\citep{lindsayetal2021ad}.
+
+\subsection{Stored mass and time integration}
+\label{sec:reacting-discretization}
+
+Backward Euler is applied to stored reference mass itself:
+\begin{equation}
+ \dot M_\xi\big|_n\simeq
+ \frac{M_\xi^n-M_\xi^{n-1}}{\Delta t_n},
+ \qquad \xi\in\{A,B,f\}.
+ \label{eq:conservative-stored-mass-difference}
+\end{equation}
+For fluid, \(M_f^n=J^n\phi_f^n\bar\rho_f(\bar p_E^n)\) is evaluated after the
+current allocation solve. Its old value is initialized from the initial
+primary fields and then held fixed during Newton iteration. The solid masses
+use the same time integrator. A continuous chain rule applied to separate
+backward differences of the primary fields would generally give a different
+fluid-mass increment.
+
+Let \(\Omega_0\) be the skeleton reference domain. On a sealed domain, summing the three discrete phase balances and using the
+partition of unity gives
+\begin{equation}
+ \int_{\Omega_0}\left(M_A^n+M_B^n+M_f^n\right)\dd V_0
+ =\int_{\Omega_0}\left(M_A^{n-1}+M_B^{n-1}+M_f^{n-1}\right)\dd V_0.
+ \label{eq:discrete-total-mass-conservation}
+\end{equation}
+This identity requires the same quadrature and source convention in all three
+balances. It is checked from the computed masses, separately from the Newton
+residual norm. The gauge uses the same backward-Euler skeleton velocity and
+transfer-potential derivative.
+
+\subsection{Constitutive and residual responsibilities}
+\label{sec:reacting-object-contract}
+
+One constitutive material owns allocation, phase state, energy, stresses,
+chemical potentials, and frozen tangents. A second owns the simultaneous
+rate/flux solve and transfer-work diagnostics. Weak-form kernels consume their
+AD properties. In particular, reaction momentum enters through an AD vector
+material property, and fluid storage enters through the direct mass difference
+in \eqref{eq:conservative-stored-mass-difference}. Neither force nor storage
+is passed through an auxiliary field.
+
+A local state outside \eqref{eq:coupled-allocation-admissibility}, or without a
+resolved positive-resistance rate, is rejected. The numerical method does not
+clip a phase coefficient, change a transfer reference, or continue the
+saturated model through phase disappearance. The separately selected
+nonreacting one-solid mode is used for constitutive limit checks. The inherited
+consolidation path is retained as a separate regression.

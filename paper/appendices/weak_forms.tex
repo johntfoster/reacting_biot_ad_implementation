@@ -1,0 +1,49 @@
+\section{Weak forms on the skeleton reference domain}
+\label{app:weak-forms}
+
+Let \(\delta\mbf u\), \(\delta M_A\), \(\delta M_B\), \(\delta \bar p_E\), and \(\delta\tau\) be test functions for
+displacement, \(M_A\), \(M_B\), \(\bar p_E\), and \(\tau\), respectively.  Omitting
+prescribed boundary terms, the balances on the skeleton reference domain
+\(\Omega_0\) are
+\begin{align}
+ 0
+ ={}&
+ \int_{\Omega_0}\nabla_{\mbf X}\delta\mbf u:
+ \left(
+ \mbf P^{\prime\prime}
+ -B^{\mathrm{fr}}\bar p_EJ\mbf F^{-T}
+ \right)\dd V_0
+ \notag\\
+ &-\int_{\Omega_0}\delta\mbf u\mathbin{\cdot}
+ \left[
+ J\rho\mbf g+
+ J\sum_\xi\nu_\xi r
+ \left(
+ \mbf F^{-T}\nabla_{\mbf X}\tau-\mbf v_\xi
+ \right)
+ \right]\dd V_0,
+ \label{eq:reaction-momentum-weak-residual}\\
+ 0
+ ={}&
+ \int_{\Omega_0}\delta M_A\left(\dot M_A-J\nu_Ar\right)\dd V_0,
+ \label{eq:reactant-mass-weak-residual}\\
+ 0
+ ={}&
+ \int_{\Omega_0}\delta M_B\left(\dot M_B-J\nu_Br\right)\dd V_0,
+ \label{eq:product-mass-weak-residual}\\
+ 0
+ ={}&
+ \int_{\Omega_0}\delta \bar p_E\left(\dot M_f-J\nu_fr\right)\dd V_0
+ -\int_{\Omega_0}\nabla_{\mbf X}\delta \bar p_E\mathbin{\cdot}\mbf W_f\dd V_0,
+ \label{eq:water-mass-weak-residual}\\
+ 0
+ ={}&
+ \int_{\Omega_0}\delta\tau
+ \left(
+ \dot\tau-\frac{1}{2}\mbf v_{\mc S}\mathbin{\cdot}\mbf v_{\mc S}
+ \right)\dd V_0.
+ \label{eq:transfer-potential-weak-residual}
+\end{align}
+The last residual implements the selected solid-reference gauge.  The other
+phase transfer-work potentials are recovered in the material system by
+\eqref{eq:transfer-work-recovery}; they are not separate global unknowns.

@@ -1,0 +1,251 @@
+
+== paper/defs.tex ==
+paper/defs.tex:4: derivative_cue=yes
+
+== paper/sections/introduction.tex ==
+paper/sections/introduction.tex:2: labels=['sec:introduction']
+paper/sections/introduction.tex:14: cites=['drumheller2000']
+paper/sections/introduction.tex:16: cites=['fosterxu2025']
+paper/sections/introduction.tex:18: cites=['foster2026multicomponent']
+paper/sections/introduction.tex:22: keyword=constitutive
+paper/sections/introduction.tex:26: keyword=chemical potential
+paper/sections/introduction.tex:36: cites=['lindsayetal2021ad']
+paper/sections/introduction.tex:48: cites=['lawalkim2026']
+paper/sections/introduction.tex:51: keyword=constitutive
+
+== paper/sections/minimal_reacting_mixture.tex ==
+paper/sections/minimal_reacting_mixture.tex:2: labels=['sec:minimal-reacting-mixture']
+paper/sections/minimal_reacting_mixture.tex:9-16: display env=equation labels=['eq:reacting-skeleton-kinematics'] refs=- derivative_cues=yes symbols=-
+paper/sections/minimal_reacting_mixture.tex:20-29: display env=equation labels=['eq:reacting-distension-split'] refs=- derivative_cues=no symbols=-
+paper/sections/minimal_reacting_mixture.tex:36-44: display env=align labels=['eq:reacting-solid-reference-masses', 'eq:reacting-water-reference-storage'] refs=- derivative_cues=no symbols=['\\phi', '\\rho']
+paper/sections/minimal_reacting_mixture.tex:48: keyword=constitutive
+paper/sections/minimal_reacting_mixture.tex:53-60: display env=align labels=['eq:reacting-solid-material-balance', 'eq:reacting-true-solid-mass', 'eq:reacting-allocation-mass-identity'] refs=- derivative_cues=no symbols=['\\phi', '\\rho']
+paper/sections/minimal_reacting_mixture.tex:63: refs=['eq:reacting-allocation-mass-identity']
+paper/sections/minimal_reacting_mixture.tex:65: refs=['eq:reacting-true-solid-mass']
+paper/sections/minimal_reacting_mixture.tex:67: refs=['eq:reacting-distension-split']
+paper/sections/minimal_reacting_mixture.tex:68: refs=['eq:reacting-true-solid-mass']
+paper/sections/minimal_reacting_mixture.tex:69-75: display env=equation labels=['eq:reacting-distension-evolution'] refs=- derivative_cues=no symbols=['\\rho']
+paper/sections/minimal_reacting_mixture.tex:78: keyword=constitutive
+paper/sections/minimal_reacting_mixture.tex:84-88: display env=equation labels=['eq:reacting-mass-stoichiometry'] refs=- derivative_cues=no symbols=-
+paper/sections/minimal_reacting_mixture.tex:91-98: display env=align labels=['eq:reactant-reference-balance', 'eq:product-reference-balance', 'eq:water-reference-balance'] refs=- derivative_cues=no symbols=-
+paper/sections/minimal_reacting_mixture.tex:100: refs=['eq:reacting-mass-stoichiometry']
+paper/sections/minimal_reacting_mixture.tex:101-105: display env=equation labels=['eq:reacting-total-reference-mass'] refs=- derivative_cues=no symbols=-
+paper/sections/minimal_reacting_mixture.tex:106: refs=['eq:reacting-total-reference-mass']
+
+== paper/sections/reactive_biot_transform.tex ==
+paper/sections/reactive_biot_transform.tex:2: labels=['sec:reactive-biot-transform']
+paper/sections/reactive_biot_transform.tex:6: cites=['fosterxu2025']
+paper/sections/reactive_biot_transform.tex:7: cites=['foster2026multicomponent']
+paper/sections/reactive_biot_transform.tex:8-16: display env=equation labels=['eq:frozen-reaction-phase-biot'] refs=- derivative_cues=yes symbols=-
+paper/sections/reactive_biot_transform.tex:25-30: display env=equation labels=['eq:reactive-biot-coupled-allocation-tangent'] refs=- derivative_cues=yes symbols=-
+paper/sections/reactive_biot_transform.tex:37-42: display env=equation labels=['eq:frozen-reaction-aggregate-biot'] refs=- derivative_cues=no symbols=['\\phi']
+paper/sections/reactive_biot_transform.tex:45: refs=['app:phase-pressure-work']
+paper/sections/reactive_biot_transform.tex:53-59: display env=equation labels=['eq:pore-volume-pressure-coupling'] refs=- derivative_cues=yes symbols=['\\phi']
+paper/sections/reactive_biot_transform.tex:67-74: display env=align labels=['eq:reaction-coefficient-decomposition'] refs=- derivative_cues=no symbols=['\\phi']
+paper/sections/reactive_biot_transform.tex:79: refs=['sec:reaction-biot-results']
+paper/sections/reactive_biot_transform.tex:85: refs=['eq:frozen-reaction-phase-biot']
+
+== paper/sections/coupled_allocation_closure.tex ==
+paper/sections/coupled_allocation_closure.tex:2: labels=['sec:coupled-allocation-closure']
+paper/sections/coupled_allocation_closure.tex:4: keyword=constitutive
+paper/sections/coupled_allocation_closure.tex:7-12: display env=equation labels=['eq:coupled-allocation-state'] refs=- derivative_cues=no symbols=['\\phi', '\\rho']
+paper/sections/coupled_allocation_closure.tex:17-23: display env=equation labels=['eq:explicit-allocation-residual'] refs=- derivative_cues=no symbols=['\\phi', '\\rho']
+paper/sections/coupled_allocation_closure.tex:27: keyword=constitutive
+paper/sections/coupled_allocation_closure.tex:29: refs=['app:constitutive-energy'] keyword=constitutive
+paper/sections/coupled_allocation_closure.tex:30: refs=['eq:explicit-allocation-residual']
+paper/sections/coupled_allocation_closure.tex:31: keyword=chemical potential
+paper/sections/coupled_allocation_closure.tex:34-41: display env=align labels=['eq:coupled-allocation-state-tangent'] refs=- derivative_cues=yes symbols=['\\phi', '\\rho']
+paper/sections/coupled_allocation_closure.tex:43: refs=['eq:frozen-reaction-phase-biot']
+paper/sections/coupled_allocation_closure.tex:47: refs=['eq:frozen-reaction-aggregate-biot']
+paper/sections/coupled_allocation_closure.tex:50-57: display env=equation labels=['eq:uncoupled-phase-biot-limit'] refs=- derivative_cues=no symbols=['\\phi']
+paper/sections/coupled_allocation_closure.tex:62: refs=['app:nonreacting-regression']
+paper/sections/coupled_allocation_closure.tex:65-70: display env=equation labels=['eq:coupled-allocation-water-storage'] refs=- derivative_cues=no symbols=['\\rho']
+paper/sections/coupled_allocation_closure.tex:73-80: display env=equation labels=['eq:common-envelope-identities'] refs=- derivative_cues=yes symbols=['\\rho', '\\sigma']
+paper/sections/coupled_allocation_closure.tex:83: refs=['eq:pore-volume-pressure-coupling']
+paper/sections/coupled_allocation_closure.tex:85: keyword=constitutive
+paper/sections/coupled_allocation_closure.tex:88-93: display env=equation labels=['eq:coupled-allocation-admissibility'] refs=- derivative_cues=no symbols=['\\phi']
+paper/sections/coupled_allocation_closure.tex:96: keyword=constitutive
+
+== paper/sections/reaction_biot_results.tex ==
+paper/sections/reaction_biot_results.tex:2: labels=['sec:reaction-biot-results']
+paper/sections/reaction_biot_results.tex:6: refs=['tab:reaction-biot-parameters']
+paper/sections/reaction_biot_results.tex:10-14: display env=aligned labels=- refs=- derivative_cues=no symbols=-
+paper/sections/reaction_biot_results.tex:9-16: display env=equation labels=['eq:reaction-sweep-masses'] refs=- derivative_cues=no symbols=-
+paper/sections/reaction_biot_results.tex:27: keyword=constitutive
+paper/sections/reaction_biot_results.tex:30: labels=['tab:reaction-biot-parameters']
+paper/sections/reaction_biot_results.tex:47: refs=['fig:reaction-biot-path']
+paper/sections/reaction_biot_results.tex:51: refs=['eq:reaction-coefficient-decomposition']
+paper/sections/reaction_biot_results.tex:61: refs=['eq:reaction-coefficient-decomposition']
+paper/sections/reaction_biot_results.tex:65: labels=['fig:reaction-biot-path']
+paper/sections/reaction_biot_results.tex:83: refs=['eq:uncoupled-phase-biot-limit']
+paper/sections/reaction_biot_results.tex:85: keyword=constitutive
+paper/sections/reaction_biot_results.tex:97: keyword=constitutive
+paper/sections/reaction_biot_results.tex:98: refs=['eq:explicit-allocation-residual']
+paper/sections/reaction_biot_results.tex:100: refs=['app:frozen-reaction-tangent']
+paper/sections/reaction_biot_results.tex:104: refs=['eq:common-envelope-identities']
+paper/sections/reaction_biot_results.tex:109: refs=['eq:uncoupled-phase-biot-limit']
+paper/sections/reaction_biot_results.tex:122: refs=['fig:reaction-biot-verification']
+paper/sections/reaction_biot_results.tex:137: labels=['fig:reaction-biot-verification']
+
+== paper/sections/transfer_potential_and_kinetics.tex ==
+paper/sections/transfer_potential_and_kinetics.tex:2: labels=['sec:transfer-potential-kinetics']
+paper/sections/transfer_potential_and_kinetics.tex:12: keyword=chemical potential
+paper/sections/transfer_potential_and_kinetics.tex:17-26: display env=align labels=['eq:transfer-potential-gauge', 'eq:transfer-work-recovery'] refs=- derivative_cues=no symbols=['\\mu', '\\psi', '\\tau']
+paper/sections/transfer_potential_and_kinetics.tex:30-35: display env=equation labels=['eq:water-velocity-from-relative-flux'] refs=- derivative_cues=no symbols=['\\phi', '\\rho']
+paper/sections/transfer_potential_and_kinetics.tex:37-43: display env=equation labels=['eq:water-transfer-potential-rate'] refs=- derivative_cues=no symbols=['\\tau']
+paper/sections/transfer_potential_and_kinetics.tex:46: refs=['eq:transfer-potential-gauge', 'eq:water-transfer-potential-rate']
+paper/sections/transfer_potential_and_kinetics.tex:48: cites=['foster2026multicomponent']
+paper/sections/transfer_potential_and_kinetics.tex:52-57: display env=equation labels=['eq:generalized-reaction-force'] refs=- derivative_cues=no symbols=['\\psi']
+paper/sections/transfer_potential_and_kinetics.tex:58: keyword=constitutive
+paper/sections/transfer_potential_and_kinetics.tex:59-66: display env=equation labels=['eq:onsager-reaction-kinetics'] refs=- derivative_cues=no symbols=-
+paper/sections/transfer_potential_and_kinetics.tex:74: keyword=affinity
+paper/sections/transfer_potential_and_kinetics.tex:75-79: display env=equation labels=['eq:raw-chemical-affinity'] refs=- derivative_cues=no symbols=['\\mu']
+paper/sections/transfer_potential_and_kinetics.tex:80: refs=['eq:transfer-work-recovery']
+paper/sections/transfer_potential_and_kinetics.tex:81: refs=['eq:generalized-reaction-force']
+paper/sections/transfer_potential_and_kinetics.tex:82-92: display env=equation labels=['eq:generalized-affinity-relation'] refs=- derivative_cues=no symbols=['\\tau']
+paper/sections/transfer_potential_and_kinetics.tex:95: keyword=affinity
+
+== paper/sections/solid_reference_governing_equations.tex ==
+paper/sections/solid_reference_governing_equations.tex:2: labels=['sec:solid-reference-governing-equations']
+paper/sections/solid_reference_governing_equations.tex:4: refs=['sec:minimal-reacting-mixture']
+paper/sections/solid_reference_governing_equations.tex:6-13: display env=equation labels=['eq:reference-water-relative-mass-flux'] refs=- derivative_cues=no symbols=['\\rho']
+paper/sections/solid_reference_governing_equations.tex:16-27: display env=align labels=['eq:conversion-corrected-current-mobility', 'eq:conversion-corrected-reference-mobility'] refs=- derivative_cues=no symbols=['\\Lambda', '\\lambda', '\\mu', '\\phi']
+paper/sections/solid_reference_governing_equations.tex:30: refs=['eq:conversion-corrected-current-mobility']
+paper/sections/solid_reference_governing_equations.tex:33-36: display env=equation labels=['eq:conversion-corrected-positive-resistance'] refs=- derivative_cues=no symbols=['\\mu', '\\phi']
+paper/sections/solid_reference_governing_equations.tex:44-60: display env=align labels=['eq:reaction-corrected-reference-darcy-flux'] refs=- derivative_cues=no symbols=['\\Lambda', '\\phi', '\\rho', '\\tau']
+paper/sections/solid_reference_governing_equations.tex:70-79: display env=align labels=['eq:simultaneous-rate-flux'] refs=- derivative_cues=no symbols=['\\mu', '\\phi', '\\rho', '\\tau']
+paper/sections/solid_reference_governing_equations.tex:82-87: display env=equation labels=['eq:monotone-rate-flux-residual'] refs=- derivative_cues=yes symbols=['\\mu', '\\phi', '\\tau']
+paper/sections/solid_reference_governing_equations.tex:94-108: display env=align labels=['eq:reaction-momentum-balance'] refs=- derivative_cues=no symbols=['\\rho', '\\tau']
+paper/sections/solid_reference_governing_equations.tex:113: refs=['eq:reacting-mass-stoichiometry']
+paper/sections/solid_reference_governing_equations.tex:114-124: display env=align labels=['eq:reaction-momentum-insertion-reduction'] refs=- derivative_cues=no symbols=['\\rho', '\\tau']
+paper/sections/solid_reference_governing_equations.tex:126: refs=['eq:reaction-corrected-reference-darcy-flux']
+paper/sections/solid_reference_governing_equations.tex:127: refs=['eq:reaction-momentum-insertion-reduction']
+paper/sections/solid_reference_governing_equations.tex:130: refs=['app:weak-forms']
+
+== paper/sections/implicit_ad_implementation.tex ==
+paper/sections/implicit_ad_implementation.tex:2: labels=['sec:implicit-ad-implementation']
+paper/sections/implicit_ad_implementation.tex:7-11: display env=equation labels=['eq:reacting-finite-element-spaces'] refs=- derivative_cues=no symbols=['\\tau']
+paper/sections/implicit_ad_implementation.tex:13: keyword=constitutive
+paper/sections/implicit_ad_implementation.tex:17: labels=['sec:local-frozen-reaction-tangent']
+paper/sections/implicit_ad_implementation.tex:20: refs=['eq:explicit-allocation-residual']
+paper/sections/implicit_ad_implementation.tex:24: refs=['eq:coupled-allocation-state-tangent']
+paper/sections/implicit_ad_implementation.tex:33: refs=['eq:monotone-rate-flux-residual']
+paper/sections/implicit_ad_implementation.tex:36: cites=['lindsayetal2021ad']
+paper/sections/implicit_ad_implementation.tex:39: labels=['sec:reacting-discretization']
+paper/sections/implicit_ad_implementation.tex:42-47: display env=equation labels=['eq:conservative-stored-mass-difference'] refs=- derivative_cues=no symbols=-
+paper/sections/implicit_ad_implementation.tex:51: keyword=chain rule
+paper/sections/implicit_ad_implementation.tex:57-61: display env=equation labels=['eq:discrete-total-mass-conservation'] refs=- derivative_cues=no symbols=-
+paper/sections/implicit_ad_implementation.tex:67: keyword=Constitutive
+paper/sections/implicit_ad_implementation.tex:68: labels=['sec:reacting-object-contract']
+paper/sections/implicit_ad_implementation.tex:70: keyword=constitutive
+paper/sections/implicit_ad_implementation.tex:71: keyword=chemical potential
+paper/sections/implicit_ad_implementation.tex:75: refs=['eq:conservative-stored-mass-difference']
+paper/sections/implicit_ad_implementation.tex:78: refs=['eq:coupled-allocation-admissibility']
+paper/sections/implicit_ad_implementation.tex:82: keyword=constitutive
+
+== paper/sections/verification.tex ==
+paper/sections/verification.tex:2: labels=['sec:verification']
+paper/sections/verification.tex:4: keyword=constitutive
+paper/sections/verification.tex:6: keyword=constitutive
+paper/sections/verification.tex:12: labels=['sec:reacting-material-point-verification']
+paper/sections/verification.tex:14: keyword=constitutive
+paper/sections/verification.tex:15: refs=['tab:reaction-biot-parameters']
+paper/sections/verification.tex:27: keyword=chemical potential
+paper/sections/verification.tex:38: keyword=constitutive
+paper/sections/verification.tex:52: keyword=affinity
+paper/sections/verification.tex:54: keyword=constitutive
+paper/sections/verification.tex:56: keyword=constitutive
+paper/sections/verification.tex:59: labels=['sec:reacting-balance-verification']
+paper/sections/verification.tex:63: refs=['tab:reacting-test-parameters']
+paper/sections/verification.tex:75: labels=['tab:reacting-test-parameters']
+paper/sections/verification.tex:94-100: display env=equation labels=['eq:sealed-reaction-oracle'] refs=- derivative_cues=no symbols=['\\rho']
+paper/sections/verification.tex:101: refs=['eq:explicit-allocation-residual']
+paper/sections/verification.tex:116: keyword=dissipation
+paper/sections/verification.tex:121: labels=['sec:reacting-mms-verification']
+paper/sections/verification.tex:126-130: display env=aligned labels=- refs=- derivative_cues=no symbols=['\\tau']
+paper/sections/verification.tex:125-132: display env=equation labels=['eq:reacting-manufactured-fields'] refs=- derivative_cues=no symbols=-
+paper/sections/verification.tex:139: keyword=constitutive
+paper/sections/verification.tex:148: refs=['fig:reacting-convergence', 'tab:reacting-mms-errors']
+paper/sections/verification.tex:161: labels=['fig:reacting-convergence']
+paper/sections/verification.tex:168: labels=['tab:reacting-mms-errors']
+paper/sections/verification.tex:187: keyword=constitutive
+paper/sections/verification.tex:193: labels=['sec:reacting-boundary-value-verification']
+paper/sections/verification.tex:200: refs=['tab:reacting-test-parameters']
+paper/sections/verification.tex:204: refs=['fig:reacting-finite-compression']
+paper/sections/verification.tex:205: refs=['tab:reacting-compression-results']
+paper/sections/verification.tex:221: labels=['fig:reacting-finite-compression']
+paper/sections/verification.tex:228: refs=['tab:reacting-test-parameters']
+paper/sections/verification.tex:229: labels=['tab:reacting-compression-results']
+paper/sections/verification.tex:249: keyword=dissipation
+
+== paper/sections/lawal_kim_comparison.tex ==
+paper/sections/lawal_kim_comparison.tex:2: labels=['sec:lawal-kim-comparison']
+paper/sections/lawal_kim_comparison.tex:10-15: display env=equation labels=['eq:drained-unjacketed-tangent-moduli'] refs=- derivative_cues=no symbols=-
+paper/sections/lawal_kim_comparison.tex:18: refs=['eq:common-envelope-identities']
+paper/sections/lawal_kim_comparison.tex:19-26: display env=equation labels=['eq:apparent-biot-loading-controls'] refs=- derivative_cues=no symbols=-
+paper/sections/lawal_kim_comparison.tex:39: keyword=constitutive
+paper/sections/lawal_kim_comparison.tex:41: cites=['lawalkim2026']
+paper/sections/lawal_kim_comparison.tex:51: cites=['lawalkim2026dataset']
+paper/sections/lawal_kim_comparison.tex:52: refs=['fig:lawal-kim-biot']
+paper/sections/lawal_kim_comparison.tex:58: refs=['tab:lawal-kim-mapping']
+paper/sections/lawal_kim_comparison.tex:72: labels=['fig:lawal-kim-biot']
+paper/sections/lawal_kim_comparison.tex:84: refs=['eq:apparent-biot-loading-controls']
+paper/sections/lawal_kim_comparison.tex:93: refs=['sec:verification']
+paper/sections/lawal_kim_comparison.tex:107: labels=['tab:lawal-kim-mapping']
+
+== paper/sections/conclusions.tex ==
+paper/sections/conclusions.tex:2: labels=['sec:conclusions']
+paper/sections/conclusions.tex:10: keyword=constitutive
+paper/sections/conclusions.tex:35: keyword=constitutive
+
+== paper/appendices/constitutive_energy.tex ==
+paper/appendices/constitutive_energy.tex:1: keyword=Constitutive
+paper/appendices/constitutive_energy.tex:2: labels=['app:constitutive-energy'] keyword=constitutive
+paper/appendices/constitutive_energy.tex:5: refs=['sec:coupled-allocation-closure']
+paper/appendices/constitutive_energy.tex:7-19: display env=align labels=['eq:explicit-phase-helmholtz-energy'] refs=- derivative_cues=no symbols=['\\phi', '\\psi', '\\rho']
+paper/appendices/constitutive_energy.tex:25: keyword=constitutive
+paper/appendices/constitutive_energy.tex:26: keyword=chemical potential
+paper/appendices/constitutive_energy.tex:32-38: display env=equation labels=['eq:consistent-water-energy'] refs=- derivative_cues=yes symbols=['\\mu', '\\psi']
+paper/appendices/constitutive_energy.tex:41-47: display env=equation labels=['eq:coupled-allocation-fixed-pressure-potential'] refs=- derivative_cues=yes symbols=['\\psi', '\\rho']
+paper/appendices/constitutive_energy.tex:50: refs=['eq:explicit-allocation-residual']
+paper/appendices/constitutive_energy.tex:52-60: display env=equation labels=['eq:coupled-allocation-hessian'] refs=- derivative_cues=no symbols=['\\rho']
+paper/appendices/constitutive_energy.tex:66-73: display env=align labels=['eq:coupled-allocation-stress-split'] refs=- derivative_cues=yes symbols=['\\psi']
+paper/appendices/constitutive_energy.tex:76: refs=['eq:frozen-reaction-aggregate-biot']
+paper/appendices/constitutive_energy.tex:78: refs=['eq:common-envelope-identities']
+paper/appendices/constitutive_energy.tex:81-91: display env=align labels=['eq:explicit-mean-stress'] refs=- derivative_cues=no symbols=['\\phi', '\\rho', '\\sigma']
+paper/appendices/constitutive_energy.tex:93: refs=['eq:explicit-phase-helmholtz-energy']
+paper/appendices/constitutive_energy.tex:97: keyword=chemical potential
+paper/appendices/constitutive_energy.tex:98-105: display env=equation labels=['eq:consistent-phase-chemical-potentials'] refs=- derivative_cues=yes symbols=['\\mu', '\\psi']
+paper/appendices/constitutive_energy.tex:112-117: display env=equation labels=['eq:coupled-allocation-pressure-tangent'] refs=- derivative_cues=yes symbols=['\\rho']
+paper/appendices/constitutive_energy.tex:119-125: display env=equation labels=['eq:water-storage-compliance'] refs=- derivative_cues=yes symbols=['\\phi', '\\rho']
+
+== paper/appendices/weak_forms.tex ==
+paper/appendices/weak_forms.tex:2: labels=['app:weak-forms']
+paper/appendices/weak_forms.tex:4: derivative_cue=yes
+paper/appendices/weak_forms.tex:8-46: display env=align labels=['eq:reaction-momentum-weak-residual', 'eq:reactant-mass-weak-residual', 'eq:product-mass-weak-residual', 'eq:water-mass-weak-residual', 'eq:transfer-potential-weak-residual'] refs=- derivative_cues=yes symbols=['\\rho', '\\tau']
+paper/appendices/weak_forms.tex:49: refs=['eq:transfer-work-recovery']
+
+== paper/appendices/phase_pressure_work.tex ==
+paper/appendices/phase_pressure_work.tex:2: labels=['app:phase-pressure-work']
+paper/appendices/phase_pressure_work.tex:5-8: display env=equation labels=['eq:phase-legendre-transform'] refs=- derivative_cues=no symbols=['\\psi']
+paper/appendices/phase_pressure_work.tex:11-16: display env=equation labels=['eq:phase-common-reference-stresses'] refs=- derivative_cues=yes symbols=['\\psi']
+paper/appendices/phase_pressure_work.tex:17: keyword=depends on
+paper/appendices/phase_pressure_work.tex:19-23: display env=equation labels=['eq:phase-fixed-pressure-stress-transform'] refs=- derivative_cues=no symbols=['\\phi']
+paper/appendices/phase_pressure_work.tex:25-31: display env=equation labels=['eq:phase-cauchy-stress-transform'] refs=- derivative_cues=no symbols=['\\phi', '\\sigma']
+paper/appendices/phase_pressure_work.tex:33: cites=['foster2026multicomponent']
+paper/appendices/phase_pressure_work.tex:35-39: display env=equation labels=['eq:reacting-total-first-piola'] refs=- derivative_cues=no symbols=-
+paper/appendices/phase_pressure_work.tex:40: refs=['app:constitutive-energy'] keyword=constitutive
+paper/appendices/phase_pressure_work.tex:44: keyword=depends on
+paper/appendices/phase_pressure_work.tex:46: refs=['eq:coupled-allocation-fixed-pressure-potential']
+
+== paper/appendices/nonreacting_regression.tex ==
+paper/appendices/nonreacting_regression.tex:2: labels=['app:nonreacting-regression']
+paper/appendices/nonreacting_regression.tex:8-13: display env=equation labels=['eq:nonreacting-reference-balances'] refs=- derivative_cues=no symbols=-
+paper/appendices/nonreacting_regression.tex:15-22: display env=equation labels=['eq:nonreacting-darcy-limit'] refs=- derivative_cues=no symbols=['\\mu', '\\rho']
+paper/appendices/nonreacting_regression.tex:25-30: display env=equation labels=['eq:nonreacting-single-solid-biot'] refs=- derivative_cues=no symbols=['\\phi']
+
+== paper/appendices/frozen_reaction_tangent.tex ==
+paper/appendices/frozen_reaction_tangent.tex:2: labels=['app:frozen-reaction-tangent']
+paper/appendices/frozen_reaction_tangent.tex:8-13: display env=equation labels=['eq:centered-frozen-reaction-phase-biot'] refs=- derivative_cues=no symbols=-
+paper/appendices/frozen_reaction_tangent.tex:15: keyword=constitutive
+paper/appendices/frozen_reaction_tangent.tex:16-22: display env=equation labels=['eq:centered-pressure-stress-biot'] refs=- derivative_cues=no symbols=['\\sigma']

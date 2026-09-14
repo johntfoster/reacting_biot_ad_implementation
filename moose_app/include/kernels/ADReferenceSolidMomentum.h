@@ -22,5 +22,6 @@ protected:
   const ADMaterialProperty<Real> & _solid_J;
 
   std::vector<const ADVariableValue *> _current_volume_force;
+  const ADMaterialProperty<RealVectorValue> * _current_material_force;
   const Function & _reference_body_force;
 };

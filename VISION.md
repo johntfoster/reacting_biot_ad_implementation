@@ -4,21 +4,21 @@ This repository develops a reproducible finite-deformation reacting-mixture
 paper and MOOSE application for the reaction
 
 \[
- A+w\rightleftharpoons B,
+ A+f\rightleftharpoons B,
 \]
 
 where \(A\) and \(B\) are load-bearing solids sharing a skeleton motion and
-\(w\) is water mobile relative to that skeleton.  The paper derives how
+\(f\) is fluid mobile relative to that skeleton.  The paper derives how
 reaction changes the nonlinear Biot coefficient through intrinsic
 compressibility, phase volume allocation, and current reacted mass.  The first
 numerical result is the frozen-reaction coefficient used by finite-rate
 transient simulations; a chemically equilibrated coefficient is a later,
 separately controlled constitutive limit.
 
-The unknowns are Q2 displacement, continuous Q1 equivalent water pressure,
+The unknowns are Q2 displacement, continuous Q1 equivalent fluid pressure,
 and continuous scalar reference masses \(M_A\) and \(M_B\), together with the
-transfer potential \(\tau\).  Water storage is obtained from saturation and a
-barotropic water EOS.  The implementation retains the imported nonlinear-Biot
+transfer potential \(\tau\).  Fluid storage is obtained from saturation and a
+barotropic fluid EOS.  The implementation retains the imported nonlinear-Biot
 AD/Mandel path as a nonreacting regression while adding only the reacting
 closures required by the three-phase specialization.
 

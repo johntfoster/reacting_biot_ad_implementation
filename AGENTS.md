@@ -4,8 +4,8 @@
 
 This repository is the self-contained home of the reacting nonlinear-Biot
 formulation, manuscript, MOOSE application, and verification plan for one
-reactant solid \(A\), one product solid \(B\), and water \(w\).  The two solids
-share a finite-deformation skeleton; water can move relative to it.  The
+reactant solid \(A\), one product solid \(B\), and fluid \(f\).  The two solids
+share a finite-deformation skeleton; fluid can move relative to it.  The
 repository and application are reacting_biot_ad_implementation and
 ReactingBiotADApp.
 
@@ -49,11 +49,11 @@ theory repositories as read-only evidence.
 ## Governing commitments
 
 - The Phase 1 primary fields are \(\mbf u\), \(p_E\), \(M_A\), \(M_B\), and
-  \(\tau\).  Derived closures include water storage, phase fractions,
+  \(\tau\).  Derived closures include fluid storage, phase fractions,
   true-solid densities, distensions, phase tangents, aggregate \(B\), reaction
   rate, flux, and stresses.
 - Use one signed mass-progress mechanism with
-  \(\nu_A+\nu_B+\nu_w=0\).  Every source, flux, and diagnostic must use that
+  \(\nu_A+\nu_B+\nu_f=0\).  Every source, flux, and diagnostic must use that
   same stoichiometric convention.  Total mass is a redundant diagnostic, not
   a substitute for the three phase balances.
 - Each solid obeys \(\mbf F=\mbf A_s\bar{\mbf F}_s\),
@@ -69,7 +69,7 @@ theory repositories as read-only evidence.
   phase mass transfers, and require \(rG\ge0\).
 - Use the full neutral/isothermal reaction-corrected Darcy force: body/inertia,
   equivalent-pressure gradient, conversion insertion
-  \(\nu_wr(\nabla_X\tau-\mbf F^T\mbf v_S)\), and conversion-corrected
+  \(\nu_fr(\nabla_X\tau-\mbf F^T\mbf v_S)\), and conversion-corrected
   resistance.  A pressure-gradient-only flux is only the \(r=0\) limit.
 - Momentum uses \(\mbf P=\mbf P^{\prime\prime}-Bp_EJ\mbf F^{-T}\) plus the
   reaction-momentum insertion.  Do not move that force through an auxiliary
@@ -80,6 +80,9 @@ theory repositories as read-only evidence.
   equilibrated coefficient is a separate constrained reservoir problem.
 
 ## Manuscript rules
+
+- Use fluid and subscript \(f\) throughout the formulation. Introduce water
+  only as the pore-fluid choice in the computational examples.
 
 - paper/main.tex is the canonical root and paper/defs.tex holds macros.  Every
   agent-introduced display is numbered and descriptively labeled.
