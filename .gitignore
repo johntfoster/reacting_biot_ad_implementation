@@ -34,3 +34,9 @@ __pycache__/
 
 # Stray retrieval state written by local Codex sessions (canonical store is .agent-runtime/research/)
 .codex-research/
+/.agent-runtime/
+/.claude/skills/
+/.agents/skills/
+/.github/skills/
+/.opencode/skills/
+/.codex/skills/

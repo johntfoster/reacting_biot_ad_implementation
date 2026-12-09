@@ -4,6 +4,23 @@ set -eu
 repository_root=$(git rev-parse --show-toplevel)
 cd "$repository_root"
 
+# Shared infrastructure freeze: preserve manuscript/disclosure bytes.
+if [ "$(git config --bool --get research.manuscriptFreeze || printf true)" = "true" ]; then
+    if [ -f research-project.yml ]; then
+        python3 .agent/shared/tools/research_project.py freeze
+    else
+        python3 - <<'CHECK'
+import fnmatch, subprocess, sys
+patterns = ('*.tex','*.bib','*.pdf','*.png','*.svg','paper/*','sections/*','figures/*','moose_app/*','validation/*')
+paths = subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().split('\0')
+blocked = [p for p in paths if p and any(fnmatch.fnmatchcase(p,g) for g in patterns)]
+if blocked: print('Frozen scientific paths:', ', '.join(blocked)); sys.exit(1)
+CHECK
+    fi
+    git diff --cached --check
+    exit 0
+fi
+
 pending_date=$(date +%Y-%m-%d)
 python3 tools/update_ai_disclosure.py --pending-date "$pending_date"
 git add -- provenance/AI_USE.md provenance/ai_use_statement.tex
